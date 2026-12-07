@@ -1,0 +1,57 @@
+{
+  "source": "/home/chihmin/src/qwen4-npu-prefill/e2e_v4_results.json (clean idle box, Dec 5)",
+  "v4_npu_hc_256": {
+    "median_ms": 640.8877640496939,
+    "tps": 798.8918321122759,
+    "buckets": {
+      "moe_gu_swiglu": 224.31297064758837,
+      "moe_down": 120.93352153897285,
+      "dense_qkv": 54.121128749102354,
+      "dense_out": 30.92666738666594,
+      "dense_hc": 91.24067751690745,
+      "gdn_wy": 45.31119531020522,
+      "qsa_fa": 19.55520105548203,
+      "host_moe": 12.273276457563043,
+      "host_conv": 6.278767716139555,
+      "host_resid": 8.61951825208962,
+      "host_rms": 7.178992498666048,
+      "host_rtr": 8.402382489293814,
+      "host_hc": 0.0,
+      "bo_sync": 12.345161521807313
+    },
+    "smu": {
+      "npuclk_mhz": 1729.0,
+      "fclk_mhz": 1982.0,
+      "gfxclk_mhz": 2900.0,
+      "socket_w": 63.653,
+      "gfx_act_pct": 1.0
+    }
+  },
+  "v4_hetero_hc_256": {
+    "median_ms": 624.8340029269457,
+    "tps": 819.4176334860284,
+    "buckets": {
+      "moe_gu_swiglu": 224.63981807231903,
+      "moe_down": 120.58517336845398,
+      "dense_qkv": 55.12921744957566,
+      "dense_out": 30.989033170044422,
+      "dense_hc": 0.0,
+      "gdn_wy": 45.28274876065552,
+      "qsa_fa": 19.67565924860537,
+      "host_moe": 10.647867573425174,
+      "host_conv": 4.60616615600884,
+      "host_resid": 7.3742077220231295,
+      "host_rms": 6.34533422999084,
+      "host_rtr": 4.863111302256584,
+      "host_hc": 64.03115997090936,
+      "bo_sync": 12.516131391748786
+    },
+    "smu": {
+      "npuclk_mhz": 1807.0,
+      "fclk_mhz": 1999.0,
+      "gfxclk_mhz": 2900.0,
+      "socket_w": 77.484,
+      "gfx_act_pct": 1.0
+    }
+  }
+}

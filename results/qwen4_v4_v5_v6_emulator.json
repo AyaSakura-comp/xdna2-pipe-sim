@@ -1,0 +1,896 @@
+{
+  "v4": {
+    "ops": {
+      "moe_gu_256": {
+        "name": "moe_gu_256",
+        "kind": "moe_w4",
+        "pdi_kb": 111.8,
+        "n_iters": 8192,
+        "total_cycles": 9595644,
+        "array_ms": 5.3309133634719705,
+        "xclbin_ms": 5.416213363471971,
+        "elf_ms": 5.711032113471971,
+        "pdi_oh_ms": 0.29481874999999996,
+        "ddr_read_mb": 294.649856,
+        "ddr_write_mb": 4.194304,
+        "ach_ddr_gbs": 55.27192732468221,
+        "core_step_cyc": 747.0,
+        "vmac_pct": 19.0,
+        "roofs": {
+          "R1_DDR": 9590773,
+          "R2_STREAM": 4456448,
+          "R4_VLIW": 6119424,
+          "R5_MAC": 1048576
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "moe_dn_256": {
+        "name": "moe_dn_256",
+        "kind": "moe_w4",
+        "pdi_kb": 111.9,
+        "n_iters": 8192,
+        "total_cycles": 4798931,
+        "array_ms": 2.6660727928470966,
+        "xclbin_ms": 2.751372792847097,
+        "elf_ms": 3.0462965428470965,
+        "pdi_oh_ms": 0.29492375,
+        "ddr_read_mb": 147.324928,
+        "ddr_write_mb": 16.777216,
+        "ach_ddr_gbs": 55.25915436190016,
+        "core_step_cyc": 180.0,
+        "vmac_pct": 43.2,
+        "roofs": {
+          "R1_DDR": 4795386,
+          "R2_STREAM": 2228224,
+          "R4_VLIW": 1474560,
+          "R5_MAC": 524288
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "gdn_qkv": {
+        "name": "gdn_qkv",
+        "kind": "dense_w8",
+        "pdi_kb": 120.4,
+        "n_iters": 780,
+        "total_cycles": 1798231,
+        "array_ms": 0.9990172769269361,
+        "xclbin_ms": 1.084317276926936,
+        "elf_ms": 1.393521026926936,
+        "pdi_oh_ms": 0.30920374999999994,
+        "ddr_read_mb": 41.693184,
+        "ddr_write_mb": 12.77952,
+        "ach_ddr_gbs": 41.73419715848344,
+        "core_step_cyc": 1992.0,
+        "body_cyc": 1938,
+        "wavefront_cascade": true,
+        "a1_depth1_stall_cyc": 60892,
+        "vmac_pct": 52.8,
+        "roofs": {
+          "R1_DDR": 1763765,
+          "R2_STREAM": 798720,
+          "R3_L1": 930670,
+          "R4_VLIW": 1599078,
+          "R5_MAC": 798720
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "qsa_qkv": {
+        "name": "qsa_qkv",
+        "kind": "dense_w8",
+        "pdi_kb": 118.2,
+        "n_iters": 616,
+        "total_cycles": 1448975,
+        "array_ms": 0.8049858601483484,
+        "xclbin_ms": 0.8902858601483484,
+        "elf_ms": 1.1958146101483484,
+        "pdi_oh_ms": 0.30552875,
+        "ddr_read_mb": 33.792,
+        "ddr_write_mb": 10.092544,
+        "ach_ddr_gbs": 41.97837710313642,
+        "core_step_cyc": 1992.0,
+        "body_cyc": 1938,
+        "wavefront_cascade": true,
+        "a1_depth1_stall_cyc": 51524,
+        "vmac_pct": 52.8,
+        "roofs": {
+          "R1_DDR": 1416709,
+          "R2_STREAM": 630784,
+          "R3_L1": 740982,
+          "R4_VLIW": 1265418,
+          "R5_MAC": 630784
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "attn_ssm_out1": {
+        "name": "attn_ssm_out1",
+        "kind": "dense_w8",
+        "pdi_kb": 125.4,
+        "n_iters": 256,
+        "total_cycles": 602502,
+        "array_ms": 0.3347233361152549,
+        "xclbin_ms": 0.4200233361152549,
+        "elf_ms": 0.737627086115255,
+        "pdi_oh_ms": 0.31760375,
+        "ddr_read_mb": 13.369344,
+        "ddr_write_mb": 4.194304,
+        "ach_ddr_gbs": 39.9414757129349,
+        "core_step_cyc": 1992.0,
+        "body_cyc": 1938,
+        "wavefront_cascade": true,
+        "a1_depth1_stall_cyc": 18736,
+        "vmac_pct": 52.8,
+        "roofs": {
+          "R1_DDR": 570236,
+          "R2_STREAM": 262144,
+          "R3_L1": 303272,
+          "R4_VLIW": 523896,
+          "R5_MAC": 262144
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "hc_down": {
+        "name": "hc_down",
+        "kind": "dense_w8",
+        "pdi_kb": 82.4,
+        "n_iters": 72,
+        "total_cycles": 284562,
+        "array_ms": 0.15809025888637904,
+        "xclbin_ms": 0.24339025888637905,
+        "elf_ms": 0.488754008886379,
+        "pdi_oh_ms": 0.24536375,
+        "ddr_read_mb": 7.151616,
+        "ddr_write_mb": 1.179648,
+        "ach_ddr_gbs": 45.23755005765367,
+        "core_step_cyc": 1992.0,
+        "body_cyc": 1938,
+        "wavefront_cascade": true,
+        "a1_depth1_stall_cyc": 18736,
+        "vmac_pct": 52.8,
+        "roofs": {
+          "R1_DDR": 254496,
+          "R2_STREAM": 73728,
+          "R3_L1": 108784,
+          "R4_VLIW": 157368,
+          "R5_MAC": 73728
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "hc_up": {
+        "name": "hc_up",
+        "kind": "dense_w8",
+        "pdi_kb": 129.9,
+        "n_iters": 256,
+        "total_cycles": 394086,
+        "array_ms": 0.2189368246492003,
+        "xclbin_ms": 0.3042368246492003,
+        "elf_ms": 0.6294530746492003,
+        "pdi_oh_ms": 0.32521625,
+        "ddr_read_mb": 3.342336,
+        "ddr_write_mb": 8.388608,
+        "ach_ddr_gbs": 15.26621209271388,
+        "core_step_cyc": 978.0,
+        "body_cyc": 954,
+        "wavefront_cascade": true,
+        "a1_depth1_stall_cyc": 4912,
+        "vmac_pct": 26.8,
+        "roofs": {
+          "R1_DDR": 383643,
+          "R2_STREAM": 262144,
+          "R3_L1": 139174,
+          "R4_VLIW": 253302,
+          "R5_MAC": 65536
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "gdn_wy": {
+        "name": "gdn_wy",
+        "kind": "gdn_wy",
+        "pdi_kb": 347.5,
+        "n_iters": 64,
+        "total_cycles": 1299709,
+        "array_ms": 0.7220606580269239,
+        "xclbin_ms": 0.8073606580269239,
+        "elf_ms": 1.4980819080269239,
+        "pdi_oh_ms": 0.6907212500000001,
+        "ddr_read_mb": 8.912896,
+        "ddr_write_mb": 4.194304,
+        "ach_ddr_gbs": 12.343694260195601,
+        "core_step_cyc": 19103.9,
+        "qk_depth1_stall_cyc": 67968,
+        "vmac_pct": 11.3,
+        "nop_pct": 23.4,
+        "callee_breakdown": {
+          "_ZL16build_decay_blksPK8bfloat16PS_S2_": {
+            "calls": 1,
+            "cycles": 428,
+            "vmac": 4,
+            "nop": 22
+          },
+          "_ZL12scale_to_bfpPK8bfloat16iS1_Ph": {
+            "calls": 3,
+            "cycles": 1848,
+            "vmac": 3,
+            "nop": 417
+          },
+          "_ZL14gemm_16x16_blkPKhS0_iP8bfloat16": {
+            "calls": 2,
+            "cycles": 1236,
+            "vmac": 128,
+            "nop": 106
+          },
+          "_ZL15invert_16x16_ltPK8bfloat16Ph": {
+            "calls": 1,
+            "cycles": 2090,
+            "vmac": 120,
+            "nop": 618
+          },
+          "_ZL14scale_T_to_bfpPK8bfloat16iS1_Ph": {
+            "calls": 3,
+            "cycles": 2586.0,
+            "vmac": 80.0,
+            "nop": 996.0
+          },
+          "_ZL11gemm_16_matPKhS0_iPhPf": {
+            "calls": 2,
+            "cycles": 1310.0,
+            "vmac": 96.0,
+            "nop": 346.0
+          },
+          "_ZL12matmul_statePKhPK8bfloat16S3_Pfi": {
+            "calls": 2,
+            "cycles": 3394,
+            "vmac": 1024,
+            "nop": 214
+          },
+          "gdn_wy_chunk_inline": {
+            "calls": 1,
+            "cycles": 6181.9,
+            "vmac": 700,
+            "nop": 1744
+          }
+        },
+        "roofs": {
+          "R1_DDR": 368640,
+          "R3_L1": 1290616,
+          "R4_VLIW": 1222648,
+          "R5_MAC": 137920
+        },
+        "bottleneck": "R4_CORE_VLIW_EXPOSED_RAW_BUBBLES"
+      },
+      "qsa_fa": {
+        "name": "qsa_fa",
+        "kind": "qsa_fa",
+        "pdi_kb": 288.7,
+        "n_iters": 512,
+        "n_active_tiles": 272,
+        "n_skip_tiles": 240,
+        "total_cycles": 2332500,
+        "core_active_cycles": 1085360,
+        "kv_dma_stall_cycles": 1162271,
+        "array_ms": 1.2958332238296164,
+        "xclbin_ms": 1.3811332238296163,
+        "elf_ms": 1.9731544738296165,
+        "pdi_oh_ms": 0.59202125,
+        "ddr_read_mb": 4.718592,
+        "ddr_write_mb": 4.194304,
+        "offdiag_tile_cyc": 3771,
+        "pv_zloop_ii": 92,
+        "pv_zloop_nop": 28,
+        "vmac_pct": 26.3,
+        "roofs": {
+          "R1_DDR": 250675,
+          "R2_STREAM": 1179648,
+          "R3_L1": 2247631,
+          "R4_VLIW": 1085360,
+          "R5_MAC": 269280
+        },
+        "bottleneck": "R3_L1_SINGLE_BUF_KV_AND_FP32_MUL_II92"
+      }
+    },
+    "per_op_mape": 1.950222979021393,
+    "emu_npu40_elf_ms": 498.23600858576833,
+    "sil_npu40_elf_ms": 497.21907009370625,
+    "emu_npu40_arr_ms": 405.90890858576836,
+    "err40_pct": 0.20452523912054066
+  },
+  "v5": {
+    "ops": {
+      "moe_gu_256": {
+        "name": "moe_gu_256",
+        "kind": "moe_w4",
+        "pdi_kb": 111.8,
+        "n_iters": 8192,
+        "total_cycles": 9595644,
+        "array_ms": 5.3309133634719705,
+        "xclbin_ms": 5.416213363471971,
+        "elf_ms": 5.711032113471971,
+        "pdi_oh_ms": 0.29481874999999996,
+        "ddr_read_mb": 294.649856,
+        "ddr_write_mb": 4.194304,
+        "ach_ddr_gbs": 55.27192732468221,
+        "core_step_cyc": 747.0,
+        "vmac_pct": 19.0,
+        "roofs": {
+          "R1_DDR": 9590773,
+          "R2_STREAM": 4456448,
+          "R4_VLIW": 6119424,
+          "R5_MAC": 1048576
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "moe_dn_256": {
+        "name": "moe_dn_256",
+        "kind": "moe_w4",
+        "pdi_kb": 111.9,
+        "n_iters": 8192,
+        "total_cycles": 4798931,
+        "array_ms": 2.6660727928470966,
+        "xclbin_ms": 2.751372792847097,
+        "elf_ms": 3.0462965428470965,
+        "pdi_oh_ms": 0.29492375,
+        "ddr_read_mb": 147.324928,
+        "ddr_write_mb": 16.777216,
+        "ach_ddr_gbs": 55.25915436190016,
+        "core_step_cyc": 180.0,
+        "vmac_pct": 43.2,
+        "roofs": {
+          "R1_DDR": 4795386,
+          "R2_STREAM": 2228224,
+          "R4_VLIW": 1474560,
+          "R5_MAC": 524288
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "gdn_qkv": {
+        "name": "gdn_qkv",
+        "kind": "dense_w8",
+        "pdi_kb": 116.7,
+        "n_iters": 780,
+        "total_cycles": 1798231,
+        "array_ms": 0.9990172769269361,
+        "xclbin_ms": 1.084317276926936,
+        "elf_ms": 1.387431026926936,
+        "pdi_oh_ms": 0.30311374999999996,
+        "ddr_read_mb": 41.693184,
+        "ddr_write_mb": 12.77952,
+        "ach_ddr_gbs": 41.73419715848344,
+        "core_step_cyc": 1830.0,
+        "body_cyc": 1736,
+        "wavefront_cascade": false,
+        "a1_depth1_stall_cyc": 60892,
+        "vmac_pct": 59.0,
+        "roofs": {
+          "R1_DDR": 1763765,
+          "R2_STREAM": 798720,
+          "R3_L1": 886080,
+          "R4_VLIW": 1428128,
+          "R5_MAC": 798720
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "qsa_qkv": {
+        "name": "qsa_qkv",
+        "kind": "dense_w8",
+        "pdi_kb": 114.5,
+        "n_iters": 616,
+        "total_cycles": 1448975,
+        "array_ms": 0.8049858601483484,
+        "xclbin_ms": 0.8902858601483484,
+        "elf_ms": 1.1897246101483483,
+        "pdi_oh_ms": 0.29943875,
+        "ddr_read_mb": 33.792,
+        "ddr_write_mb": 10.092544,
+        "ach_ddr_gbs": 41.97837710313642,
+        "core_step_cyc": 1830.0,
+        "body_cyc": 1736,
+        "wavefront_cascade": false,
+        "a1_depth1_stall_cyc": 51524,
+        "vmac_pct": 59.0,
+        "roofs": {
+          "R1_DDR": 1416709,
+          "R2_STREAM": 630784,
+          "R3_L1": 703252,
+          "R4_VLIW": 1127896,
+          "R5_MAC": 630784
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "attn_ssm_out1": {
+        "name": "attn_ssm_out1",
+        "kind": "dense_w8",
+        "pdi_kb": 121.7,
+        "n_iters": 256,
+        "total_cycles": 602502,
+        "array_ms": 0.3347233361152549,
+        "xclbin_ms": 0.4200233361152549,
+        "elf_ms": 0.7315370861152549,
+        "pdi_oh_ms": 0.31151375000000003,
+        "ddr_read_mb": 13.369344,
+        "ddr_write_mb": 4.194304,
+        "ach_ddr_gbs": 39.9414757129349,
+        "core_step_cyc": 1830.0,
+        "body_cyc": 1736,
+        "wavefront_cascade": false,
+        "a1_depth1_stall_cyc": 18736,
+        "vmac_pct": 59.0,
+        "roofs": {
+          "R1_DDR": 570236,
+          "R2_STREAM": 262144,
+          "R3_L1": 289552,
+          "R4_VLIW": 468704,
+          "R5_MAC": 262144
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "hc_down": {
+        "name": "hc_down",
+        "kind": "dense_w8",
+        "pdi_kb": 78.7,
+        "n_iters": 72,
+        "total_cycles": 284562,
+        "array_ms": 0.15809025888637904,
+        "xclbin_ms": 0.24339025888637905,
+        "elf_ms": 0.48266400888637906,
+        "pdi_oh_ms": 0.23927375,
+        "ddr_read_mb": 7.151616,
+        "ddr_write_mb": 1.179648,
+        "ach_ddr_gbs": 45.23755005765367,
+        "core_step_cyc": 1830.0,
+        "body_cyc": 1736,
+        "wavefront_cascade": false,
+        "a1_depth1_stall_cyc": 18736,
+        "vmac_pct": 59.0,
+        "roofs": {
+          "R1_DDR": 254496,
+          "R2_STREAM": 73728,
+          "R3_L1": 95064,
+          "R4_VLIW": 131984,
+          "R5_MAC": 73728
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "hc_up": {
+        "name": "hc_up",
+        "kind": "dense_w8",
+        "pdi_kb": 125.3,
+        "n_iters": 256,
+        "total_cycles": 394086,
+        "array_ms": 0.2189368246492003,
+        "xclbin_ms": 0.3042368246492003,
+        "elf_ms": 0.6216830746492004,
+        "pdi_oh_ms": 0.31744625000000004,
+        "ddr_read_mb": 3.342336,
+        "ddr_write_mb": 8.388608,
+        "ach_ddr_gbs": 15.26621209271388,
+        "core_step_cyc": 848.0,
+        "body_cyc": 824,
+        "wavefront_cascade": false,
+        "a1_depth1_stall_cyc": 4912,
+        "vmac_pct": 31.1,
+        "roofs": {
+          "R1_DDR": 383643,
+          "R2_STREAM": 262144,
+          "R3_L1": 136336,
+          "R4_VLIW": 217184,
+          "R5_MAC": 65536
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "gdn_wy": {
+        "name": "gdn_wy",
+        "kind": "gdn_wy",
+        "pdi_kb": 351.0,
+        "n_iters": 64,
+        "total_cycles": 885693,
+        "array_ms": 0.49205176913803494,
+        "xclbin_ms": 0.577351769138035,
+        "elf_ms": 1.273979269138035,
+        "pdi_oh_ms": 0.6966275000000001,
+        "ddr_read_mb": 8.912896,
+        "ddr_write_mb": 4.194304,
+        "ach_ddr_gbs": 18.113736316025058,
+        "core_step_cyc": 12634.9,
+        "qk_depth1_stall_cyc": 67968,
+        "vmac_pct": 17.0,
+        "nop_pct": 14.7,
+        "callee_breakdown": {
+          "_ZL16build_decay_blksPK8bfloat16PS_S2_": {
+            "calls": 1,
+            "cycles": 264,
+            "vmac": 2,
+            "nop": 46
+          },
+          "_ZL12scale_to_bfpPK8bfloat16iS1_Ph": {
+            "calls": 3,
+            "cycles": 1055,
+            "vmac": 48,
+            "nop": 414
+          },
+          "_ZL14gemm_16x16_blkPKhS0_P8bfloat16": {
+            "calls": 2,
+            "cycles": 550,
+            "vmac": 128,
+            "nop": 10
+          },
+          "_ZL11bcast_rows8PK8bfloat16": {
+            "calls": 1,
+            "cycles": 66,
+            "vmac": 0,
+            "nop": 8
+          },
+          "_ZL15invert_16x16_ltPK8bfloat16Ph": {
+            "calls": 1,
+            "cycles": 696,
+            "vmac": 59,
+            "nop": 150
+          },
+          "_ZL14scale_T_to_bfpPK8bfloat16iS1_Ph": {
+            "calls": 3,
+            "cycles": 1611.0,
+            "vmac": 92.0,
+            "nop": 420.0
+          },
+          "_ZL11gemm_16_matPKhS0_iPhPf": {
+            "calls": 2,
+            "cycles": 962.0,
+            "vmac": 96.0,
+            "nop": 116.0
+          },
+          "_ZL12matmul_statePKhPK8bfloat16S3_Pfi": {
+            "calls": 2,
+            "cycles": 3394,
+            "vmac": 1024,
+            "nop": 214
+          },
+          "gdn_wy_chunk_inline": {
+            "calls": 1,
+            "cycles": 4006.9,
+            "vmac": 700,
+            "nop": 478
+          }
+        },
+        "roofs": {
+          "R1_DDR": 368640,
+          "R3_L1": 876600,
+          "R4_VLIW": 808632,
+          "R5_MAC": 137536
+        },
+        "bottleneck": "R4_CORE_VLIW_EXPOSED_RAW_BUBBLES"
+      },
+      "qsa_fa": {
+        "name": "qsa_fa",
+        "kind": "qsa_fa",
+        "pdi_kb": 268.2,
+        "n_iters": 1024,
+        "n_active_tiles": 528,
+        "n_skip_tiles": 496,
+        "total_cycles": 1303550,
+        "core_active_cycles": 637920,
+        "kv_dma_stall_cycles": 580761,
+        "array_ms": 0.7241943349407273,
+        "xclbin_ms": 0.8094943349407273,
+        "elf_ms": 1.3670755849407272,
+        "pdi_oh_ms": 0.55758125,
+        "ddr_read_mb": 4.718592,
+        "ddr_write_mb": 4.194304,
+        "offdiag_tile_cyc": 1098,
+        "pv_zloop_ii": 41,
+        "pv_zloop_nop": 4,
+        "vmac_pct": 17.9,
+        "roofs": {
+          "R1_DDR": 250675,
+          "R2_STREAM": 1179648,
+          "R3_L1": 1218681,
+          "R4_VLIW": 637920,
+          "R5_MAC": 103488
+        },
+        "bottleneck": "R4_CORE_VLIW_SCHEDULE"
+      }
+    },
+    "per_op_mape": 3.3743900925143677,
+    "emu_npu40_elf_ms": 484.96494053021274,
+    "sil_npu40_elf_ms": 479.0372147690505,
+    "emu_npu40_arr_ms": 393.2922530302128,
+    "err40_pct": 1.2374248969404373
+  },
+  "v6": {
+    "ops": {
+      "moe_gu_256": {
+        "name": "moe_gu_256",
+        "kind": "moe_w4",
+        "pdi_kb": 111.8,
+        "n_iters": 8192,
+        "total_cycles": 9595644,
+        "array_ms": 5.3309133634719705,
+        "xclbin_ms": 5.416213363471971,
+        "elf_ms": 5.711032113471971,
+        "pdi_oh_ms": 0.29481874999999996,
+        "ddr_read_mb": 294.649856,
+        "ddr_write_mb": 4.194304,
+        "ach_ddr_gbs": 55.27192732468221,
+        "core_step_cyc": 747.0,
+        "vmac_pct": 19.0,
+        "roofs": {
+          "R1_DDR": 9590773,
+          "R2_STREAM": 4456448,
+          "R4_VLIW": 6119424,
+          "R5_MAC": 1048576
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "moe_dn_256": {
+        "name": "moe_dn_256",
+        "kind": "moe_w4",
+        "pdi_kb": 111.9,
+        "n_iters": 8192,
+        "total_cycles": 4798931,
+        "array_ms": 2.6660727928470966,
+        "xclbin_ms": 2.751372792847097,
+        "elf_ms": 3.0462965428470965,
+        "pdi_oh_ms": 0.29492375,
+        "ddr_read_mb": 147.324928,
+        "ddr_write_mb": 16.777216,
+        "ach_ddr_gbs": 55.25915436190016,
+        "core_step_cyc": 180.0,
+        "vmac_pct": 43.2,
+        "roofs": {
+          "R1_DDR": 4795386,
+          "R2_STREAM": 2228224,
+          "R4_VLIW": 1474560,
+          "R5_MAC": 524288
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "gdn_qkv": {
+        "name": "gdn_qkv",
+        "kind": "dense_w8",
+        "pdi_kb": 121.2,
+        "n_iters": 780,
+        "total_cycles": 1542684,
+        "array_ms": 0.8570469037572835,
+        "xclbin_ms": 0.9423469037572836,
+        "elf_ms": 1.2530206537572837,
+        "pdi_oh_ms": 0.31067374999999997,
+        "ddr_read_mb": 27.537408,
+        "ddr_write_mb": 12.77952,
+        "ach_ddr_gbs": 32.13057287678927,
+        "core_step_cyc": 1830.0,
+        "body_cyc": 1736,
+        "wavefront_cascade": false,
+        "a1_depth1_stall_cyc": 60892,
+        "vmac_pct": 59.0,
+        "roofs": {
+          "R1_DDR": 1318504,
+          "R2_STREAM": 798720,
+          "R3_L1": 886080,
+          "R4_VLIW": 1428128,
+          "R5_MAC": 798720
+        },
+        "bottleneck": "R4_BODY_VLIW_AND_CASCADE_WAVEFRONT"
+      },
+      "qsa_qkv": {
+        "name": "qsa_qkv",
+        "kind": "dense_w8",
+        "pdi_kb": 119.0,
+        "n_iters": 616,
+        "total_cycles": 1230885,
+        "array_ms": 0.683824769941732,
+        "xclbin_ms": 0.7691247699417321,
+        "elf_ms": 1.076123519941732,
+        "pdi_oh_ms": 0.30699875000000004,
+        "ddr_read_mb": 21.99552,
+        "ddr_write_mb": 10.092544,
+        "ach_ddr_gbs": 32.16543326132251,
+        "core_step_cyc": 1830.0,
+        "body_cyc": 1736,
+        "wavefront_cascade": false,
+        "a1_depth1_stall_cyc": 51524,
+        "vmac_pct": 59.0,
+        "roofs": {
+          "R1_DDR": 1049392,
+          "R2_STREAM": 630784,
+          "R3_L1": 703252,
+          "R4_VLIW": 1127896,
+          "R5_MAC": 630784
+        },
+        "bottleneck": "R4_BODY_VLIW_AND_CASCADE_WAVEFRONT"
+      },
+      "attn_ssm_out1": {
+        "name": "attn_ssm_out1",
+        "kind": "dense_w8",
+        "pdi_kb": 121.7,
+        "n_iters": 256,
+        "total_cycles": 602502,
+        "array_ms": 0.3347233361152549,
+        "xclbin_ms": 0.4200233361152549,
+        "elf_ms": 0.7315370861152549,
+        "pdi_oh_ms": 0.31151375000000003,
+        "ddr_read_mb": 13.369344,
+        "ddr_write_mb": 4.194304,
+        "ach_ddr_gbs": 39.9414757129349,
+        "core_step_cyc": 1830.0,
+        "body_cyc": 1736,
+        "wavefront_cascade": false,
+        "a1_depth1_stall_cyc": 18736,
+        "vmac_pct": 59.0,
+        "roofs": {
+          "R1_DDR": 570236,
+          "R2_STREAM": 262144,
+          "R3_L1": 289552,
+          "R4_VLIW": 468704,
+          "R5_MAC": 262144
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "hc_down": {
+        "name": "hc_down",
+        "kind": "dense_w8",
+        "pdi_kb": 78.7,
+        "n_iters": 72,
+        "total_cycles": 284562,
+        "array_ms": 0.15809025888637904,
+        "xclbin_ms": 0.24339025888637905,
+        "elf_ms": 0.48266400888637906,
+        "pdi_oh_ms": 0.23927375,
+        "ddr_read_mb": 7.151616,
+        "ddr_write_mb": 1.179648,
+        "ach_ddr_gbs": 45.23755005765367,
+        "core_step_cyc": 1830.0,
+        "body_cyc": 1736,
+        "wavefront_cascade": false,
+        "a1_depth1_stall_cyc": 18736,
+        "vmac_pct": 59.0,
+        "roofs": {
+          "R1_DDR": 254496,
+          "R2_STREAM": 73728,
+          "R3_L1": 95064,
+          "R4_VLIW": 131984,
+          "R5_MAC": 73728
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "hc_up": {
+        "name": "hc_up",
+        "kind": "dense_w8",
+        "pdi_kb": 129.8,
+        "n_iters": 256,
+        "total_cycles": 369952,
+        "array_ms": 0.2055288798239343,
+        "xclbin_ms": 0.2908288798239343,
+        "elf_ms": 0.6158351298239343,
+        "pdi_oh_ms": 0.32500624999999994,
+        "ddr_read_mb": 2.4576,
+        "ddr_write_mb": 8.388608,
+        "ach_ddr_gbs": 11.957443655146154,
+        "core_step_cyc": 848.0,
+        "body_cyc": 824,
+        "wavefront_cascade": false,
+        "a1_depth1_stall_cyc": 4912,
+        "vmac_pct": 31.1,
+        "roofs": {
+          "R1_DDR": 354709,
+          "R2_STREAM": 262144,
+          "R3_L1": 136336,
+          "R4_VLIW": 217184,
+          "R5_MAC": 65536
+        },
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+      },
+      "gdn_wy": {
+        "name": "gdn_wy",
+        "kind": "gdn_wy",
+        "pdi_kb": 340.5,
+        "n_iters": 64,
+        "total_cycles": 505122,
+        "array_ms": 0.280623369138035,
+        "xclbin_ms": 0.36592336913803497,
+        "elf_ms": 1.044884619138035,
+        "pdi_oh_ms": 0.6789612500000001,
+        "ddr_read_mb": 8.912896,
+        "ddr_write_mb": 4.194304,
+        "ach_ddr_gbs": 31.76106119521308,
+        "core_step_cyc": 7733.9,
+        "qk_depth1_stall_cyc": 0,
+        "vmac_pct": 32.8,
+        "nop_pct": 13.8,
+        "callee_breakdown": {
+          "_ZL16build_decay_blksPK8bfloat16PS_S2_": {
+            "calls": 1,
+            "cycles": 364,
+            "vmac": 6,
+            "nop": 66
+          },
+          "_ZL12scale_to_bfpPK8bfloat16iS1_Phi": {
+            "calls": 6,
+            "cycles": 1193.9,
+            "vmac": 220.5,
+            "nop": 78.0
+          },
+          "_ZL14gemm_16x16_blkPKhS0_P8bfloat16": {
+            "calls": 2,
+            "cycles": 206,
+            "vmac": 128,
+            "nop": 8
+          },
+          "_ZL11bcast_rows8PK8bfloat16": {
+            "calls": 1,
+            "cycles": 66,
+            "vmac": 0,
+            "nop": 8
+          },
+          "_ZL15invert_16x16_ltPK8bfloat16Ph": {
+            "calls": 1,
+            "cycles": 735,
+            "vmac": 59,
+            "nop": 207
+          },
+          "_ZL11gemm_16_matPKhS0_iPhPf": {
+            "calls": 2,
+            "cycles": 564.0,
+            "vmac": 256.0,
+            "nop": 28.0
+          },
+          "_ZL16matmul_state_bfpPKhS0_Pfi": {
+            "calls": 2,
+            "cycles": 2630,
+            "vmac": 1024,
+            "nop": 426
+          },
+          "_ZL16update_state_bfpPKhPhS0_S0_8bfloat16S2_": {
+            "calls": 1,
+            "cycles": 1229,
+            "vmac": 770,
+            "nop": 106
+          },
+          "gdn_wy_chunk_inline": {
+            "calls": 1,
+            "cycles": 715.9,
+            "vmac": 60,
+            "nop": 133
+          }
+        },
+        "roofs": {
+          "R1_DDR": 368640,
+          "R3_L1": 494967,
+          "R4_VLIW": 494967,
+          "R5_MAC": 161503
+        },
+        "bottleneck": "R4_CORE_VLIW_EXPOSED_RAW_BUBBLES"
+      },
+      "qsa_fa": {
+        "name": "qsa_fa",
+        "kind": "qsa_fa",
+        "pdi_kb": 177.6,
+        "n_iters": 1024,
+        "n_active_tiles": 528,
+        "n_skip_tiles": 496,
+        "total_cycles": 775764,
+        "core_active_cycles": 619104,
+        "kv_dma_stall_cycles": 71791,
+        "array_ms": 0.43097989049628294,
+        "xclbin_ms": 0.516279890496283,
+        "elf_ms": 0.921611140496283,
+        "pdi_oh_ms": 0.40533125000000003,
+        "ddr_read_mb": 4.718592,
+        "ddr_write_mb": 4.194304,
+        "offdiag_tile_cyc": 1098,
+        "pv_zloop_ii": 41,
+        "pv_zloop_nop": 4,
+        "vmac_pct": 17.9,
+        "roofs": {
+          "R1_DDR": 250675,
+          "R2_STREAM": 663552,
+          "R3_L1": 690895,
+          "R4_VLIW": 619104,
+          "R5_MAC": 103488
+        },
+        "bottleneck": "R4_CORE_VLIW_SCHEDULE"
+      }
+    },
+    "per_op_mape": 2.558951266906201,
+    "emu_npu40_elf_ms": 468.4691344886126,
+    "sil_npu40_elf_ms": 470.01027152873576,
+    "emu_npu40_arr_ms": 378.54653448861256,
+    "err40_pct": -0.3278943319920453
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "iso": {
+    "moe_gu_256": {
+      "pdi_kb": 111.8,
+      "med_ms": 5.627913982607424,
+      "smu": {
+        "npuclk_mhz": 797.0,
+        "fclk_mhz": 1849.0,
+        "gfxclk_mhz": 2900.0,
+        "socket_w": 63.83,
+        "gfx_act_pct": 1.0
+      }
+    },
+    "moe_dn_256": {
+      "pdi_kb": 111.9,
+      "med_ms": 3.039567032828927,
+      "smu": {
+        "npuclk_mhz": 850.0,
+        "fclk_mhz": 1856.0,
+        "gfxclk_mhz": 2900.0,
+        "socket_w": 63.495,
+        "gfx_act_pct": 1.0
+      }
+    },
+    "gdn_qkv": {
+      "pdi_kb": 121.2,
+      "med_ms": 1.3119144132360816,
+      "smu": {
+        "npuclk_mhz": 890.0,
+        "fclk_mhz": 1863.0,
+        "gfxclk_mhz": 2900.0,
+        "socket_w": 63.332,
+        "gfx_act_pct": 1.0
+      }
+    },
+    "qsa_qkv": {
+      "pdi_kb": 119.0,
+      "med_ms": 1.124851405620575,
+      "smu": {
+        "npuclk_mhz": 919.0,
+        "fclk_mhz": 1867.0,
+        "gfxclk_mhz": 2900.0,
+        "socket_w": 63.142,
+        "gfx_act_pct": 1.0
+      }
+    },
+    "attn_ssm_out1": {
+      "pdi_kb": 121.7,
+      "med_ms": 0.7386330980807543,
+      "smu": {
+        "npuclk_mhz": 957.0,
+        "fclk_mhz": 1872.0,
+        "gfxclk_mhz": 2900.0,
+        "socket_w": 62.775,
+        "gfx_act_pct": 1.0
+      }
+    },
+    "hc_down": {
+      "pdi_kb": 78.7,
+      "med_ms": 0.5112389335408807,
+      "smu": {
+        "npuclk_mhz": 986.0,
+        "fclk_mhz": 1877.0,
+        "gfxclk_mhz": 2900.0,
+        "socket_w": 62.514,
+        "gfx_act_pct": 1.0
+      }
+    },
+    "hc_up": {
+      "pdi_kb": 129.8,
+      "med_ms": 0.6357586244121194,
+      "smu": {
+        "npuclk_mhz": 1007.0,
+        "fclk_mhz": 1880.0,
+        "gfxclk_mhz": 2900.0,
+        "socket_w": 62.287,
+        "gfx_act_pct": 1.0
+      }
+    },
+    "gdn_wy": {
+      "pdi_kb": 340.5,
+      "med_ms": 1.048147096298635,
+      "smu": {
+        "npuclk_mhz": 1042.0,
+        "fclk_mhz": 1885.0,
+        "gfxclk_mhz": 2900.0,
+        "socket_w": 62.172,
+        "gfx_act_pct": 1.0
+      }
+    },
+    "qsa_fa": {
+      "pdi_kb": 177.6,
+      "med_ms": 0.9453980019316077,
+      "smu": {
+        "npuclk_mhz": 1073.0,
+        "fclk_mhz": 1890.0,
+        "gfxclk_mhz": 2900.0,
+        "socket_w": 62.029,
+        "gfx_act_pct": 1.0
+      }
+    }
+  },
+  "e2e": {
+    "v6_npu_hc_256": {
+      "median_ms": 607.8835579100996,
+      "tps": 842.2665711838847,
+      "runs": [
+        664.5515258423984,
+        593.9788362011313,
+        596.1029510945082,
+        607.8835579100996,
+        610.2022109553218
+      ],
+      "buckets": {
+        "moe_gu_swiglu": 225.63243750482798,
+        "moe_down": 121.13460502587259,
+        "dense_qkv": 50.67266384139657,
+        "dense_out": 29.463833663612604,
+        "dense_hc": 94.72293639555573,
+        "gdn_wy": 32.51194325275719,
+        "qsa_fa": 9.437187109142542,
+        "host_moe": 13.344260398298502,
+        "host_conv": 4.755974980071187,
+        "host_resid": 6.631050258874893,
+        "host_rms": 3.0002123676240444,
+        "host_rtr": 4.214577609673142,
+        "host_hc": 0.0,
+        "bo_sync": 11.870846850797534
+      },
+      "smu": {
+        "npuclk_mhz": 1741.0,
+        "fclk_mhz": 1990.0,
+        "gfxclk_mhz": 2900.0,
+        "socket_w": 90.771,
+        "gfx_act_pct": 1.0
+      }
+    },
+    "v6_hetero_hc_256": {
+      "median_ms": 560.2477230131626,
+      "tps": 913.881447382466,
+      "runs": [
+        569.8581668548286,
+        565.2102520689368,
+        557.371468981728,
+        556.9640910252929,
+        560.2477230131626
+      ],
+      "buckets": {
+        "moe_gu_swiglu": 226.53830307535827,
+        "moe_down": 121.2774277664721,
+        "dense_qkv": 51.08927330002189,
+        "dense_out": 29.7498251311481,
+        "dense_hc": 0.0,
+        "gdn_wy": 31.922293128445745,
+        "qsa_fa": 9.433149127289653,
+        "host_moe": 13.487444026395679,
+        "host_conv": 4.716066177934408,
+        "host_resid": 0.0,
+        "host_rms": 0.0,
+        "host_rtr": 4.072339273989201,
+        "host_hc": 55.55248283781111,
+        "bo_sync": 11.92698860540986
+      },
+      "smu": {
+        "npuclk_mhz": 1806.0,
+        "fclk_mhz": 1999.0,
+        "gfxclk_mhz": 2900.0,
+        "socket_w": 103.617,
+        "gfx_act_pct": 1.0
+      }
+    }
+  }
+}

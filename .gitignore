@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+build/
+*.o
+*.elf
+*.xclbin
+*.pdi
+*.bin
+*.ll
+*.s
+*.mlir
+# Exclude multi-MB raw per-event trace dumps (keep compact summaries & PNG charts)
+results/opt_rounds/
+results/W*_event_time.json

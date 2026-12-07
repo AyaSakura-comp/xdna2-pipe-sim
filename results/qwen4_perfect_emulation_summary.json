@@ -1,0 +1,248 @@
+{
+  "v4_per_op_mape_pct": 2.18,
+  "e2e_sim": {
+    "v4_npu": {
+      "npu_buckets_ms": {
+        "moe_gu_swiglu": 228.44360055970014,
+        "moe_down": 121.85403172866442,
+        "dense_qkv": 53.76767162042839,
+        "dense_out": 29.508978155747016,
+        "dense_hc": 89.47064166517396,
+        "gdn_wy": 45.827420157715366,
+        "qsa_fa": 20.245175510740093
+      },
+      "npu_total_ms": 589.1175193981694,
+      "pdi_reload_tax_ms": 120.9135,
+      "host_total_ms": 55.09809893555939,
+      "total_ms": 644.2156183337288,
+      "tps": 794.7649597882988
+    },
+    "v5_npu": {
+      "npu_buckets_ms": {
+        "moe_gu_swiglu": 228.44360055970014,
+        "moe_down": 121.85403172866442,
+        "dense_qkv": 53.52407162042839,
+        "dense_out": 29.265378155747015,
+        "dense_hc": 88.36184166517396,
+        "gdn_wy": 38.820987067778994,
+        "qsa_fa": 13.949647691191222
+      },
+      "npu_total_ms": 574.2195584886841,
+      "pdi_reload_tax_ms": 119.15028749999999,
+      "host_total_ms": 55.09809893555939,
+      "total_ms": 629.3176574242435,
+      "tps": 813.5795872875757
+    },
+    "v4_het": {
+      "npu_buckets_ms": {
+        "moe_gu_swiglu": 228.44106605520426,
+        "moe_down": 121.85165700380577,
+        "dense_qkv": 53.76340949860473,
+        "dense_out": 29.50471603392336,
+        "dense_hc": 0.0,
+        "gdn_wy": 44.85897355698554,
+        "qsa_fa": 19.683090969003906
+      },
+      "npu_total_ms": 498.1029131175276,
+      "pdi_reload_tax_ms": 75.2671,
+      "host_total_ms": 110.38397834636271,
+      "total_ms": 608.4868914638903,
+      "tps": 841.4314378543746
+    },
+    "v5_het": {
+      "npu_buckets_ms": {
+        "moe_gu_swiglu": 228.44106605520426,
+        "moe_down": 121.85165700380577,
+        "dense_qkv": 53.51980949860473,
+        "dense_out": 29.261116033923358,
+        "dense_hc": 0.0,
+        "gdn_wy": 38.1626248090608,
+        "qsa_fa": 13.644446364687358
+      },
+      "npu_total_ms": 484.8807197652863,
+      "pdi_reload_tax_ms": 74.61268749999999,
+      "host_total_ms": 110.38397834636271,
+      "total_ms": 595.2646981116491,
+      "tps": 860.1215587354858
+    }
+  },
+  "matched_clock_ab_ratios": {
+    "moe_norm": 0.9945,
+    "qsa_fa_pct": -31.0,
+    "gdn_wy_pct": -16.9,
+    "dense_qkv_pct": -8.7,
+    "dense_out_pct": -5.4
+  },
+  "clean_idle_v5_projected": {
+    "v5_npu_ms": 620.76,
+    "v5_npu_tps": 824.8,
+    "v5_het_ms": 604.59,
+    "v5_het_tps": 846.9
+  },
+  "hw_traces_v4_vs_v5": {
+    "qsa_fa": {
+      "v4_span": 230682.0,
+      "v5_span": 137451.0,
+      "v4_active": 66368.0,
+      "v5_active": 38229.0,
+      "v4_lock": 163770.0,
+      "v5_lock": 98557.0,
+      "v4_mem": 544.0,
+      "v5_mem": 665.0,
+      "v4_vec": 27865.0,
+      "v5_vec": 10203.0
+    },
+    "gdn_wy": {
+      "v4_span": 82262.0,
+      "v5_span": 57388.0,
+      "v4_active": 79054.0,
+      "v5_active": 53367.0,
+      "v4_lock": 3040.0,
+      "v5_lock": 3085.0,
+      "v4_mem": 168.0,
+      "v5_mem": 936.0,
+      "v4_vec": 9588.0,
+      "v5_vec": 9320.0
+    },
+    "dense_w8": {
+      "v4_span": 50707.0,
+      "v5_span": 48084.0,
+      "v4_active": 45676.0,
+      "v5_active": 42303.0,
+      "v4_lock": 4294.0,
+      "v5_lock": 4849.0,
+      "v4_mem": 737.0,
+      "v5_mem": 932.0,
+      "v4_vec": 16384.0,
+      "v5_vec": 16384.0
+    }
+  },
+  "scaling_L512_to_4096": {
+    "v4_hetero": [
+      {
+        "L": 512,
+        "total_ms": 607.3,
+        "tps": 843.0,
+        "moe_ms": 350.1,
+        "dense_ms": 82.3,
+        "gdn_ms": 44.9,
+        "qsa_ms": 19.7,
+        "host_ms": 110.4
+      },
+      {
+        "L": 1024,
+        "total_ms": 869.7,
+        "tps": 1177.5,
+        "moe_ms": 417.3,
+        "dense_ms": 122.2,
+        "gdn_ms": 66.4,
+        "qsa_ms": 58.4,
+        "host_ms": 205.3
+      },
+      {
+        "L": 2048,
+        "total_ms": 1632.4,
+        "tps": 1254.6,
+        "moe_ms": 715.1,
+        "dense_ms": 212.5,
+        "gdn_ms": 109.6,
+        "qsa_ms": 213.3,
+        "host_ms": 381.9
+      },
+      {
+        "L": 4096,
+        "total_ms": 3507.5,
+        "tps": 1167.8,
+        "moe_ms": 1375.2,
+        "dense_ms": 393.0,
+        "gdn_ms": 195.9,
+        "qsa_ms": 833.0,
+        "host_ms": 710.3
+      }
+    ],
+    "v5_hetero": [
+      {
+        "L": 512,
+        "total_ms": 594.1,
+        "tps": 861.8,
+        "moe_ms": 350.1,
+        "dense_ms": 81.8,
+        "gdn_ms": 38.2,
+        "qsa_ms": 13.6,
+        "host_ms": 110.4
+      },
+      {
+        "L": 1024,
+        "total_ms": 822.8,
+        "tps": 1244.5,
+        "moe_ms": 417.3,
+        "dense_ms": 112.0,
+        "gdn_ms": 52.9,
+        "qsa_ms": 35.3,
+        "host_ms": 205.3
+      },
+      {
+        "L": 2048,
+        "total_ms": 1493.8,
+        "tps": 1371.0,
+        "moe_ms": 715.1,
+        "dense_ms": 192.7,
+        "gdn_ms": 82.3,
+        "qsa_ms": 121.9,
+        "host_ms": 381.9
+      },
+      {
+        "L": 4096,
+        "total_ms": 3048.8,
+        "tps": 1343.5,
+        "moe_ms": 1375.2,
+        "dense_ms": 354.0,
+        "gdn_ms": 141.1,
+        "qsa_ms": 468.2,
+        "host_ms": 710.3
+      }
+    ],
+    "v5_zero_pdi": [
+      {
+        "L": 512,
+        "total_ms": 519.5,
+        "tps": 985.6,
+        "moe_ms": 326.5,
+        "dense_ms": 57.3,
+        "gdn_ms": 17.3,
+        "qsa_ms": 8.1,
+        "host_ms": 110.4
+      },
+      {
+        "L": 1024,
+        "total_ms": 748.2,
+        "tps": 1368.6,
+        "moe_ms": 393.7,
+        "dense_ms": 87.5,
+        "gdn_ms": 32.0,
+        "qsa_ms": 29.7,
+        "host_ms": 205.3
+      },
+      {
+        "L": 2048,
+        "total_ms": 1419.2,
+        "tps": 1443.0,
+        "moe_ms": 691.5,
+        "dense_ms": 168.1,
+        "gdn_ms": 61.4,
+        "qsa_ms": 116.3,
+        "host_ms": 381.9
+      },
+      {
+        "L": 4096,
+        "total_ms": 2974.2,
+        "tps": 1377.2,
+        "moe_ms": 1351.6,
+        "dense_ms": 329.4,
+        "gdn_ms": 120.2,
+        "qsa_ms": 462.7,
+        "host_ms": 710.3
+      }
+    ]
+  }
+}

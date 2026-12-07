@@ -1,0 +1,2159 @@
+{
+  "clock_calibration": {
+    "w1_it16_cycles": 55025.0,
+    "w1_it64_cycles": 189484.0,
+    "w1_it16_wall_us": 124.2,
+    "w1_it64_wall_us": 219.3,
+    "delta_cycles": 134459.0,
+    "delta_wall_us": 95.1,
+    "measured_core_ghz": 1.4139,
+    "estimated_xrt_launch_overhead_us": 85.29
+  },
+  "prior_spec_notes": "Uncalibrated AM027-Ref (4 B/cyc streams, 1.80 GHz, no dual-load bank-conflict model)",
+  "calibrated_spec": {
+    "f_core_ghz": 1.414,
+    "stream_bytes_per_cyc": 8.0,
+    "ddr_bytes_per_cyc_read": 28.0,
+    "ddr_bytes_per_cyc_rw_each": 24.0,
+    "lat_shim_ddr_setup_cyc": 2050,
+    "lat_shim_task_stagger_cyc": 620,
+    "lat_stream_hop_cyc": 30,
+    "lat_dma_bd_switch_cyc": 1,
+    "lat_lock_handoff_cyc": 4,
+    "core_dual_load_same_bank_stall": 1.0,
+    "host_launch_us_xclbin": 85.3
+  },
+  "workloads": {
+    "W1_GEMM_COMPUTE": {
+      "expected_regime": "COMPUTE_ENGINE_BOUND",
+      "verify": "max_abs=0, bit_exact=100.00%",
+      "untraced_median_us": 126.87,
+      "sim_e2e_us_xclbin": 133.8,
+      "hw_vs_sim": {
+        "hw_e2e_cycles": 55025.0,
+        "sim_cal_cycles": 56092.0,
+        "sim_cal_err_pct": 1.94,
+        "sim_prior_cycles": 56894.0,
+        "sim_prior_err_pct": 3.4,
+        "hw_active_cycles": 46469.0,
+        "sim_active_cycles": 46474.0,
+        "active_err_pct": 0.01,
+        "hw_instr_vector": 16384.0,
+        "sim_vmac_cycles": 16384.0,
+        "hw_lock_stall_cycles": 8544.0,
+        "sim_lock_stall_cycles": 9618.0,
+        "hw_mem_stall_cycles": 1.0,
+        "sim_mem_stall_cycles": 0.0,
+        "hw_tops_array": 5.174,
+        "sim_tops_array": 4.149,
+        "hw_ddr_gbs_array": 23.58,
+        "arithmetic_intensity": 219.43
+      },
+      "roofline_5stage": {
+        "primary_bottleneck": "R4_CORE_VLIW_SCHEDULE_OVERHEAD",
+        "secondary_bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "stages": [
+          {
+            "stage": "R1_DDR_SHIM_AGGREGATE",
+            "cycle_floor": 20971.5,
+            "roof_desc": "DDR<->Shim aggregate (39.6 GB/s R, 33.9+33.9 GB/s R+W)",
+            "detail": "R=524.3 KB, W=393.2 KB across 4 cols"
+          },
+          {
+            "stage": "R2_AXI4_STREAM_LINK",
+            "cycle_floor": 12288.0,
+            "roof_desc": "32-bit AXI4-Stream link (8 B/cyc = 11.3 GB/s)",
+            "detail": "Tightest stream: Shim<->MemTile(C, split)"
+          },
+          {
+            "stage": "R3_CORE_DMA_LOCK_HANDSHAKE",
+            "cycle_floor": 16384.0,
+            "roof_desc": "Core Tile DMA (4 B/cyc) + L1 Lock Ping-Pong",
+            "detail": "Double-buffered (depth>=2) ping-pong overlap"
+          },
+          {
+            "stage": "R4_CORE_VLIW_SCHEDULE",
+            "cycle_floor": 44928,
+            "roof_desc": "Compiled Peano ELF VLIW 7-Slot Schedule",
+            "detail": "2792+16 cyc/iter (VMAC=36.7%, NOP=5.9%)"
+          },
+          {
+            "stage": "R5_PEAK_MAC_ENGINE",
+            "cycle_floor": 16384.0,
+            "roof_desc": "Ideal AIE2P MAC Engine (512 MACs/cyc/core x 12 cores)",
+            "detail": "201.33 M ops (int8)"
+          }
+        ]
+      },
+      "vliw_slot_utilization": {
+        "LDA": 26.3,
+        "LDB": 27.5,
+        "ST": 18.4,
+        "ALU": 20.1,
+        "MV": 24.0,
+        "VEC": 36.7,
+        "LNG": 0.8
+      },
+      "mlir_elf_meta": {
+        "banks": {
+          "A": [
+            3,
+            0
+          ],
+          "B": [
+            3,
+            0
+          ],
+          "C": [
+            1
+          ]
+        },
+        "acq_pcs": {
+          "A": "0x60",
+          "B": "0x7a",
+          "C": "0x52"
+        },
+        "dual_load_cycles_per_iter": 128,
+        "dual_load_pcs": [
+          [
+            "0x620",
+            64,
+            "vlda.ups.2x\t cmh2, s0, upssign1, [p5, #0x40];\t\tvldb\t x7, [p7], #0x40;\t\tmov\tm0, r24"
+          ],
+          [
+            "0x634",
+            64,
+            "vlda.ups.2x\t cml3, s0, upssign1, [p2, #0x0];\t\tvldb\t x9, [p6], #0x40"
+          ]
+        ],
+        "elf_kernel_active_per_iter": 2792,
+        "elf_kernel_vmac_per_iter": 1024,
+        "elf_kernel_nop_per_iter": 164,
+        "elf_kernel_unpack_per_iter": 0
+      },
+      "sim_stall_attributions": [
+        {
+          "pc": "0x7a",
+          "instruction": "acq #5 (B)",
+          "cause": "SHIM_DDR_SATURATION(B, 4.00B/cyc)",
+          "cycles": 5514.0,
+          "count": 1,
+          "pct_of_total": 8.035625062456281
+        },
+        {
+          "pc": "0x52",
+          "instruction": "acq #0 (C wraparound)",
+          "cause": "OUTPUT_DRAIN_WRAPAROUND(C, depth=1)",
+          "cycles": 4104.0,
+          "count": 1,
+          "pct_of_total": 5.980813430598581
+        }
+      ],
+      "sim_instruction_hotspots": [
+        {
+          "pc": "0x5c0",
+          "pc_int": 1472,
+          "cycles": 64,
+          "pct_of_func": 2.292263610315186,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "nopa\t;\t\tnopb\t;\t\tadd\t r21, r2, r20;\t\tnopm",
+          "total_cycles": 1024,
+          "pct_of_launch": 1.4922887312214785
+        },
+        {
+          "pc": "0x5cc",
+          "pc_int": 1484,
+          "cycles": 64,
+          "pct_of_func": 2.292263610315186,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "lshl\t r21, r21, r17",
+          "total_cycles": 1024,
+          "pct_of_launch": 1.4922887312214785
+        },
+        {
+          "pc": "0x5d0",
+          "pc_int": 1488,
+          "cycles": 64,
+          "pct_of_func": 2.292263610315186,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "movs\tp3, p0;\t\tadd\t r22, r21, r4;\t\tmov\tm0, r21",
+          "total_cycles": 1024,
+          "pct_of_launch": 1.4922887312214785
+        },
+        {
+          "pc": "0x5da",
+          "pc_int": 1498,
+          "cycles": 64,
+          "pct_of_func": 2.292263610315186,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "movs\tp4, p0;\t\tpaddb\t [p3], m0;\t\tadd\t r23, r21, r6;\t\tmov\tm0, r22",
+          "total_cycles": 1024,
+          "pct_of_launch": 1.4922887312214785
+        },
+        {
+          "pc": "0x5e6",
+          "pc_int": 1510,
+          "cycles": 64,
+          "pct_of_func": 2.292263610315186,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "padda\t [p4], m0;\t\tadd\t r24, r21, r18;\t\tmov\tp7, p1",
+          "total_cycles": 1024,
+          "pct_of_launch": 1.4922887312214785
+        },
+        {
+          "pc": "0x5f0",
+          "pc_int": 1520,
+          "cycles": 64,
+          "pct_of_func": 2.292263610315186,
+          "category": "MEM_ONLY",
+          "reason": "MEM_ONLY",
+          "asm": "vlda.ups.2x\t cmh0, s0, upssign1, [p3, #0x40];\t\tadd\t r21, r19, r0;\t\tmov\tp6, p1",
+          "total_cycles": 1024,
+          "pct_of_launch": 1.4922887312214785
+        }
+      ],
+      "hw_event_pc_top": {
+        "totals_by_event": {
+          "LOCK_STALL": 25377,
+          "ACTIVE": 48636,
+          "INSTR_LOCK_ACQUIRE_REQ": 19,
+          "INSTR_STORE": 4367,
+          "INSTR_LOAD": 7690,
+          "INSTR_VECTOR": 8201,
+          "INSTR_LOCK_RELEASE_REQ": 18
+        },
+        "top_lock_stall_pcs": [
+          {
+            "pc_hex": "0x84",
+            "pc": 132,
+            "matched_pc_hex": "0x84",
+            "exact_match": true,
+            "cycles": 18961,
+            "pct": 74.72,
+            "func": "main",
+            "category": "SCALAR_CTRL",
+            "asm": "movxm\tp1, #0x7d000",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x490",
+            "pc": 1168,
+            "matched_pc_hex": "0x490",
+            "exact_match": true,
+            "cycles": 4084,
+            "pct": 16.09,
+            "func": "zero_c_i16",
+            "category": "SCALAR_CTRL",
+            "asm": "mova\tr0, #0x0;\t\tnopb\t;\t\tnops\t;\t\tnopx\t;\t\tadd.nc\tlc, r1, #-0x1;\t\tnopv",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x536",
+            "pc": 1334,
+            "matched_pc_hex": "0x536",
+            "exact_match": true,
+            "cycles": 2306,
+            "pct": 9.09,
+            "func": "gemm_i8_opt",
+            "category": "SCALAR_CTRL",
+            "asm": "movxm\tr18, #0x880",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0xa8",
+            "pc": 168,
+            "matched_pc_hex": "0xa8",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 0.0,
+            "func": "main",
+            "category": "EXPOSED_NOP",
+            "asm": "nop",
+            "nop_cause": "ALIGN_OR_PAD_NOP",
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0xb2",
+            "pc": 178,
+            "matched_pc_hex": "0xb2",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 0.0,
+            "func": "main",
+            "category": "SCALAR_CTRL",
+            "asm": "jl\t#0x520",
+            "nop_cause": null,
+            "lock_id": null
+          }
+        ],
+        "top_memory_stall_pcs": [],
+        "top_instr_vector_pcs": [
+          {
+            "pc_hex": "0x680",
+            "pc": 1664,
+            "matched_pc_hex": "0x680",
+            "exact_match": true,
+            "cycles": 515,
+            "pct": 6.28,
+            "func": "gemm_i8_opt",
+            "category": "VMAC_BUSY",
+            "asm": "vmac\tdm1, dm1, x1, x11,r3",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x69e",
+            "pc": 1694,
+            "matched_pc_hex": "0x69e",
+            "exact_match": true,
+            "cycles": 515,
+            "pct": 6.28,
+            "func": "gemm_i8_opt",
+            "category": "MEM_ONLY",
+            "asm": "vst.srs.2x\t cmh1, s0, srssign1, [p4, #0x40]",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x65c",
+            "pc": 1628,
+            "matched_pc_hex": "0x65c",
+            "exact_match": true,
+            "cycles": 515,
+            "pct": 6.28,
+            "func": "gemm_i8_opt",
+            "category": "VMAC_BUSY",
+            "asm": "vmac\tdm4, dm4, x4, x9,r3",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x67c",
+            "pc": 1660,
+            "matched_pc_hex": "0x67c",
+            "exact_match": true,
+            "cycles": 515,
+            "pct": 6.28,
+            "func": "gemm_i8_opt",
+            "category": "VMAC_BUSY",
+            "asm": "vmac\tdm2, dm2, x10, x5,r3",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x660",
+            "pc": 1632,
+            "matched_pc_hex": "0x660",
+            "exact_match": true,
+            "cycles": 514,
+            "pct": 6.27,
+            "func": "gemm_i8_opt",
+            "category": "VMAC_BUSY",
+            "asm": "vldb\t x11, [p7, #0x40];\t\tvmac\tdm1, dm1, x4, x11,r3",
+            "nop_cause": null,
+            "lock_id": null
+          }
+        ],
+        "top_lock_acq_pcs": [
+          {
+            "pc_hex": "0x520",
+            "pc": 1312,
+            "matched_pc_hex": "0x520",
+            "exact_match": true,
+            "cycles": 9,
+            "pct": 47.37,
+            "func": "gemm_i8_opt",
+            "category": "SCALAR_CTRL",
+            "asm": "nopa\t;\t\tnopb\t;\t\tnops\t;\t\tmovxm\tr6, #0x800;\t\tnopv",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0xba",
+            "pc": 186,
+            "matched_pc_hex": "0xba",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 5.26,
+            "func": "main",
+            "category": "SYNC_CASCADE",
+            "asm": "acq\t#0x35, r8",
+            "nop_cause": null,
+            "lock_id": 5
+          },
+          {
+            "pc_hex": "0xfa",
+            "pc": 250,
+            "matched_pc_hex": "0xfa",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 5.26,
+            "func": "main",
+            "category": "SYNC_CASCADE",
+            "asm": "acq\t#0x35, r8",
+            "nop_cause": null,
+            "lock_id": 5
+          },
+          {
+            "pc_hex": "0x17a",
+            "pc": 378,
+            "matched_pc_hex": "0x17a",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 5.26,
+            "func": "main",
+            "category": "SYNC_CASCADE",
+            "asm": "acq\t#0x35, r8",
+            "nop_cause": null,
+            "lock_id": 5
+          },
+          {
+            "pc_hex": "0x1fa",
+            "pc": 506,
+            "matched_pc_hex": "0x1fa",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 5.26,
+            "func": "main",
+            "category": "SYNC_CASCADE",
+            "asm": "acq\t#0x35, r8",
+            "nop_cause": null,
+            "lock_id": 5
+          }
+        ]
+      }
+    },
+    "W2_GEMM_SINGLEBUF": {
+      "expected_regime": "CORE_LOCK_PINGPONG_BOUND",
+      "verify": "max_abs=0, bit_exact=100.00%",
+      "untraced_median_us": 126.4,
+      "sim_e2e_us_xclbin": 139.7,
+      "hw_vs_sim": {
+        "hw_e2e_cycles": 64139.0,
+        "sim_cal_cycles": 64342.0,
+        "sim_cal_err_pct": 0.32,
+        "sim_prior_cycles": 72554.0,
+        "sim_prior_err_pct": 13.12,
+        "hw_active_cycles": 46469.0,
+        "sim_active_cycles": 46474.0,
+        "active_err_pct": 0.01,
+        "hw_instr_vector": 16384.0,
+        "sim_vmac_cycles": 16384.0,
+        "hw_lock_stall_cycles": 17659.0,
+        "sim_lock_stall_cycles": 17868.0,
+        "hw_mem_stall_cycles": 0.0,
+        "sim_mem_stall_cycles": 0.0,
+        "hw_tops_array": 4.438,
+        "sim_tops_array": 3.703,
+        "hw_ddr_gbs_array": 20.23,
+        "arithmetic_intensity": 219.43
+      },
+      "roofline_5stage": {
+        "primary_bottleneck": "R3_CORE_DMA_LOCK_HANDSHAKE",
+        "secondary_bottleneck": "R4_CORE_VLIW_SCHEDULE",
+        "stages": [
+          {
+            "stage": "R1_DDR_SHIM_AGGREGATE",
+            "cycle_floor": 20971.5,
+            "roof_desc": "DDR<->Shim aggregate (39.6 GB/s R, 33.9+33.9 GB/s R+W)",
+            "detail": "R=524.3 KB, W=393.2 KB across 4 cols"
+          },
+          {
+            "stage": "R2_AXI4_STREAM_LINK",
+            "cycle_floor": 12288.0,
+            "roof_desc": "32-bit AXI4-Stream link (8 B/cyc = 11.3 GB/s)",
+            "detail": "Tightest stream: Shim<->MemTile(C, split)"
+          },
+          {
+            "stage": "R3_CORE_DMA_LOCK_HANDSHAKE",
+            "cycle_floor": 61440.0,
+            "roof_desc": "Core Tile DMA (4 B/cyc) + L1 Lock Ping-Pong",
+            "detail": "SINGLE-BUFFER (depth=1) serializes Core + DMA!"
+          },
+          {
+            "stage": "R4_CORE_VLIW_SCHEDULE",
+            "cycle_floor": 44928,
+            "roof_desc": "Compiled Peano ELF VLIW 7-Slot Schedule",
+            "detail": "2792+16 cyc/iter (VMAC=36.7%, NOP=5.9%)"
+          },
+          {
+            "stage": "R5_PEAK_MAC_ENGINE",
+            "cycle_floor": 16384.0,
+            "roof_desc": "Ideal AIE2P MAC Engine (512 MACs/cyc/core x 12 cores)",
+            "detail": "201.33 M ops (int8)"
+          }
+        ]
+      },
+      "vliw_slot_utilization": {
+        "LDA": 26.3,
+        "LDB": 27.5,
+        "ST": 18.4,
+        "ALU": 20.1,
+        "MV": 24.0,
+        "VEC": 36.7,
+        "LNG": 0.8
+      },
+      "mlir_elf_meta": {
+        "banks": {
+          "A": [
+            3
+          ],
+          "B": [
+            0
+          ],
+          "C": [
+            1
+          ]
+        },
+        "acq_pcs": {
+          "A": "0x60",
+          "B": "0x7a",
+          "C": "0x52"
+        },
+        "dual_load_cycles_per_iter": 128,
+        "dual_load_pcs": [
+          [
+            "0x620",
+            64,
+            "vlda.ups.2x\t cmh2, s0, upssign1, [p5, #0x40];\t\tvldb\t x7, [p7], #0x40;\t\tmov\tm0, r24"
+          ],
+          [
+            "0x634",
+            64,
+            "vlda.ups.2x\t cml3, s0, upssign1, [p2, #0x0];\t\tvldb\t x9, [p6], #0x40"
+          ]
+        ],
+        "elf_kernel_active_per_iter": 2792,
+        "elf_kernel_vmac_per_iter": 1024,
+        "elf_kernel_nop_per_iter": 164,
+        "elf_kernel_unpack_per_iter": 0
+      },
+      "sim_stall_attributions": [
+        {
+          "pc": "0x60",
+          "instruction": "acq #3 (A)",
+          "cause": "SINGLE_BUFFER_L1_DEPTH1(A)",
+          "cycles": 8250.0,
+          "count": 15,
+          "pct_of_total": 10.73248514178031
+        },
+        {
+          "pc": "0x7a",
+          "instruction": "acq #5 (B)",
+          "cause": "SHIM_DDR_SATURATION(B, 4.00B/cyc)",
+          "cycles": 5514.0,
+          "count": 1,
+          "pct_of_total": 7.173202796578986
+        },
+        {
+          "pc": "0x52",
+          "instruction": "acq #0 (C wraparound)",
+          "cause": "OUTPUT_DRAIN_WRAPAROUND(C, depth=1)",
+          "cycles": 4104.0,
+          "count": 1,
+          "pct_of_total": 5.338923517801987
+        }
+      ],
+      "sim_instruction_hotspots": [
+        {
+          "pc": "0x5c0",
+          "pc_int": 1472,
+          "cycles": 64,
+          "pct_of_func": 2.292263610315186,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "nopa\t;\t\tnopb\t;\t\tadd\t r21, r2, r20;\t\tnopm",
+          "total_cycles": 1024,
+          "pct_of_launch": 1.3321290648706714
+        },
+        {
+          "pc": "0x5cc",
+          "pc_int": 1484,
+          "cycles": 64,
+          "pct_of_func": 2.292263610315186,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "lshl\t r21, r21, r17",
+          "total_cycles": 1024,
+          "pct_of_launch": 1.3321290648706714
+        },
+        {
+          "pc": "0x5d0",
+          "pc_int": 1488,
+          "cycles": 64,
+          "pct_of_func": 2.292263610315186,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "movs\tp3, p0;\t\tadd\t r22, r21, r4;\t\tmov\tm0, r21",
+          "total_cycles": 1024,
+          "pct_of_launch": 1.3321290648706714
+        },
+        {
+          "pc": "0x5da",
+          "pc_int": 1498,
+          "cycles": 64,
+          "pct_of_func": 2.292263610315186,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "movs\tp4, p0;\t\tpaddb\t [p3], m0;\t\tadd\t r23, r21, r6;\t\tmov\tm0, r22",
+          "total_cycles": 1024,
+          "pct_of_launch": 1.3321290648706714
+        },
+        {
+          "pc": "0x5e6",
+          "pc_int": 1510,
+          "cycles": 64,
+          "pct_of_func": 2.292263610315186,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "padda\t [p4], m0;\t\tadd\t r24, r21, r18;\t\tmov\tp7, p1",
+          "total_cycles": 1024,
+          "pct_of_launch": 1.3321290648706714
+        },
+        {
+          "pc": "0x5f0",
+          "pc_int": 1520,
+          "cycles": 64,
+          "pct_of_func": 2.292263610315186,
+          "category": "MEM_ONLY",
+          "reason": "MEM_ONLY",
+          "asm": "vlda.ups.2x\t cmh0, s0, upssign1, [p3, #0x40];\t\tadd\t r21, r19, r0;\t\tmov\tp6, p1",
+          "total_cycles": 1024,
+          "pct_of_launch": 1.3321290648706714
+        }
+      ],
+      "hw_event_pc_top": {
+        "totals_by_event": {
+          "LOCK_STALL": 37345,
+          "ACTIVE": 60746,
+          "INSTR_LOCK_ACQUIRE_REQ": 26,
+          "INSTR_STORE": 4349,
+          "INSTR_LOAD": 7707,
+          "INSTR_VECTOR": 8287,
+          "INSTR_LOCK_RELEASE_REQ": 31
+        },
+        "top_lock_stall_pcs": [
+          {
+            "pc_hex": "0x84",
+            "pc": 132,
+            "matched_pc_hex": "0x84",
+            "exact_match": true,
+            "cycles": 21218,
+            "pct": 56.82,
+            "func": "main",
+            "category": "SCALAR_CTRL",
+            "asm": "movxm\tp1, #0x70400",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x490",
+            "pc": 1168,
+            "matched_pc_hex": "0x490",
+            "exact_match": true,
+            "cycles": 4066,
+            "pct": 10.89,
+            "func": "zero_c_i16",
+            "category": "SCALAR_CTRL",
+            "asm": "mova\tr0, #0x0;\t\tnopb\t;\t\tnops\t;\t\tnopx\t;\t\tadd.nc\tlc, r1, #-0x1;\t\tnopv",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0xc4",
+            "pc": 196,
+            "matched_pc_hex": "0xc4",
+            "exact_match": true,
+            "cycles": 2780,
+            "pct": 7.44,
+            "func": "main",
+            "category": "SCALAR_CTRL",
+            "asm": "movxm\tp1, #0x70400",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x536",
+            "pc": 1334,
+            "matched_pc_hex": "0x536",
+            "exact_match": true,
+            "cycles": 2433,
+            "pct": 6.51,
+            "func": "gemm_i8_opt",
+            "category": "SCALAR_CTRL",
+            "asm": "movxm\tr18, #0x880",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x244",
+            "pc": 580,
+            "matched_pc_hex": "0x244",
+            "exact_match": true,
+            "cycles": 500,
+            "pct": 1.34,
+            "func": "main",
+            "category": "SCALAR_CTRL",
+            "asm": "movxm\tp1, #0x70400",
+            "nop_cause": null,
+            "lock_id": null
+          }
+        ],
+        "top_memory_stall_pcs": [],
+        "top_instr_vector_pcs": [
+          {
+            "pc_hex": "0x670",
+            "pc": 1648,
+            "matched_pc_hex": "0x670",
+            "exact_match": true,
+            "cycles": 528,
+            "pct": 6.37,
+            "func": "gemm_i8_opt",
+            "category": "VMAC_BUSY",
+            "asm": "vmac\tdm4, dm4, x8, x5,r3",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x668",
+            "pc": 1640,
+            "matched_pc_hex": "0x668",
+            "exact_match": true,
+            "cycles": 526,
+            "pct": 6.35,
+            "func": "gemm_i8_opt",
+            "category": "VMAC_BUSY",
+            "asm": "vmac\tdm2, dm2, x6, x9,r3",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x684",
+            "pc": 1668,
+            "matched_pc_hex": "0x684",
+            "exact_match": true,
+            "cycles": 525,
+            "pct": 6.34,
+            "func": "gemm_i8_opt",
+            "category": "VMAC_BUSY",
+            "asm": "vmac\tdm3, dm3, x10, x7,r3",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x68c",
+            "pc": 1676,
+            "matched_pc_hex": "0x68c",
+            "exact_match": true,
+            "cycles": 525,
+            "pct": 6.34,
+            "func": "gemm_i8_opt",
+            "category": "EXPOSED_NOP",
+            "asm": "nop",
+            "nop_cause": "VMAC_RAW_NOP (vmac @ 0x688, lat=6c)",
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x688",
+            "pc": 1672,
+            "matched_pc_hex": "0x688",
+            "exact_match": true,
+            "cycles": 520,
+            "pct": 6.27,
+            "func": "gemm_i8_opt",
+            "category": "VMAC_BUSY",
+            "asm": "vmac\tdm2, dm2, x3, x9,r3",
+            "nop_cause": null,
+            "lock_id": null
+          }
+        ],
+        "top_lock_acq_pcs": [
+          {
+            "pc_hex": "0x520",
+            "pc": 1312,
+            "matched_pc_hex": "0x520",
+            "exact_match": true,
+            "cycles": 16,
+            "pct": 61.54,
+            "func": "gemm_i8_opt",
+            "category": "SCALAR_CTRL",
+            "asm": "nopa\t;\t\tnopb\t;\t\tnops\t;\t\tmovxm\tr6, #0x800;\t\tnopv",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0xba",
+            "pc": 186,
+            "matched_pc_hex": "0xba",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 3.85,
+            "func": "main",
+            "category": "SYNC_CASCADE",
+            "asm": "acq\t#0x35, r8",
+            "nop_cause": null,
+            "lock_id": 5
+          },
+          {
+            "pc_hex": "0x13a",
+            "pc": 314,
+            "matched_pc_hex": "0x13a",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 3.85,
+            "func": "main",
+            "category": "SYNC_CASCADE",
+            "asm": "acq\t#0x35, r8",
+            "nop_cause": null,
+            "lock_id": 5
+          },
+          {
+            "pc_hex": "0x17a",
+            "pc": 378,
+            "matched_pc_hex": "0x17a",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 3.85,
+            "func": "main",
+            "category": "SYNC_CASCADE",
+            "asm": "acq\t#0x35, r8",
+            "nop_cause": null,
+            "lock_id": 5
+          },
+          {
+            "pc_hex": "0x23a",
+            "pc": 570,
+            "matched_pc_hex": "0x23a",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 3.85,
+            "func": "main",
+            "category": "SYNC_CASCADE",
+            "asm": "acq\t#0x35, r8",
+            "nop_cause": null,
+            "lock_id": 5
+          }
+        ]
+      }
+    },
+    "W3_GEMM_BAD_SCHED": {
+      "expected_regime": "VLIW_RAW_NOP_BOUND",
+      "verify": "max_abs=0, bit_exact=100.00%",
+      "untraced_median_us": 175.66,
+      "sim_e2e_us_xclbin": 202.7,
+      "hw_vs_sim": {
+        "hw_e2e_cycles": 151691.0,
+        "sim_cal_cycles": 153436.0,
+        "sim_cal_err_pct": 1.15,
+        "sim_prior_cycles": 137854.0,
+        "sim_prior_err_pct": -9.12,
+        "hw_active_cycles": 127423.0,
+        "sim_active_cycles": 127434.0,
+        "active_err_pct": 0.01,
+        "hw_instr_vector": 16384.0,
+        "sim_vmac_cycles": 16384.0,
+        "hw_lock_stall_cycles": 7867.0,
+        "sim_lock_stall_cycles": 9618.0,
+        "hw_mem_stall_cycles": 16384.0,
+        "sim_mem_stall_cycles": 16384.0,
+        "hw_tops_array": 1.877,
+        "sim_tops_array": 1.715,
+        "hw_ddr_gbs_array": 8.55,
+        "arithmetic_intensity": 219.43
+      },
+      "roofline_5stage": {
+        "primary_bottleneck": "R4_CORE_VLIW_EXPOSED_RAW_BUBBLES",
+        "secondary_bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "stages": [
+          {
+            "stage": "R1_DDR_SHIM_AGGREGATE",
+            "cycle_floor": 20971.5,
+            "roof_desc": "DDR<->Shim aggregate (39.6 GB/s R, 33.9+33.9 GB/s R+W)",
+            "detail": "R=524.3 KB, W=393.2 KB across 4 cols"
+          },
+          {
+            "stage": "R2_AXI4_STREAM_LINK",
+            "cycle_floor": 12288.0,
+            "roof_desc": "32-bit AXI4-Stream link (8 B/cyc = 11.3 GB/s)",
+            "detail": "Tightest stream: Shim<->MemTile(C, split)"
+          },
+          {
+            "stage": "R3_CORE_DMA_LOCK_HANDSHAKE",
+            "cycle_floor": 16384.0,
+            "roof_desc": "Core Tile DMA (4 B/cyc) + L1 Lock Ping-Pong",
+            "detail": "Double-buffered (depth>=2) ping-pong overlap"
+          },
+          {
+            "stage": "R4_CORE_VLIW_SCHEDULE",
+            "cycle_floor": 125888,
+            "roof_desc": "Compiled Peano ELF VLIW 7-Slot Schedule",
+            "detail": "7852+16 cyc/iter (VMAC=13.0%, NOP=23.7%)"
+          },
+          {
+            "stage": "R5_PEAK_MAC_ENGINE",
+            "cycle_floor": 16384.0,
+            "roof_desc": "Ideal AIE2P MAC Engine (512 MACs/cyc/core x 12 cores)",
+            "detail": "201.33 M ops (int8)"
+          }
+        ]
+      },
+      "vliw_slot_utilization": {
+        "LDA": 23.1,
+        "LDB": 16.3,
+        "ST": 6.5,
+        "ALU": 30.2,
+        "MV": 23.3,
+        "VEC": 13.0,
+        "LNG": 6.6
+      },
+      "mlir_elf_meta": {
+        "banks": {
+          "A": [
+            3,
+            0
+          ],
+          "B": [
+            3,
+            0
+          ],
+          "C": [
+            1
+          ]
+        },
+        "acq_pcs": {
+          "A": "0x60",
+          "B": "0x7a",
+          "C": "0x52"
+        },
+        "dual_load_cycles_per_iter": 1024,
+        "dual_load_pcs": [
+          [
+            "0x5c0",
+            256,
+            "vlda\t x4, [p5, dj1];\t\tvldb\t x6, [p3, dj1];\t\tnops\t;\t\tmovxm\tle, #0x630;\t\tnopv"
+          ],
+          [
+            "0x5f0",
+            256,
+            "vlda\t x4, [p5, dj1];\t\tvldb\t x6, [p3, dj1];\t\tnops\t;\t\tnopxm\t;\t\tnopv"
+          ],
+          [
+            "0x620",
+            512,
+            "vlda\t x4, [p5, dj1];\t\tvldb\t x6, [p3, dj1];\t\tnops\t;\t\tnopxm\t;\t\tnopv"
+          ]
+        ],
+        "elf_kernel_active_per_iter": 7852,
+        "elf_kernel_vmac_per_iter": 1024,
+        "elf_kernel_nop_per_iter": 1861,
+        "elf_kernel_unpack_per_iter": 0
+      },
+      "sim_stall_attributions": [
+        {
+          "pc": "0x5c0",
+          "instruction": "vlda\t x4, [p5, dj1];\t\tvldb\t x6, [p3, dj1];\t\tnops\t;\t\tmovxm\tle, #0",
+          "cause": "L1_MEM_BANK_CONFLICT(A & B both in bank 3)",
+          "cycles": 8192.0,
+          "count": 8192,
+          "pct_of_total": 4.9360272142571855
+        },
+        {
+          "pc": "0x5c0",
+          "instruction": "vlda\t x4, [p5, dj1];\t\tvldb\t x6, [p3, dj1];\t\tnops\t;\t\tmovxm\tle, #0",
+          "cause": "L1_MEM_BANK_CONFLICT(A & B both in bank 0)",
+          "cycles": 8192.0,
+          "count": 8192,
+          "pct_of_total": 4.9360272142571855
+        },
+        {
+          "pc": "0x7a",
+          "instruction": "acq #5 (B)",
+          "cause": "SHIM_DDR_SATURATION(B, 4.00B/cyc)",
+          "cycles": 5514.0,
+          "count": 1,
+          "pct_of_total": 3.3224187084245753
+        },
+        {
+          "pc": "0x52",
+          "instruction": "acq #0 (C wraparound)",
+          "cause": "OUTPUT_DRAIN_WRAPAROUND(C, depth=1)",
+          "cycles": 4104.0,
+          "count": 1,
+          "pct_of_total": 2.4728339462050157
+        }
+      ],
+      "sim_instruction_hotspots": [
+        {
+          "pc": "0x610",
+          "pc_int": 1552,
+          "cycles": 512,
+          "pct_of_func": 6.5206316861946005,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "nopa\t;\t\tnopb\t;\t\tmovs\tdj1, r20;\t\tadd\t r20, r20, r5;\t\tnopm\t;\t\tnopv",
+          "total_cycles": 8192,
+          "pct_of_launch": 4.9360272142571855
+        },
+        {
+          "pc": "0x620",
+          "pc_int": 1568,
+          "cycles": 512,
+          "pct_of_func": 6.5206316861946005,
+          "category": "MEM_ONLY",
+          "reason": "MEM_ONLY",
+          "asm": "vlda\t x4, [p5, dj1];\t\tvldb\t x6, [p3, dj1];\t\tnops\t;\t\tnopxm\t;\t\tnopv",
+          "total_cycles": 8192,
+          "pct_of_launch": 4.9360272142571855
+        },
+        {
+          "pc": "0x580",
+          "pc_int": 1408,
+          "cycles": 256,
+          "pct_of_func": 3.2603158430973003,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "nopa\t;\t\tnopb\t;\t\tnops\t;\t\tmovxm\tls, #0x610;\t\tnopv",
+          "total_cycles": 4096,
+          "pct_of_launch": 2.4680136071285927
+        },
+        {
+          "pc": "0x590",
+          "pc_int": 1424,
+          "cycles": 256,
+          "pct_of_func": 3.2603158430973003,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "nopa\t;\t\tnopb\t;\t\tlshl\t r20, r18, r16",
+          "total_cycles": 4096,
+          "pct_of_launch": 2.4680136071285927
+        },
+        {
+          "pc": "0x598",
+          "pc_int": 1432,
+          "cycles": 256,
+          "pct_of_func": 3.2603158430973003,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "movs\tp4, p2;\t\tmov\tm0, r20",
+          "total_cycles": 4096,
+          "pct_of_launch": 2.4680136071285927
+        },
+        {
+          "pc": "0x5a0",
+          "pc_int": 1440,
+          "cycles": 256,
+          "pct_of_func": 3.2603158430973003,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "padda\t [p4], m0;\t\tmov\tp5, p1",
+          "total_cycles": 4096,
+          "pct_of_launch": 2.4680136071285927
+        }
+      ],
+      "hw_event_pc_top": {
+        "totals_by_event": {
+          "LOCK_STALL": 27631,
+          "ACTIVE": 99556,
+          "INSTR_LOCK_ACQUIRE_REQ": 13,
+          "INSTR_LOAD": 12292,
+          "MEMORY_STALL": 8195,
+          "INSTR_VECTOR": 8195,
+          "INSTR_STORE": 4352,
+          "INSTR_LOCK_RELEASE_REQ": 17
+        },
+        "top_lock_stall_pcs": [
+          {
+            "pc_hex": "0x84",
+            "pc": 132,
+            "matched_pc_hex": "0x84",
+            "exact_match": true,
+            "cycles": 21617,
+            "pct": 78.23,
+            "func": "main",
+            "category": "SCALAR_CTRL",
+            "asm": "movxm\tp1, #0x7d000",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x490",
+            "pc": 1168,
+            "matched_pc_hex": "0x490",
+            "exact_match": true,
+            "cycles": 4085,
+            "pct": 14.78,
+            "func": "zero_c_i16",
+            "category": "SCALAR_CTRL",
+            "asm": "mova\tr0, #0x0;\t\tnopb\t;\t\tnops\t;\t\tnopx\t;\t\tadd.nc\tlc, r1, #-0x1;\t\tnopv",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x536",
+            "pc": 1334,
+            "matched_pc_hex": "0x536",
+            "exact_match": true,
+            "cycles": 1901,
+            "pct": 6.88,
+            "func": "gemm_i8_bad",
+            "category": "SCALAR_CTRL",
+            "asm": "mova\tr1, #0x4;\t\tnopb\t;\t\tmovxm\tr6, #0x4000",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0xa8",
+            "pc": 168,
+            "matched_pc_hex": "0xa8",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 0.0,
+            "func": "main",
+            "category": "EXPOSED_NOP",
+            "asm": "nop",
+            "nop_cause": "ALIGN_OR_PAD_NOP",
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0xb2",
+            "pc": 178,
+            "matched_pc_hex": "0xb2",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 0.0,
+            "func": "main",
+            "category": "SCALAR_CTRL",
+            "asm": "jl\t#0x520",
+            "nop_cause": null,
+            "lock_id": null
+          }
+        ],
+        "top_memory_stall_pcs": [
+          {
+            "pc_hex": "0x620",
+            "pc": 1568,
+            "matched_pc_hex": "0x620",
+            "exact_match": true,
+            "cycles": 4098,
+            "pct": 50.01,
+            "func": "gemm_i8_bad",
+            "category": "MEM_ONLY",
+            "asm": "vlda\t x4, [p5, dj1];\t\tvldb\t x6, [p3, dj1];\t\tnops\t;\t\tnopxm\t;\t\tnopv",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x65c",
+            "pc": 1628,
+            "matched_pc_hex": "0x65c",
+            "exact_match": true,
+            "cycles": 2049,
+            "pct": 25.0,
+            "func": "gemm_i8_bad",
+            "category": "EXPOSED_NOP",
+            "asm": "nop",
+            "nop_cause": "VMAC_RAW_NOP (vmac @ 0x654, lat=6c)",
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x650",
+            "pc": 1616,
+            "matched_pc_hex": "0x650",
+            "exact_match": true,
+            "cycles": 2048,
+            "pct": 24.99,
+            "func": "gemm_i8_bad",
+            "category": "SCALAR_CTRL",
+            "asm": "eq\t r20, r19, r2",
+            "nop_cause": null,
+            "lock_id": null
+          }
+        ],
+        "top_instr_vector_pcs": [
+          {
+            "pc_hex": "0x630",
+            "pc": 1584,
+            "matched_pc_hex": "0x630",
+            "exact_match": true,
+            "cycles": 2050,
+            "pct": 25.02,
+            "func": "gemm_i8_bad",
+            "category": "VMAC_BUSY",
+            "asm": "nopa\t;\t\tnopb\t;\t\tnops\t;\t\tnopxm\t;\t\tvmac\tdm1, dm1, x6, x4,r3",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x65e",
+            "pc": 1630,
+            "matched_pc_hex": "0x65e",
+            "exact_match": true,
+            "cycles": 2049,
+            "pct": 25.0,
+            "func": "gemm_i8_bad",
+            "category": "VMAC_BUSY",
+            "asm": "vmac\tdm1, dm1, x6, x4,r3",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x654",
+            "pc": 1620,
+            "matched_pc_hex": "0x654",
+            "exact_match": true,
+            "cycles": 2048,
+            "pct": 24.99,
+            "func": "gemm_i8_bad",
+            "category": "VMAC_BUSY",
+            "asm": "vmac\tdm1, dm1, x6, x4,r3",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x66a",
+            "pc": 1642,
+            "matched_pc_hex": "0x66a",
+            "exact_match": true,
+            "cycles": 2048,
+            "pct": 24.99,
+            "func": "gemm_i8_bad",
+            "category": "EXPOSED_NOP",
+            "asm": "nop",
+            "nop_cause": "BRANCH_DELAY_SLOT (PC 0x664, +1/5)",
+            "lock_id": null
+          }
+        ],
+        "top_lock_acq_pcs": [
+          {
+            "pc_hex": "0x520",
+            "pc": 1312,
+            "matched_pc_hex": "0x520",
+            "exact_match": true,
+            "cycles": 6,
+            "pct": 46.15,
+            "func": "gemm_i8_bad",
+            "category": "SCALAR_CTRL",
+            "asm": "nopa\t;\t\tnopb\t;\t\tnops\t;\t\tmovxm\tr2, #0x1000;\t\tnopv",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0xba",
+            "pc": 186,
+            "matched_pc_hex": "0xba",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 7.69,
+            "func": "main",
+            "category": "SYNC_CASCADE",
+            "asm": "acq\t#0x35, r8",
+            "nop_cause": null,
+            "lock_id": 5
+          },
+          {
+            "pc_hex": "0x17a",
+            "pc": 378,
+            "matched_pc_hex": "0x17a",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 7.69,
+            "func": "main",
+            "category": "SYNC_CASCADE",
+            "asm": "acq\t#0x35, r8",
+            "nop_cause": null,
+            "lock_id": 5
+          },
+          {
+            "pc_hex": "0x23a",
+            "pc": 570,
+            "matched_pc_hex": "0x23a",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 7.69,
+            "func": "main",
+            "category": "SYNC_CASCADE",
+            "asm": "acq\t#0x35, r8",
+            "nop_cause": null,
+            "lock_id": 5
+          },
+          {
+            "pc_hex": "0x2fa",
+            "pc": 762,
+            "matched_pc_hex": "0x2fa",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 7.69,
+            "func": "main",
+            "category": "SYNC_CASCADE",
+            "asm": "acq\t#0x35, r8",
+            "nop_cause": null,
+            "lock_id": 5
+          }
+        ]
+      }
+    },
+    "W4_MOE_W4_UNPACK": {
+      "expected_regime": "VLIW_UNPACK_CONTENTION",
+      "verify": "max_abs=0, bit_exact=100.00%",
+      "untraced_median_us": 133.42,
+      "sim_e2e_us_xclbin": 135.5,
+      "hw_vs_sim": {
+        "hw_e2e_cycles": 58268.0,
+        "sim_cal_cycles": 58412.0,
+        "sim_cal_err_pct": 0.25,
+        "sim_prior_cycles": 59982.0,
+        "sim_prior_err_pct": 2.94,
+        "hw_active_cycles": 49556.0,
+        "sim_active_cycles": 49562.0,
+        "active_err_pct": 0.01,
+        "hw_instr_vector": 16384.0,
+        "sim_vmac_cycles": 16384.0,
+        "hw_lock_stall_cycles": 8700.0,
+        "sim_lock_stall_cycles": 8850.0,
+        "hw_mem_stall_cycles": 0.0,
+        "sim_mem_stall_cycles": 0.0,
+        "hw_tops_array": 4.886,
+        "sim_tops_array": 4.013,
+        "hw_ddr_gbs_array": 19.08,
+        "arithmetic_intensity": 256.0
+      },
+      "roofline_5stage": {
+        "primary_bottleneck": "R4_CORE_VLIW_SCHEDULE_OVERHEAD",
+        "secondary_bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "stages": [
+          {
+            "stage": "R1_DDR_SHIM_AGGREGATE",
+            "cycle_floor": 16384.0,
+            "roof_desc": "DDR<->Shim aggregate (39.6 GB/s R, 33.9+33.9 GB/s R+W)",
+            "detail": "R=393.2 KB, W=393.2 KB across 4 cols"
+          },
+          {
+            "stage": "R2_AXI4_STREAM_LINK",
+            "cycle_floor": 12288.0,
+            "roof_desc": "32-bit AXI4-Stream link (8 B/cyc = 11.3 GB/s)",
+            "detail": "Tightest stream: Shim<->MemTile(C, split)"
+          },
+          {
+            "stage": "R3_CORE_DMA_LOCK_HANDSHAKE",
+            "cycle_floor": 12288.0,
+            "roof_desc": "Core Tile DMA (4 B/cyc) + L1 Lock Ping-Pong",
+            "detail": "Double-buffered (depth>=2) ping-pong overlap"
+          },
+          {
+            "stage": "R4_CORE_VLIW_SCHEDULE",
+            "cycle_floor": 48016,
+            "roof_desc": "Compiled Peano ELF VLIW 7-Slot Schedule",
+            "detail": "2985+16 cyc/iter (VMAC=34.3%, NOP=3.4%)"
+          },
+          {
+            "stage": "R5_PEAK_MAC_ENGINE",
+            "cycle_floor": 16384.0,
+            "roof_desc": "Ideal AIE2P MAC Engine (512 MACs/cyc/core x 12 cores)",
+            "detail": "201.33 M ops (w4a8)"
+          }
+        ]
+      },
+      "vliw_slot_utilization": {
+        "LDA": 26.8,
+        "LDB": 10.7,
+        "ST": 21.5,
+        "ALU": 18.8,
+        "MV": 39.6,
+        "VEC": 34.3,
+        "LNG": 0.7
+      },
+      "mlir_elf_meta": {
+        "banks": {
+          "A": [
+            3,
+            0
+          ],
+          "B": [
+            3,
+            0
+          ],
+          "C": [
+            1
+          ]
+        },
+        "acq_pcs": {
+          "A": "0x7a",
+          "B": "0x60",
+          "C": "0x52"
+        },
+        "dual_load_cycles_per_iter": 64,
+        "dual_load_pcs": [
+          [
+            "0x620",
+            64,
+            "vlda.ups.2x\t cml1, s0, upssign1, [p4, #0x0];\t\tvldb\t x11, [p0, #0x0];\t\tpadds\t [p5], m0;\t\tmov\tm0, r26"
+          ]
+        ],
+        "elf_kernel_active_per_iter": 2985,
+        "elf_kernel_vmac_per_iter": 1024,
+        "elf_kernel_nop_per_iter": 100,
+        "elf_kernel_unpack_per_iter": 512
+      },
+      "sim_stall_attributions": [
+        {
+          "pc": "0x60",
+          "instruction": "acq #5 (B)",
+          "cause": "SHIM_DDR_SATURATION(B, 4.00B/cyc)",
+          "cycles": 4746.0,
+          "count": 1,
+          "pct_of_total": 6.690214589508958
+        },
+        {
+          "pc": "0x52",
+          "instruction": "acq #0 (C wraparound)",
+          "cause": "OUTPUT_DRAIN_WRAPAROUND(C, depth=1)",
+          "cycles": 4104.0,
+          "count": 1,
+          "pct_of_total": 5.785217167160717
+        }
+      ],
+      "sim_instruction_hotspots": [
+        {
+          "pc": "0x5c0",
+          "pc_int": 1472,
+          "cycles": 64,
+          "pct_of_func": 2.1440536013400333,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "nopa\t;\t\tnopb\t;\t\tadd\t r23, r3, r22;\t\tnopm\t;\t\tnops",
+          "total_cycles": 1024,
+          "pct_of_launch": 1.4434849851785025
+        },
+        {
+          "pc": "0x5ce",
+          "pc_int": 1486,
+          "cycles": 64,
+          "pct_of_func": 2.1440536013400333,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "lshl\t r23, r23, r18",
+          "total_cycles": 1024,
+          "pct_of_launch": 1.4434849851785025
+        },
+        {
+          "pc": "0x5d2",
+          "pc_int": 1490,
+          "cycles": 64,
+          "pct_of_func": 2.1440536013400333,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "add\t r24, r23, r5",
+          "total_cycles": 1024,
+          "pct_of_launch": 1.4434849851785025
+        },
+        {
+          "pc": "0x5d6",
+          "pc_int": 1494,
+          "cycles": 64,
+          "pct_of_func": 2.1440536013400333,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "add\t r25, r23, r7;\t\tmov\tp3, p2",
+          "total_cycles": 1024,
+          "pct_of_launch": 1.4434849851785025
+        },
+        {
+          "pc": "0x5dc",
+          "pc_int": 1500,
+          "cycles": 64,
+          "pct_of_func": 2.1440536013400333,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "add\t r26, r23, r19;\t\tmov\tm0, r23",
+          "total_cycles": 1024,
+          "pct_of_launch": 1.4434849851785025
+        },
+        {
+          "pc": "0x5e2",
+          "pc_int": 1506,
+          "cycles": 64,
+          "pct_of_func": 2.1440536013400333,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "padds\t [p3], m0;\t\tadd\t r23, r21, r2",
+          "total_cycles": 1024,
+          "pct_of_launch": 1.4434849851785025
+        }
+      ],
+      "hw_event_pc_top": {
+        "totals_by_event": {
+          "LOCK_STALL": 26230,
+          "ACTIVE": 51034,
+          "INSTR_LOCK_ACQUIRE_REQ": 17,
+          "INSTR_STORE": 4374,
+          "INSTR_LOAD": 6164,
+          "INSTR_VECTOR": 8170,
+          "INSTR_LOCK_RELEASE_REQ": 18,
+          "MEMORY_STALL": 1
+        },
+        "top_lock_stall_pcs": [
+          {
+            "pc_hex": "0x84",
+            "pc": 132,
+            "matched_pc_hex": "0x84",
+            "exact_match": true,
+            "cycles": 19463,
+            "pct": 74.2,
+            "func": "main",
+            "category": "SCALAR_CTRL",
+            "asm": "movxm\tp1, #0x7d000",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x490",
+            "pc": 1168,
+            "matched_pc_hex": "0x490",
+            "exact_match": true,
+            "cycles": 4068,
+            "pct": 15.51,
+            "func": "zero_c_i16",
+            "category": "SCALAR_CTRL",
+            "asm": "mova\tr0, #0x0;\t\tnopb\t;\t\tnops\t;\t\tnopx\t;\t\tadd.nc\tlc, r1, #-0x1;\t\tnopv",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x52c",
+            "pc": 1324,
+            "matched_pc_hex": "0x52c",
+            "exact_match": true,
+            "cycles": 2057,
+            "pct": 7.84,
+            "func": "gemm_w4_unpack",
+            "category": "SCALAR_CTRL",
+            "asm": "movxm\tr19, #0x880",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x104",
+            "pc": 260,
+            "matched_pc_hex": "0x104",
+            "exact_match": true,
+            "cycles": 617,
+            "pct": 2.35,
+            "func": "main",
+            "category": "SCALAR_CTRL",
+            "asm": "movxm\tp1, #0x7d000",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0xa8",
+            "pc": 168,
+            "matched_pc_hex": "0xa8",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 0.0,
+            "func": "main",
+            "category": "EXPOSED_NOP",
+            "asm": "nop",
+            "nop_cause": "ALIGN_OR_PAD_NOP",
+            "lock_id": null
+          }
+        ],
+        "top_memory_stall_pcs": [
+          {
+            "pc_hex": "0x592",
+            "pc": 1426,
+            "matched_pc_hex": "0x592",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 100.0,
+            "func": "gemm_w4_unpack",
+            "category": "MEM_ONLY",
+            "asm": "vldb\t x4, [p0], #0x40",
+            "nop_cause": null,
+            "lock_id": null
+          }
+        ],
+        "top_instr_vector_pcs": [
+          {
+            "pc_hex": "0x69e",
+            "pc": 1694,
+            "matched_pc_hex": "0x69e",
+            "exact_match": true,
+            "cycles": 513,
+            "pct": 6.28,
+            "func": "gemm_w4_unpack",
+            "category": "VMAC_BUSY",
+            "asm": "vst.srs.2x\t cml4, s0, srssign1, [p3, #0x0];\t\tvmac\tdm3, dm3, x3, x5,r4",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x680",
+            "pc": 1664,
+            "matched_pc_hex": "0x680",
+            "exact_match": true,
+            "cycles": 512,
+            "pct": 6.27,
+            "func": "gemm_w4_unpack",
+            "category": "VMAC_BUSY",
+            "asm": "vmac\tdm4, dm4, x8, x11,r4",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x690",
+            "pc": 1680,
+            "matched_pc_hex": "0x690",
+            "exact_match": true,
+            "cycles": 512,
+            "pct": 6.27,
+            "func": "gemm_w4_unpack",
+            "category": "VMAC_BUSY",
+            "asm": "vmac\tdm1, dm1, x1, x5,r4",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x6a6",
+            "pc": 1702,
+            "matched_pc_hex": "0x6a6",
+            "exact_match": true,
+            "cycles": 512,
+            "pct": 6.27,
+            "func": "gemm_w4_unpack",
+            "category": "MEM_ONLY",
+            "asm": "vst.srs.2x\t cmh4, s0, srssign1, [p3, #0x40]",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x664",
+            "pc": 1636,
+            "matched_pc_hex": "0x664",
+            "exact_match": true,
+            "cycles": 512,
+            "pct": 6.27,
+            "func": "gemm_w4_unpack",
+            "category": "VMAC_BUSY",
+            "asm": "vunpack\tx9, wh9, unpacksign1;\t\tvmac\tdm3, dm3, x2, x5,r4",
+            "nop_cause": null,
+            "lock_id": null
+          }
+        ],
+        "top_lock_acq_pcs": [
+          {
+            "pc_hex": "0x520",
+            "pc": 1312,
+            "matched_pc_hex": "0x520",
+            "exact_match": true,
+            "cycles": 7,
+            "pct": 41.18,
+            "func": "gemm_w4_unpack",
+            "category": "SCALAR_CTRL",
+            "asm": "movxm\tr7, #0x800",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0xba",
+            "pc": 186,
+            "matched_pc_hex": "0xba",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 5.88,
+            "func": "main",
+            "category": "SYNC_CASCADE",
+            "asm": "acq\t#0x33, r8",
+            "nop_cause": null,
+            "lock_id": 3
+          },
+          {
+            "pc_hex": "0xfa",
+            "pc": 250,
+            "matched_pc_hex": "0xfa",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 5.88,
+            "func": "main",
+            "category": "SYNC_CASCADE",
+            "asm": "acq\t#0x33, r8",
+            "nop_cause": null,
+            "lock_id": 3
+          },
+          {
+            "pc_hex": "0x17a",
+            "pc": 378,
+            "matched_pc_hex": "0x17a",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 5.88,
+            "func": "main",
+            "category": "SYNC_CASCADE",
+            "asm": "acq\t#0x33, r8",
+            "nop_cause": null,
+            "lock_id": 3
+          },
+          {
+            "pc_hex": "0x1fa",
+            "pc": 506,
+            "matched_pc_hex": "0x1fa",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 5.88,
+            "func": "main",
+            "category": "SYNC_CASCADE",
+            "asm": "acq\t#0x33, r8",
+            "nop_cause": null,
+            "lock_id": 3
+          }
+        ]
+      }
+    },
+    "W5_ELEM_DMA_BOUND": {
+      "expected_regime": "SHIM_STREAM_DMA_BOUND",
+      "verify": "rel_err=2.186e-03",
+      "untraced_median_us": 108.42,
+      "sim_e2e_us_xclbin": 113.2,
+      "hw_vs_sim": {
+        "hw_e2e_cycles": 36471.0,
+        "sim_cal_cycles": 36777.9,
+        "sim_cal_err_pct": 0.84,
+        "sim_prior_cycles": 51196.0,
+        "sim_prior_err_pct": 40.37,
+        "hw_active_cycles": 12659.0,
+        "sim_active_cycles": 12672.0,
+        "active_err_pct": 0.1,
+        "hw_instr_vector": 2048.0,
+        "sim_vmac_cycles": 1024.0,
+        "hw_lock_stall_cycles": 23285.0,
+        "sim_lock_stall_cycles": 23593.9,
+        "hw_mem_stall_cycles": 512.0,
+        "sim_mem_stall_cycles": 512.0,
+        "hw_tops_array": 0.03,
+        "sim_tops_array": 0.028,
+        "hw_ddr_gbs_array": 61.62,
+        "arithmetic_intensity": 0.49
+      },
+      "roofline_5stage": {
+        "primary_bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "secondary_bottleneck": "R2_AXI4_STREAM_LINK",
+        "stages": [
+          {
+            "stage": "R1_DDR_SHIM_AGGREGATE",
+            "cycle_floor": 33337.3,
+            "roof_desc": "DDR<->Shim aggregate (39.6 GB/s R, 33.9+33.9 GB/s R+W)",
+            "detail": "R=802.8 KB, W=786.4 KB across 4 cols"
+          },
+          {
+            "stage": "R2_AXI4_STREAM_LINK",
+            "cycle_floor": 24576.0,
+            "roof_desc": "32-bit AXI4-Stream link (8 B/cyc = 11.3 GB/s)",
+            "detail": "Tightest stream: Shim<->MemTile(X, split)"
+          },
+          {
+            "stage": "R3_CORE_DMA_LOCK_HANDSHAKE",
+            "cycle_floor": 8192.0,
+            "roof_desc": "Core Tile DMA (4 B/cyc) + L1 Lock Ping-Pong",
+            "detail": "Double-buffered (depth>=2) ping-pong overlap"
+          },
+          {
+            "stage": "R4_CORE_VLIW_SCHEDULE",
+            "cycle_floor": 12672,
+            "roof_desc": "Compiled Peano ELF VLIW 7-Slot Schedule",
+            "detail": "776+16 cyc/iter (VMAC=8.2%, NOP=45.4%)"
+          },
+          {
+            "stage": "R5_PEAK_MAC_ENGINE",
+            "cycle_floor": 512.0,
+            "roof_desc": "Ideal AIE2P MAC Engine (64 MACs/cyc/core x 12 cores)",
+            "detail": "0.79 M ops (bf16)"
+          }
+        ]
+      },
+      "vliw_slot_utilization": {
+        "LDA": 17.3,
+        "LDB": 12.4,
+        "ST": 8.2,
+        "ALU": 12.6,
+        "MV": 37.4,
+        "VEC": 16.5,
+        "LNG": 0.3
+      },
+      "mlir_elf_meta": {
+        "banks": {
+          "X": [
+            3,
+            0
+          ],
+          "W": [
+            0
+          ],
+          "Y": [
+            1,
+            2
+          ]
+        },
+        "acq_pcs": {
+          "W": "0x40",
+          "X": "0x60",
+          "Y": "0x70"
+        },
+        "dual_load_cycles_per_iter": 64,
+        "dual_load_pcs": [
+          [
+            "0x492",
+            1,
+            "vlda\t x3, [p4, #0x0];\t\tvldb\t x1, [p3, #0x0]"
+          ],
+          [
+            "0x498",
+            1,
+            "vlda\t x7, [p4, #0x40];\t\tvldb\t x5, [p3, #0x40];\t\tmovs\tp3, p2"
+          ],
+          [
+            "0x512",
+            31,
+            "vlda\t x3, [p4, #0x0];\t\tvldb\t x1, [p3, #0x0]"
+          ],
+          [
+            "0x518",
+            31,
+            "vlda\t x7, [p4, #0x40];\t\tvldb\t x5, [p3, #0x40];\t\tmovs\tp3, p2"
+          ]
+        ],
+        "elf_kernel_active_per_iter": 776,
+        "elf_kernel_vmac_per_iter": 64,
+        "elf_kernel_nop_per_iter": 352,
+        "elf_kernel_unpack_per_iter": 0
+      },
+      "sim_stall_attributions": [
+        {
+          "pc": "0x60",
+          "instruction": "acq #3 (X)",
+          "cause": "SHIM_DDR_SATURATION(X, 6.02B/cyc)",
+          "cycles": 23593.9220338983,
+          "count": 16,
+          "pct_of_total": 59.772130681693746
+        },
+        {
+          "pc": "0x492",
+          "instruction": "vlda\t x3, [p4, #0x0];\t\tvldb\t x1, [p3, #0x0]",
+          "cause": "L1_MEM_BANK_CONFLICT(X & W both in bank 0)",
+          "cycles": 512.0,
+          "count": 512,
+          "pct_of_total": 1.2970853622834817
+        }
+      ],
+      "sim_instruction_hotspots": [
+        {
+          "pc": "0x4f0",
+          "pc_int": 1264,
+          "cycles": 31,
+          "pct_of_func": 3.9948453608247423,
+          "category": "MEM_ONLY",
+          "reason": "MEM_ONLY",
+          "asm": "nopa\t;\t\tvst.conv.bf16.fp32\t cml2, [p3, #0x0];\t\tlshl\t r6, r3, r4;\t\tmov\tp4, p1",
+          "total_cycles": 496,
+          "pct_of_launch": 1.2565514447121229
+        },
+        {
+          "pc": "0x4fc",
+          "pc_int": 1276,
+          "cycles": 31,
+          "pct_of_func": 3.9948453608247423,
+          "category": "MEM_ONLY",
+          "reason": "MEM_ONLY",
+          "asm": "vst.conv.bf16.fp32\t cml3, [p3, #0x40];\t\tadd\t r6, r6, r5;\t\tmov\tp3, p0",
+          "total_cycles": 496,
+          "pct_of_launch": 1.2565514447121229
+        },
+        {
+          "pc": "0x506",
+          "pc_int": 1286,
+          "cycles": 31,
+          "pct_of_func": 3.9948453608247423,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "movs\tm0, r6;\t\tadd\t r3, r3, r0",
+          "total_cycles": 496,
+          "pct_of_launch": 1.2565514447121229
+        },
+        {
+          "pc": "0x50c",
+          "pc_int": 1292,
+          "cycles": 31,
+          "pct_of_func": 3.9948453608247423,
+          "category": "SCALAR_CTRL",
+          "reason": "SCALAR_CTRL",
+          "asm": "padda\t [p3], m0;\t\tpaddb\t [p4], m0",
+          "total_cycles": 496,
+          "pct_of_launch": 1.2565514447121229
+        },
+        {
+          "pc": "0x512",
+          "pc_int": 1298,
+          "cycles": 31,
+          "pct_of_func": 3.9948453608247423,
+          "category": "MEM_ONLY",
+          "reason": "MEM_ONLY",
+          "asm": "vlda\t x3, [p4, #0x0];\t\tvldb\t x1, [p3, #0x0]",
+          "total_cycles": 496,
+          "pct_of_launch": 1.2565514447121229
+        },
+        {
+          "pc": "0x518",
+          "pc_int": 1304,
+          "cycles": 31,
+          "pct_of_func": 3.9948453608247423,
+          "category": "MEM_ONLY",
+          "reason": "MEM_ONLY",
+          "asm": "vlda\t x7, [p4, #0x40];\t\tvldb\t x5, [p3, #0x40];\t\tmovs\tp3, p2",
+          "total_cycles": 496,
+          "pct_of_launch": 1.2565514447121229
+        }
+      ],
+      "hw_event_pc_top": {
+        "totals_by_event": {
+          "LOCK_STALL": 26460,
+          "ACTIVE": 33130,
+          "INSTR_LOCK_ACQUIRE_REQ": 17,
+          "INSTR_LOAD": 528,
+          "INSTR_VECTOR": 1040,
+          "INSTR_STORE": 512,
+          "INSTR_LOCK_RELEASE_REQ": 16,
+          "MEMORY_STALL": 264
+        },
+        "top_lock_stall_pcs": [
+          {
+            "pc_hex": "0x52",
+            "pc": 82,
+            "matched_pc_hex": "0x52",
+            "exact_match": true,
+            "cycles": 7431,
+            "pct": 28.08,
+            "func": "main",
+            "category": "SCALAR_CTRL",
+            "asm": "jl\t#0x460",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x124",
+            "pc": 292,
+            "matched_pc_hex": "0x124",
+            "exact_match": true,
+            "cycles": 1884,
+            "pct": 7.12,
+            "func": "main",
+            "category": "SCALAR_CTRL",
+            "asm": "movxm\tp1, #0x70400",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x3a4",
+            "pc": 932,
+            "matched_pc_hex": "0x3a4",
+            "exact_match": true,
+            "cycles": 1725,
+            "pct": 6.52,
+            "func": "main",
+            "category": "SCALAR_CTRL",
+            "asm": "movxm\tp1, #0x70400",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x2a4",
+            "pc": 676,
+            "matched_pc_hex": "0x2a4",
+            "exact_match": true,
+            "cycles": 1561,
+            "pct": 5.9,
+            "func": "main",
+            "category": "SCALAR_CTRL",
+            "asm": "movxm\tp1, #0x70400",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x2e4",
+            "pc": 740,
+            "matched_pc_hex": "0x2e4",
+            "exact_match": true,
+            "cycles": 1534,
+            "pct": 5.8,
+            "func": "main",
+            "category": "SCALAR_CTRL",
+            "asm": "movxm\tp1, #0x70400",
+            "nop_cause": null,
+            "lock_id": null
+          }
+        ],
+        "top_memory_stall_pcs": [
+          {
+            "pc_hex": "0x52c",
+            "pc": 1324,
+            "matched_pc_hex": "0x52c",
+            "exact_match": true,
+            "cycles": 128,
+            "pct": 48.48,
+            "func": "elem_mul_add_bf16",
+            "category": "VMAC_BUSY",
+            "asm": "vconv.fp32.bf16\tcml1, x3;\t\tvmul.f\tdm3, x1, x3, r1",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x52a",
+            "pc": 1322,
+            "matched_pc_hex": "0x52a",
+            "exact_match": true,
+            "cycles": 120,
+            "pct": 45.45,
+            "func": "elem_mul_add_bf16",
+            "category": "EXPOSED_NOP",
+            "asm": "nop",
+            "nop_cause": "LOAD_RAW_NOP (vlda/vldb @ 0x518, lat=7c)",
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x4aa",
+            "pc": 1194,
+            "matched_pc_hex": "0x4aa",
+            "exact_match": true,
+            "cycles": 8,
+            "pct": 3.03,
+            "func": "elem_mul_add_bf16",
+            "category": "SCALAR_CTRL",
+            "asm": "mova\tr1, #0x33c",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x4ae",
+            "pc": 1198,
+            "matched_pc_hex": "0x4ae",
+            "exact_match": true,
+            "cycles": 8,
+            "pct": 3.03,
+            "func": "elem_mul_add_bf16",
+            "category": "VMAC_BUSY",
+            "asm": "vconv.fp32.bf16\tcml1, x3;\t\tvmul.f\tdm3, x1, x3, r1",
+            "nop_cause": null,
+            "lock_id": null
+          }
+        ],
+        "top_instr_vector_pcs": [
+          {
+            "pc_hex": "0x55c",
+            "pc": 1372,
+            "matched_pc_hex": "0x55c",
+            "exact_match": true,
+            "cycles": 256,
+            "pct": 24.62,
+            "func": "elem_mul_add_bf16",
+            "category": "EXPOSED_NOP",
+            "asm": "nop",
+            "nop_cause": "VEC_RAW_NOP (vec/mv @ 0x558, lat=4c)",
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x55e",
+            "pc": 1374,
+            "matched_pc_hex": "0x55e",
+            "exact_match": true,
+            "cycles": 256,
+            "pct": 24.62,
+            "func": "elem_mul_add_bf16",
+            "category": "EXPOSED_NOP",
+            "asm": "nop",
+            "nop_cause": "VEC_RAW_NOP (vec/mv @ 0x558, lat=4c)",
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x53a",
+            "pc": 1338,
+            "matched_pc_hex": "0x53a",
+            "exact_match": true,
+            "cycles": 248,
+            "pct": 23.85,
+            "func": "elem_mul_add_bf16",
+            "category": "EXPOSED_NOP",
+            "asm": "nop",
+            "nop_cause": "VMAC_RAW_NOP (vmac @ 0x534, lat=6c)",
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x53c",
+            "pc": 1340,
+            "matched_pc_hex": "0x53c",
+            "exact_match": true,
+            "cycles": 248,
+            "pct": 23.85,
+            "func": "elem_mul_add_bf16",
+            "category": "EXPOSED_NOP",
+            "asm": "nop",
+            "nop_cause": "VMAC_RAW_NOP (vmac @ 0x534, lat=6c)",
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x4bc",
+            "pc": 1212,
+            "matched_pc_hex": "0x4bc",
+            "exact_match": true,
+            "cycles": 16,
+            "pct": 1.54,
+            "func": "elem_mul_add_bf16",
+            "category": "EXPOSED_NOP",
+            "asm": "nop",
+            "nop_cause": "VMAC_RAW_NOP (vmac @ 0x4b6, lat=6c)",
+            "lock_id": null
+          }
+        ],
+        "top_lock_acq_pcs": [
+          {
+            "pc_hex": "0x460",
+            "pc": 1120,
+            "matched_pc_hex": "0x460",
+            "exact_match": true,
+            "cycles": 16,
+            "pct": 94.12,
+            "func": "elem_mul_add_bf16",
+            "category": "SCALAR_CTRL",
+            "asm": "mova\tr4, #0x20;\t\tnopb\t;\t\tnopx",
+            "nop_cause": null,
+            "lock_id": null
+          },
+          {
+            "pc_hex": "0x5a",
+            "pc": 90,
+            "matched_pc_hex": "0x5a",
+            "exact_match": true,
+            "cycles": 1,
+            "pct": 5.88,
+            "func": "main",
+            "category": "SYNC_CASCADE",
+            "asm": "acq\t#0x32, r8",
+            "nop_cause": null,
+            "lock_id": 2
+          }
+        ]
+      }
+    }
+  },
+  "summary_accuracy": {
+    "mape_e2e_calibrated_pct": 0.9,
+    "mape_e2e_uncalibrated_prior_pct": 13.79,
+    "mape_core_active_pct": 0.03,
+    "max_e2e_err_calibrated_pct": 1.94
+  }
+}
