@@ -1,0 +1,110 @@
+{
+  "v14_20480_pure_npu_all_compute": {
+    "tokens": 20480,
+    "wall_ms": 5579.283798811957,
+    "tps": 3670.7220386173894,
+    "buckets": {
+      "qsa_fa": 1387.2432413045317,
+      "gdn_wy": 269.52050835825503,
+      "moe_gu": 837.3572605196387,
+      "moe_dn": 438.7429596390575,
+      "gdn_qkv": 743.8237359747291,
+      "qsa_qkv": 195.09864365682006,
+      "attn_ssm_out1": 340.02368920482695,
+      "shexp_rtr_gu": 120.16658252105117,
+      "shexp_down": 68.5476919170469,
+      "hc_fused": 862.753234570846,
+      "hc_down_red": 117.68286139704287,
+      "conv1d_k4_bfp": 161.4787916187197,
+      "swiglu_bfp": 36.319612292572856,
+      "glue_gather_ovl": 0.0,
+      "glue_moe_scat": 0.0,
+      "bo_sync": 0.0
+    },
+    "smu": {
+      "npuclk_mhz": 1789.0,
+      "fclk_mhz": 1997.0,
+      "gfxclk_mhz": 2900.0,
+      "socket_w": 61.001,
+      "gfx_act_pct": 1.0
+    },
+    "all_runs": [
+      {
+        "wall_ms": 5579.283798811957,
+        "tps": 3670.7220386173894,
+        "smu": {
+          "npuclk_mhz": 1789.0,
+          "fclk_mhz": 1997.0,
+          "gfxclk_mhz": 2900.0,
+          "socket_w": 61.001,
+          "gfx_act_pct": 1.0
+        }
+      },
+      {
+        "wall_ms": 5596.791872056201,
+        "tps": 3659.2391620372814,
+        "smu": {
+          "npuclk_mhz": 1810.0,
+          "fclk_mhz": 2000.0,
+          "gfxclk_mhz": 2900.0,
+          "socket_w": 54.551,
+          "gfx_act_pct": 1.0
+        }
+      }
+    ]
+  },
+  "v14_20480_pure_npu_full_e2e": {
+    "tokens": 20480,
+    "wall_ms": 5742.079152027145,
+    "tps": 3566.652332329811,
+    "buckets": {
+      "qsa_fa": 1388.279786100611,
+      "gdn_wy": 267.3783805221319,
+      "moe_gu": 885.6918183155358,
+      "moe_dn": 500.5249618552625,
+      "gdn_qkv": 733.0698969308287,
+      "qsa_qkv": 194.09611984156072,
+      "attn_ssm_out1": 338.0380666349083,
+      "shexp_rtr_gu": 119.5642810780555,
+      "shexp_down": 0.0,
+      "hc_fused": 899.1809668950737,
+      "hc_down_red": 129.2811173480004,
+      "conv1d_k4_bfp": 160.325052915141,
+      "swiglu_bfp": 0.0,
+      "glue_gather_ovl": 125.85819000378251,
+      "glue_moe_scat": 0.0,
+      "bo_sync": 0.0
+    },
+    "smu": {
+      "npuclk_mhz": 1810.0,
+      "fclk_mhz": 2000.0,
+      "gfxclk_mhz": 2900.0,
+      "socket_w": 66.949,
+      "gfx_act_pct": 1.0
+    },
+    "all_runs": [
+      {
+        "wall_ms": 5742.079152027145,
+        "tps": 3566.652332329811,
+        "smu": {
+          "npuclk_mhz": 1810.0,
+          "fclk_mhz": 2000.0,
+          "gfxclk_mhz": 2900.0,
+          "socket_w": 66.949,
+          "gfx_act_pct": 1.0
+        }
+      },
+      {
+        "wall_ms": 5753.13345505856,
+        "tps": 3559.7992224554678,
+        "smu": {
+          "npuclk_mhz": 1810.0,
+          "fclk_mhz": 2000.0,
+          "gfxclk_mhz": 2899.0,
+          "socket_w": 70.0745,
+          "gfx_act_pct": 1.0
+        }
+      }
+    ]
+  }
+}

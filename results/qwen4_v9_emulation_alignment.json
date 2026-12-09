@@ -1,0 +1,560 @@
+{
+  "hw": {
+    "f_core_ghz": 1.81,
+    "ddr_read_gbs": 55.3,
+    "ddr_write_gbs": 55.3,
+    "ddr_rw_sum_gbs": 78.0,
+    "stream_bpc": 8.0,
+    "cascade_bpc": 64.0,
+    "lat_shim_setup_cyc": 2050,
+    "lat_stream_hop_cyc": 30,
+    "lat_bd_switch_cyc": 1,
+    "lat_lock_handoff_cyc": 4,
+    "lat_cascade_hop_cyc": 4,
+    "dual_load_same_bank_stall": 1.0,
+    "dma_core_same_bank_prob": 0.45,
+    "xrt_launch_us": 105.0,
+    "pdi_ctrl_base_us": 107.0,
+    "pdi_ctrl_us_per_kb": 1.68,
+    "fill_to_pop_lat_cyc": 5,
+    "dma_core_same_bank_stall_frac": 0.25
+  },
+  "ops": {
+    "moe_gu": {
+      "name": "moe_gu",
+      "kind": "moe_w4_rp",
+      "pdi_kb": 111.5,
+      "total_cycles": 15515614,
+      "array_ms": 8.572162531645569,
+      "elf_ms": 8.971456281645569,
+      "pdi_oh_ms": 0.29429374999999997,
+      "ddr_read_mb": 360.710144,
+      "ddr_write_mb": 33.554432,
+      "ach_ddr_gbs": 45.99359549524481,
+      "core_step_cyc": 1892.0,
+      "head_step_cyc": 1043.0,
+      "body_step_cyc": 1168.0,
+      "tail_step_cyc": 1892.0,
+      "vmac_pct": 27.1,
+      "roofs": {
+        "R1_DDR": 11806245,
+        "R2_STREAM": 4464640,
+        "R4_VLIW": 15499264,
+        "R5_MAC": 4194304
+      },
+      "bottleneck": "R4_TAIL_SWIGLU_VLIW"
+    },
+    "moe_dn": {
+      "name": "moe_dn",
+      "kind": "moe_w4_rp",
+      "pdi_kb": 112.8,
+      "total_cycles": 7308660,
+      "array_ms": 4.037933837008505,
+      "elf_ms": 4.439380087008505,
+      "pdi_oh_ms": 0.29644624999999997,
+      "ddr_read_mb": 180.355072,
+      "ddr_write_mb": 134.217728,
+      "ach_ddr_gbs": 77.90439682712845,
+      "core_step_cyc": 704.0,
+      "head_step_cyc": 578.0,
+      "body_step_cyc": 704.0,
+      "tail_step_cyc": 625.0,
+      "vmac_pct": 36.4,
+      "roofs": {
+        "R1_DDR": 7299702,
+        "R2_STREAM": 4194304,
+        "R4_VLIW": 5767168,
+        "R5_MAC": 2097152
+      },
+      "bottleneck": "R1_DDR_SHIM"
+    },
+    "gdn_qkv": {
+      "name": "gdn_qkv",
+      "kind": "dense_w8",
+      "pdi_kb": 381.2,
+      "n_iters": 6240,
+      "total_cycles": 11276389,
+      "array_ms": 6.230049050383144,
+      "elf_ms": 7.082417800383144,
+      "pdi_oh_ms": 0.74736875,
+      "ddr_read_mb": 149.041152,
+      "ddr_write_mb": 102.23616,
+      "ach_ddr_gbs": 40.333119365175236,
+      "core_step_cyc": 1612.0,
+      "fifo_stall_cyc": 256.0,
+      "iter_step_cyc": 1676.5,
+      "vmac_pct": 56.8,
+      "roofs": {
+        "R1_DDR": 5830922,
+        "R2_STREAM": 6389760,
+        "R4_VLIW": 11241755,
+        "R5_MAC": 6389760
+      },
+      "bottleneck": "R4_CORE_VLIW_AND_FIFO_STALL"
+    },
+    "qsa_qkv": {
+      "name": "qsa_qkv",
+      "kind": "dense_w8",
+      "pdi_kb": 379.0,
+      "n_iters": 4928,
+      "total_cycles": 8954555,
+      "array_ms": 4.947267933142178,
+      "elf_ms": 5.795961683142178,
+      "pdi_oh_ms": 0.74369375,
+      "ddr_read_mb": 124.624896,
+      "ddr_write_mb": 80.740352,
+      "ach_ddr_gbs": 41.5108400788727,
+      "core_step_cyc": 1612.0,
+      "fifo_stall_cyc": 256.0,
+      "iter_step_cyc": 1676.5,
+      "vmac_pct": 56.6,
+      "roofs": {
+        "R1_DDR": 4765527,
+        "R2_STREAM": 5046272,
+        "R4_VLIW": 8922133,
+        "R5_MAC": 5046272
+      },
+      "bottleneck": "R4_CORE_VLIW_AND_FIFO_STALL"
+    },
+    "attn_ssm_out1": {
+      "name": "attn_ssm_out1",
+      "kind": "dense_w8",
+      "pdi_kb": 386.2,
+      "n_iters": 2048,
+      "total_cycles": 3706013,
+      "array_ms": 2.047520750821736,
+      "elf_ms": 2.908289500821736,
+      "pdi_oh_ms": 0.75576875,
+      "ddr_read_mb": 46.399488,
+      "ddr_write_mb": 33.554432,
+      "ach_ddr_gbs": 39.049137825788534,
+      "core_step_cyc": 1612.0,
+      "fifo_stall_cyc": 256.0,
+      "iter_step_cyc": 1676.5,
+      "vmac_pct": 57.1,
+      "roofs": {
+        "R1_DDR": 1855341,
+        "R2_STREAM": 2097152,
+        "R4_VLIW": 3673591,
+        "R5_MAC": 2097152
+      },
+      "bottleneck": "R4_CORE_VLIW_AND_FIFO_STALL"
+    },
+    "hc_down": {
+      "name": "hc_down",
+      "kind": "dense_w8",
+      "pdi_kb": 79.3,
+      "n_iters": 576,
+      "total_cycles": 1345381,
+      "array_ms": 0.7433044124963784,
+      "elf_ms": 1.0885231624963785,
+      "pdi_oh_ms": 0.24021875,
+      "ddr_read_mb": 40.18176,
+      "ddr_write_mb": 9.437184,
+      "ach_ddr_gbs": 66.75453981680992,
+      "core_step_cyc": 1942.0,
+      "fifo_stall_cyc": 0.0,
+      "iter_step_cyc": 1942.0,
+      "vmac_pct": 46.4,
+      "roofs": {
+        "R1_DDR": 1315172,
+        "R2_STREAM": 589824,
+        "R4_VLIW": 1270272,
+        "R5_MAC": 589824
+      },
+      "bottleneck": "R1_DDR_SHIM"
+    },
+    "hc_up": {
+      "name": "hc_up",
+      "kind": "dense_w8",
+      "pdi_kb": 326.6,
+      "n_iters": 2048,
+      "total_cycles": 2206993,
+      "array_ms": 1.2193332145105051,
+      "elf_ms": 1.9800894645105052,
+      "pdi_oh_ms": 0.65575625,
+      "ddr_read_mb": 11.599872,
+      "ddr_write_mb": 67.108864,
+      "ach_ddr_gbs": 64.55063723626786,
+      "core_step_cyc": 556.0,
+      "fifo_stall_cyc": 64.0,
+      "iter_step_cyc": 565.5,
+      "vmac_pct": 43.3,
+      "roofs": {
+        "R1_DDR": 2196511,
+        "R2_STREAM": 2097152,
+        "R4_VLIW": 1210848,
+        "R5_MAC": 524288
+      },
+      "bottleneck": "R1_DDR_SHIM"
+    },
+    "shexp_rtr_gu": {
+      "name": "shexp_rtr_gu",
+      "kind": "dense_w8",
+      "pdi_kb": 79.6,
+      "n_iters": 640,
+      "total_cycles": 1315434,
+      "array_ms": 0.7267588846372872,
+      "elf_ms": 1.0725026346372872,
+      "pdi_oh_ms": 0.24074374999999998,
+      "ddr_read_mb": 12.140544,
+      "ddr_write_mb": 10.48576,
+      "ach_ddr_gbs": 31.133164627622538,
+      "core_step_cyc": 1942.0,
+      "fifo_stall_cyc": 0.0,
+      "iter_step_cyc": 1942.0,
+      "vmac_pct": 51.2,
+      "roofs": {
+        "R1_DDR": 525046,
+        "R2_STREAM": 655360,
+        "R4_VLIW": 1280800,
+        "R5_MAC": 655360
+      },
+      "bottleneck": "R4_CORE_VLIW_AND_FIFO_STALL"
+    },
+    "shexp_down": {
+      "name": "shexp_down",
+      "kind": "dense_w8",
+      "pdi_kb": 125.9,
+      "n_iters": 512,
+      "total_cycles": 684185,
+      "array_ms": 0.3780026295545143,
+      "elf_ms": 0.8014988795545144,
+      "pdi_oh_ms": 0.31849625000000004,
+      "ddr_read_mb": 5.799936,
+      "ddr_write_mb": 16.777216,
+      "ach_ddr_gbs": 59.7274998499554,
+      "core_step_cyc": 1264.0,
+      "fifo_stall_cyc": 0.0,
+      "iter_step_cyc": 1264.0,
+      "vmac_pct": 39.3,
+      "roofs": {
+        "R1_DDR": 549128,
+        "R2_STREAM": 524288,
+        "R4_VLIW": 666400,
+        "R5_MAC": 262144
+      },
+      "bottleneck": "R4_CORE_VLIW_AND_FIFO_STALL"
+    },
+    "gdn_wy": {
+      "name": "gdn_wy",
+      "kind": "gdn_wy",
+      "pdi_kb": 339.0,
+      "n_iters": 512,
+      "total_cycles": 3969927,
+      "array_ms": 2.1933299772411656,
+      "xclbin_ms": 2.2983299772411656,
+      "elf_ms": 2.9747712272411655,
+      "pdi_oh_ms": 0.67644125,
+      "ddr_read_mb": 71.303168,
+      "ddr_write_mb": 33.554432,
+      "ach_ddr_gbs": 32.50909290433681,
+      "core_step_cyc": 7733.9,
+      "qk_depth1_stall_cyc": 0,
+      "vmac_pct": 32.8,
+      "nop_pct": 13.8,
+      "callee_breakdown": {
+        "_ZL16build_decay_blksPK8bfloat16PS_S2_": {
+          "calls": 1,
+          "cycles": 364,
+          "vmac": 6,
+          "nop": 66
+        },
+        "_ZL12scale_to_bfpPK8bfloat16iS1_Phi": {
+          "calls": 6,
+          "cycles": 1193.9,
+          "vmac": 220.5,
+          "nop": 78.0
+        },
+        "_ZL14gemm_16x16_blkPKhS0_P8bfloat16": {
+          "calls": 2,
+          "cycles": 206,
+          "vmac": 128,
+          "nop": 8
+        },
+        "_ZL11bcast_rows8PK8bfloat16": {
+          "calls": 1,
+          "cycles": 66,
+          "vmac": 0,
+          "nop": 8
+        },
+        "_ZL15invert_16x16_ltPK8bfloat16Ph": {
+          "calls": 1,
+          "cycles": 735,
+          "vmac": 59,
+          "nop": 207
+        },
+        "_ZL11gemm_16_matPKhS0_iPhPf": {
+          "calls": 2,
+          "cycles": 564.0,
+          "vmac": 256.0,
+          "nop": 28.0
+        },
+        "_ZL16matmul_state_bfpPKhS0_Pfi": {
+          "calls": 2,
+          "cycles": 2630,
+          "vmac": 1024,
+          "nop": 426
+        },
+        "_ZL16update_state_bfpPKhPhS0_S0_8bfloat16S2_": {
+          "calls": 1,
+          "cycles": 1229,
+          "vmac": 770,
+          "nop": 106
+        },
+        "gdn_wy_chunk_inline": {
+          "calls": 1,
+          "cycles": 715.9,
+          "vmac": 60,
+          "nop": 133
+        }
+      },
+      "roofs": {
+        "R1_DDR": 2433234,
+        "R3_L1": 3959735,
+        "R4_VLIW": 3959735,
+        "R5_MAC": 1292022
+      },
+      "bottleneck": "R4_CORE_VLIW_EXPOSED_RAW_BUBBLES"
+    },
+    "resid_rmsnorm": {
+      "name": "resid_rmsnorm",
+      "kind": "elem_v9",
+      "pdi_kb": 162.2,
+      "total_cycles": 6234299,
+      "array_ms": 3.4443639303017424,
+      "elf_ms": 3.9288651803017425,
+      "pdi_oh_ms": 0.37950124999999996,
+      "ddr_read_mb": 134.3488,
+      "ddr_write_mb": 134.217728,
+      "ach_ddr_gbs": 77.97275010265025,
+      "roofs": {
+        "R1_DDR": 6232121,
+        "R2_STREAM": 2097152,
+        "R3_L1": 1118720,
+        "R4_VLIW": 574976
+      },
+      "bottleneck": "R1_DDR_DUPLEX"
+    },
+    "conv1d_k4": {
+      "name": "conv1d_k4",
+      "kind": "elem_v9",
+      "pdi_kb": 138.7,
+      "total_cycles": 3118238,
+      "array_ms": 1.7227836226094346,
+      "elf_ms": 2.1678048726094348,
+      "pdi_oh_ms": 0.34002125,
+      "ddr_read_mb": 67.1744,
+      "ddr_write_mb": 67.108864,
+      "ach_ddr_gbs": 77.94551923857175,
+      "roofs": {
+        "R1_DDR": 3116060,
+        "R2_STREAM": 1048576,
+        "R3_L1": 2217728,
+        "R4_VLIW": 2217728
+      },
+      "bottleneck": "R1_DDR_DUPLEX"
+    },
+    "swiglu": {
+      "name": "swiglu",
+      "kind": "elem_v9",
+      "pdi_kb": 76.6,
+      "total_cycles": 294166,
+      "array_ms": 0.1625226995325117,
+      "elf_ms": 0.5032789495325117,
+      "pdi_oh_ms": 0.23575625000000003,
+      "ddr_read_mb": 8.388608,
+      "ddr_write_mb": 4.194304,
+      "ach_ddr_gbs": 77.42248951189039,
+      "roofs": {
+        "R1_DDR": 291988,
+        "R2_STREAM": 131072,
+        "R3_L1": 110576,
+        "R4_VLIW": 110576
+      },
+      "bottleneck": "R1_DDR_DUPLEX"
+    },
+    "qsa_fa_ck0": {
+      "name": "qsa_fa_ck0",
+      "kind": "qsa_fa_v7",
+      "pdi_kb": 209.2,
+      "total_kv_streamed": 8320,
+      "total_cycles": 24687403,
+      "array_ms": 13.639449056777197,
+      "elf_ms": 14.202910306777197,
+      "pdi_oh_ms": 0.45846125000000004,
+      "ddr_read_mb": 632.291328,
+      "ddr_write_mb": 33.554432,
+      "ach_ddr_gbs": 46.35754166960474,
+      "tile_one_cyc": 731.1,
+      "vmac_pct": 21.9,
+      "roofs": {
+        "R1_DDR": 20695250,
+        "R2_STREAM": 9592960,
+        "R4_VLIW": 24625946,
+        "R5_MAC": 5394944
+      },
+      "bottleneck": "R4_CORE_VLIW_QUAD_TILE"
+    },
+    "qsa_fa_ck1": {
+      "name": "qsa_fa_ck1",
+      "kind": "qsa_fa_v7",
+      "pdi_kb": 209.5,
+      "total_kv_streamed": 24704,
+      "total_cycles": 73485508,
+      "array_ms": 40.599728393793775,
+      "elf_ms": 41.16360964379378,
+      "pdi_oh_ms": 0.4588812499999999,
+      "ddr_read_mb": 1840.25088,
+      "ddr_write_mb": 33.554432,
+      "ach_ddr_gbs": 45.326679581465065,
+      "tile_one_cyc": 731.1,
+      "vmac_pct": 22.0,
+      "roofs": {
+        "R1_DDR": 60232443,
+        "R2_STREAM": 28483712,
+        "R4_VLIW": 73424051,
+        "R5_MAC": 16142848
+      },
+      "bottleneck": "R4_CORE_VLIW_QUAD_TILE"
+    },
+    "qsa_fa_ck2": {
+      "name": "qsa_fa_ck2",
+      "kind": "qsa_fa_v7",
+      "pdi_kb": 209.5,
+      "total_kv_streamed": 41088,
+      "total_cycles": 122283614,
+      "array_ms": 67.56000773081034,
+      "elf_ms": 68.12388898081034,
+      "pdi_oh_ms": 0.4588812499999999,
+      "ddr_read_mb": 3048.210432,
+      "ddr_write_mb": 33.554432,
+      "ach_ddr_gbs": 45.118562510316025,
+      "tile_one_cyc": 731.1,
+      "vmac_pct": 22.0,
+      "roofs": {
+        "R1_DDR": 99769636,
+        "R2_STREAM": 47374464,
+        "R4_VLIW": 122222157,
+        "R5_MAC": 26890752
+      },
+      "bottleneck": "R4_CORE_VLIW_QUAD_TILE"
+    },
+    "qsa_fa_ck3": {
+      "name": "qsa_fa_ck3",
+      "kind": "qsa_fa_v7",
+      "pdi_kb": 209.5,
+      "total_kv_streamed": 57472,
+      "total_cycles": 171081720,
+      "array_ms": 94.52028706782693,
+      "elf_ms": 95.08416831782692,
+      "pdi_oh_ms": 0.4588812499999999,
+      "ddr_read_mb": 4256.169984,
+      "ddr_write_mb": 33.554432,
+      "ach_ddr_gbs": 45.0291690390848,
+      "tile_one_cyc": 731.1,
+      "vmac_pct": 22.0,
+      "roofs": {
+        "R1_DDR": 139306829,
+        "R2_STREAM": 66265216,
+        "R4_VLIW": 171020262,
+        "R5_MAC": 37638656
+      },
+      "bottleneck": "R4_CORE_VLIW_QUAD_TILE"
+    },
+    "qsa_fa_ck4": {
+      "name": "qsa_fa_ck4",
+      "kind": "qsa_fa_v7",
+      "pdi_kb": 210.0,
+      "total_kv_streamed": 73856,
+      "total_cycles": 219879825,
+      "array_ms": 121.4805664048435,
+      "elf_ms": 122.0452876548435,
+      "pdi_oh_ms": 0.4597212500000001,
+      "ddr_read_mb": 5464.129536,
+      "ddr_write_mb": 33.554432,
+      "ach_ddr_gbs": 44.97945389709791,
+      "tile_one_cyc": 731.1,
+      "vmac_pct": 22.0,
+      "roofs": {
+        "R1_DDR": 178844023,
+        "R2_STREAM": 85155968,
+        "R4_VLIW": 219818368,
+        "R5_MAC": 48386560
+      },
+      "bottleneck": "R4_CORE_VLIW_QUAD_TILE"
+    }
+  },
+  "summary": {
+    "V9 L=4,096 (14ops)": {
+      "sim_total_ms": 1874.393014818901,
+      "hw_total_ms": 1875.1507189590484,
+      "total_err_pct": -0.04040763936927423,
+      "bucket_mape_pct": 2.486501075732865,
+      "sim_buckets": {
+        "moe_gu_swiglu": 358.8582512658228,
+        "moe_down": 177.5752034803402,
+        "dense_qkv": 270.4321508429161,
+        "dense_out": 116.33158003286944,
+        "dense_hc": 245.48901016055072,
+        "dense_shexp": 74.96006056767206,
+        "gdn_wy": 89.24313681723497,
+        "qsa_fa": 142.02910306777196,
+        "npu_resid_rms": 314.3092144241394,
+        "npu_conv1d": 65.03414617828304,
+        "npu_swiglu": 20.13115798130047
+      },
+      "hw_buckets": {
+        "moe_gu_swiglu": 348.74903690069914,
+        "moe_down": 179.54620509408414,
+        "dense_qkv": 268.6692907009274,
+        "dense_out": 114.63657603599131,
+        "dense_hc": 249.17944590561092,
+        "dense_shexp": 78.02332239225507,
+        "gdn_wy": 92.84258936531842,
+        "qsa_fa": 140.83280903287232,
+        "npu_resid_rms": 318.5947691090405,
+        "npu_conv1d": 62.39426298998296,
+        "npu_swiglu": 21.305221365764737,
+        "glue_pack_ovl": 0.0,
+        "glue_moe_scat": 0.0,
+        "bo_sync": 0.0
+      }
+    },
+    "V9 L=20,480 (14ops)": {
+      "sim_total_ms": 12068.018207796164,
+      "hw_total_ms": 12068.38944205083,
+      "total_err_pct": -0.0030760877948838635,
+      "bucket_mape_pct": 2.8593304507941615,
+      "sim_buckets": {
+        "moe_gu_swiglu": 1794.2912563291138,
+        "moe_down": 887.876017401701,
+        "dense_qkv": 1352.1607542145805,
+        "dense_out": 581.6579001643472,
+        "dense_hc": 1227.4450508027535,
+        "dense_shexp": 374.80030283836027,
+        "gdn_wy": 446.2156840861748,
+        "qsa_fa": 3406.1986490405175,
+        "npu_resid_rms": 1571.546072120697,
+        "npu_conv1d": 325.1707308914152,
+        "npu_swiglu": 100.65578990650235
+      },
+      "hw_buckets": {
+        "moe_gu_swiglu": 1744.7271288838238,
+        "moe_down": 904.009748948738,
+        "dense_qkv": 1348.3684291131794,
+        "dense_out": 582.2403312195092,
+        "dense_hc": 1256.4448479097337,
+        "dense_shexp": 394.89824674092233,
+        "gdn_wy": 465.2516832575202,
+        "qsa_fa": 3347.2289200872183,
+        "npu_resid_rms": 1602.5823578238487,
+        "npu_conv1d": 312.48221872374415,
+        "npu_swiglu": 108.46282844431698,
+        "glue_pack_ovl": 0.0,
+        "glue_moe_scat": 0.0,
+        "bo_sync": 0.0
+      }
+    }
+  }
+}

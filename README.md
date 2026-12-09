@@ -67,6 +67,26 @@ At `L = 512`, pure XDNA2 NPU prefill hits a hard physics bandwidth wall at **`1,
 ![Qwen4-35B-A3B Pure NPU-Only Trajectory](results/time_breakdown/qwen4_v9_pure_npu_trajectory.png)
 ![Qwen4-35B-A3B V9 Pure NPU-Only L=4096 Breakdown](results/time_breakdown/qwen4_v9_pure_npu_4096_breakdown.png)
 
+### 6. Breaking `3,500+ tok/s` Continuous `L = 20,480` on 100% Pure AMD XDNA2 NPU-Only (`V14`, Zero GPU, `-0.13% / +0.87%` Real-ELF Parity!)
+Through closed-loop `/xdna-opt` profiling, Peano ISA/VLIW redesign, IRON dataflow co-design, and continuous simulator re-calibration across **17 real compiled V14 kernels** merged into a single persistent ELF (`qwen4_20480_v14.elf`, `0% GPU`, cold 8-bank DRAM weights, `npuclk = 1.81 GHz`, `fclk = 2.0 GHz`, `54.6–70.1 W` socket power):
+
+- **QSA FlashAttention V11 (`B=6, II=6`, `qsa_fa`, `-1,957 ms`, `2.41×`)**: Hand-scheduled `pair_kq_gemm_asm` + `softmax_pair_bf16_asm` + `pair_pv_update_asm` with single-launch `NHEX=214` (full `L=20,480`) keeping the `23.67 MB` 2-KV-head GQA cache 100% resident in Strix Halo's **32 MiB MALL** (`1,388 ms / 10L`, `min_cos = 0.99965`).
+- **Shared-L1 Ping-Pong Fused Hyper-Connections (`hc_fused` V14C + `hc_down_red` V14 `V64b`, `-1,844 ms`, `2.79×`)**: Adjacent-tile Shared-L1 `ObjectFifo(depth=2)` runs Col 0/1 ∥ Col 2 ∥ Col 3 concurrently at 100% LPDDR5X full-duplex (`78 GB/s`), paired with zero-spill `V64b` 8-col cascade reduce (`58.2 GB/s` Read, `cos = 0.99988`).
+- **RP=10 Routed MoE W4 + Zero-QEY `A1_DEPTH=2` Dense W8 (`moe_gu/dn`, `gdn/qsa_qkv`, `out1`, `shexp`, `-2,033 ms`)**: Single-launch `P=80` / `P=2` eliminates 5× PDI reloads; bank-disjoint Zero-QEY ASM eliminates all load-FIFO stalls; `OUT_BFP=1` keeps inter-op activations in native `bfp16ebs8`.
+- **Matrix-Engine Neumann GDN WY + 100%-VMAC `update_state_bfp_asm` (`gdn_wy`, `-199 ms`, `1.74×`)**: Replaces scalar inversion with `(I - L)(I + L²)(I + L⁴)` matrix doubling + 5-accumulator `II = 6` `update_state_bfp_asm` (`267.4 ms / 30L`, `min_cos = 0.99962`).
+- **Direct BFP16EBS8 Elementwise (`conv1d_k4_bfp`, `swiglu_bfp`, `-152 ms`, `1.95×`)**: 1-cycle `mul_8x8_8x8T(x, ID8X8)` hardware decode drives `conv1d_k4_bfp` to `78–79 GB/s` full-duplex (`160.3 ms / 30L`, `cos = 0.99979`).
+- **Two-Half Double-Buffered MoE (`P=1`) + Post-MoE `hc_fused_p40` Overlap (`-734 ms`, `6.83×` host glue reduction)**: Hardware-verified NT-store (`_mm512_stream_si512` + `_mm_sfence()`) zero-sync coherence + pre-run `bo.sync(from_dev)` + pinned 16-core Zen 5 OpenMP hides 100% of Half-1 gather, 100% of `bo.sync`, and 100% of Half-0 + Half-1 scatter-reduce behind NPU compute (only `162.8 ms` / `2.8%` total E2E overhead!).
+
+| Continuous `L = 20,480` Pure XDNA2 NPU-Only (40L, 0% GPU) | Real Silicon Wall | **Silicon TPS** | Real-ELF Sim (`qwen4_v14_emulator.py`) | Total Err | Bucket MAPE | SMU (`npuclk / socket_w / gfx%`) |
+|---|---:|---:|---:|---:|---:|---|
+| **V9 All-Compute** (5× 4K, 14 Ops) | `12,068.4 ms` | `1,697.0 tok/s` | `12,174.1 ms` | `+0.88%` | `2.65%` | `1810 MHz / 66.6 W / 1.0%` |
+| **V9 Full-E2E** (5× 4K + Glue/Sync) | `12,661.7 ms` | `1,617.5 tok/s` | — | — | — | `1810 MHz / 70.0 W / 1.0%` |
+| **V14 All-Compute** (13 Ops, Single-ELF) | **`5,579.3 ms`** | **`3,670.7 tok/s`** (`2.16×`) | **`5,571.9 ms`** | **`-0.13%`** | **`2.60%`** | `1810 MHz / 54.6–61.0 W / 1.0%` |
+| **V14 Full-E2E** (17 ELFs + 2-Half Overlap) | **`5,742.1 ms`** | **`3,566.7 tok/s`** (`2.21×`) | **`5,792.3 ms`** | **`+0.87%`** | **`1.08%`** | `1810 MHz / 66.9–70.1 W / 1.0%` |
+
+![Qwen4-35B-A3B V14 Continuous 20K 3500+ TPS Trajectory & Waterfall](results/qwen4_v14_3500tps_trajectory.png)
+![Qwen4-35B-A3B V14 Breakdown & Calibrated Real-ELF Simulator Parity](results/qwen4_v14_breakdown_and_sim_parity.png)
+
 ---
 
 ## Calibrated Strix Halo XDNA2 (`AIE2P`) Physical Spec (`spec_db.py`, `qwen4_real_emulator.py`)
@@ -99,6 +119,9 @@ xdna2-pipe-sim/
 ├── opt_design_builder.py           # Multi-round co-design candidate IRON builder
 ├── opt_iter_runner.py              # Iterative co-design silicon verification runner
 ├── qwen4_real_emulator.py          # 32-thread real-case 40-layer Qwen4-35B-A3B full-system NPU emulator (V4/V5/V6)
+├── qwen4_v9_emulator.py            # Calibrated V9 14-op Pure-NPU emulator (L=4,096 & L=20,480)
+├── qwen4_v14_emulator.py           # Calibrated V14 17-ELF Pure-NPU 20K emulator (-0.13% / +0.87% err, 1.08% E2E MAPE)
+├── plot_qwen4_v14_report.py        # V9->V14 3,567 tok/s trajectory, waterfall & calibrated parity chart plotter
 ├── qwen4_hw_trace.py               # Real production Qwen4 kernel EventTime + EventPC silicon tracer
 ├── bench_qwen4_isolated.py         # Isolated per-op Full-ELF vs xclbin PDI-tax benchmark harness
 ├── plot_codesign_summary.py        # Co-design trajectory plotter
