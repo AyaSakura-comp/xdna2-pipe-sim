@@ -1,0 +1,6512 @@
+{
+  "tot_ms": 553.7819149903953,
+  "smu": {
+    "npuclk_mhz": 1754.0,
+    "fclk_mhz": 1987.0,
+    "gfxclk_mhz": 2900.0,
+    "socket_w": 96.293,
+    "gfx_act_pct": 1.0
+  },
+  "pdi_kb": {
+    "moe_gu_256": 111.796875,
+    "moe_dn_256": 111.859375,
+    "gdn_qkv": 121.234375,
+    "qsa_qkv": 119.046875,
+    "attn_ssm_out1": 121.734375,
+    "gdn_wy": 340.453125,
+    "qsa_fa": 177.578125
+  },
+  "resident_ms": {
+    "moe_gu_256": 5.577669013291597,
+    "moe_dn_256": 2.9978330712765455,
+    "gdn_qkv": 1.286796061322093,
+    "qsa_qkv": 1.112768892198801,
+    "attn_ssm_out1": 0.7236839737743139,
+    "gdn_wy": 1.0339298751205206,
+    "qsa_fa": 0.9300429373979568
+  },
+  "agg": {
+    "cpu_rms_hc_down_attn": {
+      "count": 40,
+      "dur_ms": 14.131195843219757,
+      "pdi_ms": 0.0,
+      "pdi_emp_ms": 0.0,
+      "xrt_ms": 0.0,
+      "arr_ms": 0.0,
+      "resident_call_ms": 0.0,
+      "device": "CPU"
+    },
+    "npu_gdn_qkv": {
+      "count": 30,
+      "dur_ms": 39.40855851396918,
+      "pdi_ms": 9.318479999999992,
+      "pdi_emp_ms": 0.8046766743063927,
+      "xrt_ms": 2.5590000000000006,
+      "arr_ms": 36.0448818396628,
+      "resident_call_ms": 1.286796061322093,
+      "device": "NPU"
+    },
+    "cpu_conv1d_k4": {
+      "count": 30,
+      "dur_ms": 4.260268295183778,
+      "pdi_ms": 0.0,
+      "pdi_emp_ms": 0.0,
+      "xrt_ms": 0.0,
+      "arr_ms": 0.0,
+      "resident_call_ms": 0.0,
+      "device": "CPU"
+    },
+    "npu_gdn_wy": {
+      "count": 30,
+      "dur_ms": 31.858077505603433,
+      "pdi_ms": 20.371200000000005,
+      "pdi_emp_ms": 0.8401812519878149,
+      "xrt_ms": 2.5590000000000006,
+      "arr_ms": 28.458896253615617,
+      "resident_call_ms": 1.0339298751205206,
+      "device": "NPU"
+    },
+    "npu_dense_out": {
+      "count": 40,
+      "dur_ms": 29.270018450915813,
+      "pdi_ms": 12.458239999999995,
+      "pdi_emp_ms": 0.32602366991341114,
+      "xrt_ms": 3.412000000000002,
+      "arr_ms": 25.535358950972554,
+      "resident_call_ms": 0.7236839737743139,
+      "device": "NPU"
+    },
+    "cpu_hc_up_resid_attn": {
+      "count": 40,
+      "dur_ms": 13.989709550514817,
+      "pdi_ms": 0.0,
+      "pdi_emp_ms": 0.0,
+      "xrt_ms": 0.0,
+      "arr_ms": 0.0,
+      "resident_call_ms": 0.0,
+      "device": "CPU"
+    },
+    "cpu_rms_hc_down_ffn": {
+      "count": 40,
+      "dur_ms": 13.882028870284557,
+      "pdi_ms": 0.0,
+      "pdi_emp_ms": 0.0,
+      "xrt_ms": 0.0,
+      "arr_ms": 0.0,
+      "resident_call_ms": 0.0,
+      "device": "CPU"
+    },
+    "cpu_router": {
+      "count": 40,
+      "dur_ms": 3.6796494387090206,
+      "pdi_ms": 0.0,
+      "pdi_emp_ms": 0.0,
+      "xrt_ms": 0.0,
+      "arr_ms": 0.0,
+      "resident_call_ms": 0.0,
+      "device": "CPU"
+    },
+    "cpu_moe_gather_pack": {
+      "count": 40,
+      "dur_ms": 5.925269331783056,
+      "pdi_ms": 0.0,
+      "pdi_emp_ms": 0.0,
+      "xrt_ms": 0.0,
+      "arr_ms": 0.0,
+      "resident_call_ms": 0.0,
+      "device": "CPU"
+    },
+    "dma_bo_sync_h2d": {
+      "count": 40,
+      "dur_ms": 6.113326409831643,
+      "pdi_ms": 0.0,
+      "pdi_emp_ms": 0.0,
+      "xrt_ms": 0.0,
+      "arr_ms": 0.0,
+      "resident_call_ms": 0.0,
+      "device": "DMA_SYNC"
+    },
+    "npu_moe_gu_256": {
+      "count": 40,
+      "dur_ms": 224.33782671578228,
+      "pdi_ms": 11.792960000000006,
+      "pdi_emp_ms": 1.23106618411839,
+      "xrt_ms": 3.412000000000002,
+      "arr_ms": 219.694760531664,
+      "resident_call_ms": 5.577669013291597,
+      "device": "NPU"
+    },
+    "cpu_shared_expert_overlapped": {
+      "count": 40,
+      "dur_ms": 15.890966868028045,
+      "pdi_ms": 0.0,
+      "pdi_emp_ms": 0.0,
+      "xrt_ms": 0.0,
+      "arr_ms": 0.0,
+      "resident_call_ms": 0.0,
+      "device": "CPU_OVERLAP"
+    },
+    "npu_moe_dn_256": {
+      "count": 40,
+      "dur_ms": 120.57064543478191,
+      "pdi_ms": 11.799680000000004,
+      "pdi_emp_ms": 0.657322583720088,
+      "xrt_ms": 3.412000000000002,
+      "arr_ms": 116.50132285106172,
+      "resident_call_ms": 2.9978330712765455,
+      "device": "NPU"
+    },
+    "dma_bo_sync_d2h": {
+      "count": 40,
+      "dur_ms": 5.553803639486432,
+      "pdi_ms": 0.0,
+      "pdi_emp_ms": 0.0,
+      "xrt_ms": 0.0,
+      "arr_ms": 0.0,
+      "resident_call_ms": 0.0,
+      "device": "DMA_SYNC"
+    },
+    "cpu_moe_scatter_reduce": {
+      "count": 40,
+      "dur_ms": 5.506036337465048,
+      "pdi_ms": 0.0,
+      "pdi_emp_ms": 0.0,
+      "xrt_ms": 0.0,
+      "arr_ms": 0.0,
+      "resident_call_ms": 0.0,
+      "device": "CPU"
+    },
+    "cpu_hc_up_resid_ffn": {
+      "count": 40,
+      "dur_ms": 13.458780478686094,
+      "pdi_ms": 0.0,
+      "pdi_emp_ms": 0.0,
+      "xrt_ms": 0.0,
+      "arr_ms": 0.0,
+      "resident_call_ms": 0.0,
+      "device": "CPU"
+    },
+    "npu_qsa_qkv": {
+      "count": 10,
+      "dur_ms": 11.391963809728622,
+      "pdi_ms": 3.0692,
+      "pdi_emp_ms": 0.26427488774061203,
+      "xrt_ms": 0.8530000000000002,
+      "arr_ms": 10.27468892198801,
+      "resident_call_ms": 1.112768892198801,
+      "device": "NPU"
+    },
+    "npu_qsa_fa": {
+      "count": 10,
+      "dur_ms": 9.386560879647732,
+      "pdi_ms": 4.053680000000001,
+      "pdi_emp_ms": 0.0861315056681633,
+      "xrt_ms": 0.8530000000000002,
+      "arr_ms": 8.447429373979569,
+      "resident_call_ms": 0.9300429373979568,
+      "device": "NPU"
+    }
+  },
+  "events": [
+    {
+      "layer": 0,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 0.0024850014597177505,
+      "end_ms": 0.3485879860818386,
+      "dur_ms": 0.34610298462212086,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 0,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 0.3509621601551771,
+      "end_ms": 1.663397066295147,
+      "dur_ms": 1.3124349061399698,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 0,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 1.6647700686007738,
+      "end_ms": 1.813570037484169,
+      "dur_ms": 0.1487999688833952,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 0,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 1.8153241835534573,
+      "end_ms": 2.876425161957741,
+      "dur_ms": 1.0611009784042835,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 0,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 2.878037979826331,
+      "end_ms": 3.608816070482135,
+      "dur_ms": 0.7307780906558037,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 0,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 3.6102591548115015,
+      "end_ms": 3.941994160413742,
+      "dur_ms": 0.33173500560224056,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 0,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 3.943277057260275,
+      "end_ms": 4.299659049138427,
+      "dur_ms": 0.3563819918781519,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 0,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 4.301542183384299,
+      "end_ms": 4.390751011669636,
+      "dur_ms": 0.0892088282853365,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 0,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 4.39208303578198,
+      "end_ms": 4.531175130978227,
+      "dur_ms": 0.1390920951962471,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 0,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 4.532999126240611,
+      "end_ms": 4.688651999458671,
+      "dur_ms": 0.15565287321805954,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 0,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 4.689524183049798,
+      "end_ms": 10.286848992109299,
+      "dur_ms": 5.597324809059501,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 0,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 4.701306112110615,
+      "end_ms": 5.076524103060365,
+      "dur_ms": 0.37521799094974995,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 0,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 10.289054131135345,
+      "end_ms": 13.292668154463172,
+      "dur_ms": 3.0036140233278275,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 0,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 13.307586079463363,
+      "end_ms": 13.441128190606833,
+      "dur_ms": 0.1335421111434698,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 0,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 13.442480005323887,
+      "end_ms": 13.563328189775348,
+      "dur_ms": 0.12084818445146084,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 0,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 13.564370106905699,
+      "end_ms": 13.887860113754869,
+      "dur_ms": 0.32349000684916973,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 1,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 13.889644062146544,
+      "end_ms": 14.238110976293683,
+      "dur_ms": 0.3484669141471386,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 1,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 14.240625081583858,
+      "end_ms": 15.555675141513348,
+      "dur_ms": 1.31505005992949,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 1,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 15.55750914849341,
+      "end_ms": 15.691762091591954,
+      "dur_ms": 0.13425294309854507,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 1,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 15.693656168878078,
+      "end_ms": 16.75333408638835,
+      "dur_ms": 1.059677917510271,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 1,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 16.754747135564685,
+      "end_ms": 17.486165976151824,
+      "dur_ms": 0.7314188405871391,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 1,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 17.487538047134876,
+      "end_ms": 17.824804177507758,
+      "dur_ms": 0.3372661303728819,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 1,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 17.826297087594867,
+      "end_ms": 18.16924405284226,
+      "dur_ms": 0.34294696524739265,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 1,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 18.171088071539998,
+      "end_ms": 18.26154813170433,
+      "dur_ms": 0.09046006016433239,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 1,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 18.26295116916299,
+      "end_ms": 18.402163172140718,
+      "dur_ms": 0.13921200297772884,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 1,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 18.404017202556133,
+      "end_ms": 18.555843038484454,
+      "dur_ms": 0.15182583592832088,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 1,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 18.556775059551,
+      "end_ms": 24.160763015970588,
+      "dur_ms": 5.603987956419587,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 1,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 18.56769504956901,
+      "end_ms": 18.950347090139985,
+      "dur_ms": 0.38265204057097435,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 1,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 24.16312717832625,
+      "end_ms": 27.180137112736702,
+      "dur_ms": 3.017009934410453,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 1,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 27.190817054361105,
+      "end_ms": 27.32524019666016,
+      "dur_ms": 0.13442314229905605,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 1,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 27.326483046635985,
+      "end_ms": 27.469593100249767,
+      "dur_ms": 0.14311005361378193,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 1,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 27.471086010336876,
+      "end_ms": 27.796950191259384,
+      "dur_ms": 0.32586418092250824,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 2,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 27.79879397712648,
+      "end_ms": 28.15825119614601,
+      "dur_ms": 0.3594572190195322,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 2,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 28.160846093669534,
+      "end_ms": 29.48314999230206,
+      "dur_ms": 1.3223038986325264,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 2,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 29.4867770280689,
+      "end_ms": 29.661867069080472,
+      "dur_ms": 0.17509004101157188,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 2,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 29.664151137694716,
+      "end_ms": 30.71395098231733,
+      "dur_ms": 1.049799844622612,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 2,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 30.71612515486777,
+      "end_ms": 31.450891168788075,
+      "dur_ms": 0.7347660139203072,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 2,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 31.45271399989724,
+      "end_ms": 31.790510984137654,
+      "dur_ms": 0.3377969842404127,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 2,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 31.792073976248503,
+      "end_ms": 32.15452819131315,
+      "dur_ms": 0.3624542150646448,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 2,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 32.156592002138495,
+      "end_ms": 32.250489108264446,
+      "dur_ms": 0.09389710612595081,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 2,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 32.252052100375295,
+      "end_ms": 32.400171039626,
+      "dur_ms": 0.14811893925070763,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 2,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 32.40177407860756,
+      "end_ms": 32.55537315271795,
+      "dur_ms": 0.15359907411038876,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 2,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 32.556354999542236,
+      "end_ms": 38.163169054314494,
+      "dur_ms": 5.606814054772258,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 2,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 32.56922005675733,
+      "end_ms": 32.98036498017609,
+      "dur_ms": 0.4111449234187603,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 2,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 38.16593415103853,
+      "end_ms": 41.184025118127465,
+      "dur_ms": 3.0180909670889378,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 2,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 41.1851080134511,
+      "end_ms": 41.31911997683346,
+      "dur_ms": 0.13401196338236332,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 2,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 41.32030205801129,
+      "end_ms": 41.461499175056815,
+      "dur_ms": 0.14119711704552174,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 2,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 41.462771128863096,
+      "end_ms": 41.78566997870803,
+      "dur_ms": 0.32289884984493256,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 3,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 41.787353111431,
+      "end_ms": 42.14756307192147,
+      "dur_ms": 0.36020996049046516,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 3,
+      "is_qsa": true,
+      "event": "npu_qsa_qkv",
+      "device": "NPU",
+      "start_ms": 42.15005715377629,
+      "end_ms": 43.28854405321181,
+      "dur_ms": 1.1384868994355202,
+      "pdi_kb": 119.0
+    },
+    {
+      "layer": 3,
+      "is_qsa": true,
+      "event": "npu_qsa_fa",
+      "device": "NPU",
+      "start_ms": 43.29030797816813,
+      "end_ms": 44.23145204782486,
+      "dur_ms": 0.9411440696567297,
+      "pdi_kb": 177.6
+    },
+    {
+      "layer": 3,
+      "is_qsa": true,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 44.23288512043655,
+      "end_ms": 44.955377001315355,
+      "dur_ms": 0.7224918808788061,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 3,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 44.956539990380406,
+      "end_ms": 45.2815021853894,
+      "dur_ms": 0.32496219500899315,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 3,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 45.283326180651784,
+      "end_ms": 45.61835806816816,
+      "dur_ms": 0.33503188751637936,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 3,
+      "is_qsa": true,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 45.619981130585074,
+      "end_ms": 45.713086146861315,
+      "dur_ms": 0.09310501627624035,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 3,
+      "is_qsa": true,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 45.71452899836004,
+      "end_ms": 45.85924209095538,
+      "dur_ms": 0.14471309259533882,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 3,
+      "is_qsa": true,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 45.86027399636805,
+      "end_ms": 46.01233103312552,
+      "dur_ms": 0.15205703675746918,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 3,
+      "is_qsa": true,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 46.013022074475884,
+      "end_ms": 51.619515055790544,
+      "dur_ms": 5.606492981314659,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 3,
+      "is_qsa": true,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 46.02528503164649,
+      "end_ms": 46.412024181336164,
+      "dur_ms": 0.3867391496896744,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 3,
+      "is_qsa": true,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 51.62230017594993,
+      "end_ms": 54.64327707886696,
+      "dur_ms": 3.0209769029170275,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 3,
+      "is_qsa": true,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 54.646703181788325,
+      "end_ms": 54.78234915062785,
+      "dur_ms": 0.13564596883952618,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 3,
+      "is_qsa": true,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 54.783702129498124,
+      "end_ms": 54.912555031478405,
+      "dur_ms": 0.12885290198028088,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 3,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 54.91438810713589,
+      "end_ms": 55.254019098356366,
+      "dur_ms": 0.33963099122047424,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 4,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 55.25667406618595,
+      "end_ms": 55.612924974411726,
+      "dur_ms": 0.35625090822577477,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 4,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 55.615861201658845,
+      "end_ms": 56.934999069198966,
+      "dur_ms": 1.319137867540121,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 4,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 56.937493151053786,
+      "end_ms": 57.09106312133372,
+      "dur_ms": 0.15356997027993202,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 4,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 57.093037059530616,
+      "end_ms": 58.151412988081574,
+      "dur_ms": 1.0583759285509586,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 4,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 58.153076097369194,
+      "end_ms": 58.88323299586773,
+      "dur_ms": 0.7301568984985352,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 4,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 58.88449517078698,
+      "end_ms": 59.219757094979286,
+      "dur_ms": 0.3352619241923094,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 4,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 59.22113009728491,
+      "end_ms": 59.58231119439006,
+      "dur_ms": 0.36118109710514545,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 4,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 59.583974070847034,
+      "end_ms": 59.674764983356,
+      "dur_ms": 0.09079091250896454,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 4,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 59.675947995856404,
+      "end_ms": 59.814359061419964,
+      "dur_ms": 0.13841106556355953,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 4,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 59.81564102694392,
+      "end_ms": 59.96849900111556,
+      "dur_ms": 0.1528579741716385,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 4,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 59.96950110420585,
+      "end_ms": 65.58292708359659,
+      "dur_ms": 5.61342597939074,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 4,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 59.98640297912061,
+      "end_ms": 60.383893083781004,
+      "dur_ms": 0.3974901046603918,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 4,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 65.5855720397085,
+      "end_ms": 68.58999817632139,
+      "dur_ms": 3.004426136612892,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 4,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 68.59119003638625,
+      "end_ms": 68.72763717547059,
+      "dur_ms": 0.13644713908433914,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 4,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 68.7298821285367,
+      "end_ms": 68.85196198709309,
+      "dur_ms": 0.12207985855638981,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 4,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 68.85338411666453,
+      "end_ms": 69.17221611365676,
+      "dur_ms": 0.3188319969922304,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 5,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 69.17447014711797,
+      "end_ms": 69.52896807342768,
+      "dur_ms": 0.3544979263097048,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 5,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 69.53139300458133,
+      "end_ms": 70.84223511628807,
+      "dur_ms": 1.3108421117067337,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 5,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 70.84343698807061,
+      "end_ms": 70.97300211898983,
+      "dur_ms": 0.12956513091921806,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 5,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 70.97460515797138,
+      "end_ms": 72.0326800365001,
+      "dur_ms": 1.0580748785287142,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 5,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 72.03396200202405,
+      "end_ms": 72.76856806129217,
+      "dur_ms": 0.734606059268117,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 5,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 72.7696199901402,
+      "end_ms": 73.09705717489123,
+      "dur_ms": 0.3274371847510338,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 5,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 73.0982490349561,
+      "end_ms": 73.44736810773611,
+      "dur_ms": 0.3491190727800131,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 5,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 73.44895112328231,
+      "end_ms": 73.53809918276966,
+      "dur_ms": 0.08914805948734283,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 5,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 73.53932107798755,
+      "end_ms": 73.69211898185313,
+      "dur_ms": 0.1527979038655758,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 5,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 73.6934021115303,
+      "end_ms": 73.84432619437575,
+      "dur_ms": 0.15092408284544945,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 5,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 73.84503819048405,
+      "end_ms": 79.44404613226652,
+      "dur_ms": 5.5990079417824745,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 5,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 73.85684014298022,
+      "end_ms": 74.23243811354041,
+      "dur_ms": 0.37559797056019306,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 5,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 79.44662100635469,
+      "end_ms": 82.46787916868925,
+      "dur_ms": 3.0212581623345613,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 5,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 82.46939210221171,
+      "end_ms": 82.60441618040204,
+      "dur_ms": 0.1350240781903267,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 5,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 82.6062101405114,
+      "end_ms": 82.74248708039522,
+      "dur_ms": 0.13627693988382816,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 5,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 82.74447009898722,
+      "end_ms": 83.08265800587833,
+      "dur_ms": 0.33818790689110756,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 6,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 83.08494207449257,
+      "end_ms": 83.4393110126257,
+      "dur_ms": 0.35436893813312054,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 6,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 83.4422460757196,
+      "end_ms": 84.74359009414911,
+      "dur_ms": 1.3013440184295177,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 6,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 84.74461198784411,
+      "end_ms": 84.87249305471778,
+      "dur_ms": 0.12788106687366962,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 6,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 84.87420715391636,
+      "end_ms": 85.93382500112057,
+      "dur_ms": 1.0596178472042084,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 6,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 85.93507716432214,
+      "end_ms": 86.66434208862484,
+      "dur_ms": 0.7292649243026972,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 6,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 86.66556514799595,
+      "end_ms": 86.99759119190276,
+      "dur_ms": 0.3320260439068079,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 6,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 86.99885313399136,
+      "end_ms": 87.35657809302211,
+      "dur_ms": 0.3577249590307474,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 6,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 87.35815109685063,
+      "end_ms": 87.4473990406841,
+      "dur_ms": 0.08924794383347034,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 6,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 87.44852105155587,
+      "end_ms": 87.58626109920442,
+      "dur_ms": 0.13774004764854908,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 6,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 87.58748299442232,
+      "end_ms": 87.7421849872917,
+      "dur_ms": 0.15470199286937714,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 6,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 87.74296613410115,
+      "end_ms": 93.34432007744908,
+      "dur_ms": 5.601353943347931,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 6,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 87.75384700857103,
+      "end_ms": 88.13562709838152,
+      "dur_ms": 0.3817800898104906,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 6,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 93.34660414606333,
+      "end_ms": 96.3511501904577,
+      "dur_ms": 3.004546044394374,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 6,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 96.35230200365186,
+      "end_ms": 96.48921014741063,
+      "dur_ms": 0.1369081437587738,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 6,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 96.49110399186611,
+      "end_ms": 96.61215217784047,
+      "dur_ms": 0.12104818597435951,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 6,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 96.61327418871224,
+      "end_ms": 96.93687409162521,
+      "dur_ms": 0.32359990291297436,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 7,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 96.9386980868876,
+      "end_ms": 97.29131311178207,
+      "dur_ms": 0.35261502489447594,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 7,
+      "is_qsa": true,
+      "event": "npu_qsa_qkv",
+      "device": "NPU",
+      "start_ms": 97.29332709684968,
+      "end_ms": 98.42885797843337,
+      "dur_ms": 1.1355308815836906,
+      "pdi_kb": 119.0
+    },
+    {
+      "layer": 7,
+      "is_qsa": true,
+      "event": "npu_qsa_fa",
+      "device": "NPU",
+      "start_ms": 98.43084216117859,
+      "end_ms": 99.36642600223422,
+      "dur_ms": 0.9355838410556316,
+      "pdi_kb": 177.6
+    },
+    {
+      "layer": 7,
+      "is_qsa": true,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 99.36772915534675,
+      "end_ms": 100.09728418663144,
+      "dur_ms": 0.7295550312846899,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 7,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 100.09866720065475,
+      "end_ms": 100.65919416956604,
+      "dur_ms": 0.5605269689112902,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 7,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 100.66041606478393,
+      "end_ms": 100.98704206757247,
+      "dur_ms": 0.3266260027885437,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 7,
+      "is_qsa": true,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 100.98872520029545,
+      "end_ms": 101.07324505224824,
+      "dur_ms": 0.08451985195279121,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 7,
+      "is_qsa": true,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 101.07496799901128,
+      "end_ms": 101.21638514101505,
+      "dur_ms": 0.14141714200377464,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 7,
+      "is_qsa": true,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 101.21745709329844,
+      "end_ms": 101.37000400573015,
+      "dur_ms": 0.15254691243171692,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 7,
+      "is_qsa": true,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 101.37079609557986,
+      "end_ms": 106.97864112444222,
+      "dur_ms": 5.607845028862357,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 7,
+      "is_qsa": true,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 101.38164600357413,
+      "end_ms": 101.76175320520997,
+      "dur_ms": 0.38010720163583755,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 7,
+      "is_qsa": true,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 106.98144719935954,
+      "end_ms": 110.00320501625538,
+      "dur_ms": 3.0217578168958426,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 7,
+      "is_qsa": true,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 110.00475799664855,
+      "end_ms": 110.13972200453281,
+      "dur_ms": 0.134964007884264,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 7,
+      "is_qsa": true,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 110.14083516784012,
+      "end_ms": 110.2608609944582,
+      "dur_ms": 0.12002582661807537,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 7,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 110.26240419596434,
+      "end_ms": 110.58511212468147,
+      "dur_ms": 0.3227079287171364,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 8,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 110.58681597933173,
+      "end_ms": 110.94083311036229,
+      "dur_ms": 0.35401713103055954,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 8,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 110.9430871438235,
+      "end_ms": 112.25750599987805,
+      "dur_ms": 1.3144188560545444,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 8,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 112.25865804590285,
+      "end_ms": 112.40599607117474,
+      "dur_ms": 0.14733802527189255,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 8,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 112.40844102576375,
+      "end_ms": 113.45677799545228,
+      "dur_ms": 1.0483369696885347,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 8,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 113.45813004299998,
+      "end_ms": 114.18794700875878,
+      "dur_ms": 0.7298169657588005,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 8,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 114.18932909145951,
+      "end_ms": 114.51294901780784,
+      "dur_ms": 0.3236199263483286,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 8,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 114.51443214900792,
+      "end_ms": 114.86425204202533,
+      "dur_ms": 0.34981989301741123,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 8,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 114.8659351747483,
+      "end_ms": 114.95566414669156,
+      "dur_ms": 0.08972897194325924,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 8,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 114.95690699666739,
+      "end_ms": 115.09508709423244,
+      "dur_ms": 0.1381800975650549,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 8,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 115.09617906995118,
+      "end_ms": 115.24716415442526,
+      "dur_ms": 0.15098508447408676,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 8,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 115.24814600124955,
+      "end_ms": 120.83727610297501,
+      "dur_ms": 5.589130101725459,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 8,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 115.25834514759481,
+      "end_ms": 115.64291012473404,
+      "dur_ms": 0.38456497713923454,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 8,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 120.83990103565156,
+      "end_ms": 123.84486803784966,
+      "dur_ms": 3.0049670021981,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 8,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 123.8459600135684,
+      "end_ms": 123.97902109660208,
+      "dur_ms": 0.13306108303368092,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 8,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 123.9800020121038,
+      "end_ms": 124.0967030171305,
+      "dur_ms": 0.11670100502669811,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 8,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 124.0980050060898,
+      "end_ms": 124.4118670001626,
+      "dur_ms": 0.3138619940727949,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 9,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 124.4134500157088,
+      "end_ms": 124.76877006702125,
+      "dur_ms": 0.3553200513124466,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 9,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 124.77125506848097,
+      "end_ms": 126.08337914571166,
+      "dur_ms": 1.312124077230692,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 9,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 126.08462106436491,
+      "end_ms": 126.2139449827373,
+      "dur_ms": 0.12932391837239265,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 9,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 126.21562811546028,
+      "end_ms": 127.2716901730746,
+      "dur_ms": 1.0560620576143265,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 9,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 127.27302219718695,
+      "end_ms": 128.009902080521,
+      "dur_ms": 0.7368798833340406,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 9,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 128.01137520000339,
+      "end_ms": 128.3541009761393,
+      "dur_ms": 0.3427257761359215,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 9,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 128.3558141440153,
+      "end_ms": 128.70189710520208,
+      "dur_ms": 0.3460829611867666,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 9,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 128.70494299568236,
+      "end_ms": 128.8024070672691,
+      "dur_ms": 0.0974640715867281,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 9,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 128.80382919684052,
+      "end_ms": 128.9824959821999,
+      "dur_ms": 0.17866678535938263,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 9,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 128.98403918370605,
+      "end_ms": 129.14706720039248,
+      "dur_ms": 0.16302801668643951,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 9,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 129.14822902530432,
+      "end_ms": 134.76372812874615,
+      "dur_ms": 5.6154991034418344,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 9,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 129.1615841910243,
+      "end_ms": 129.59394906647503,
+      "dur_ms": 0.4323648754507303,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 9,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 134.7678960300982,
+      "end_ms": 137.79442408122122,
+      "dur_ms": 3.026528051123023,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 9,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 137.7960671670735,
+      "end_ms": 137.9339371342212,
+      "dur_ms": 0.13786996714770794,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 9,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 137.935470091179,
+      "end_ms": 138.0921551026404,
+      "dur_ms": 0.15668501146137714,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 9,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 138.09403916820884,
+      "end_ms": 138.51628499105573,
+      "dur_ms": 0.4222458228468895,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 10,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 138.5197420604527,
+      "end_ms": 138.87440017424524,
+      "dur_ms": 0.35465811379253864,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 10,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 138.8772560749203,
+      "end_ms": 140.19420905970037,
+      "dur_ms": 1.3169529847800732,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 10,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 140.19619300961494,
+      "end_ms": 140.3496020939201,
+      "dur_ms": 0.1534090843051672,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 10,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 140.3515161946416,
+      "end_ms": 141.41162508167326,
+      "dur_ms": 1.0601088870316744,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 10,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 141.4133079815656,
+      "end_ms": 142.14473799802363,
+      "dur_ms": 0.7314300164580345,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 10,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 142.146471189335,
+      "end_ms": 142.49830413609743,
+      "dur_ms": 0.3518329467624426,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 10,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 142.50035816803575,
+      "end_ms": 142.8466911893338,
+      "dur_ms": 0.3463330212980509,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 10,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 142.84882508218288,
+      "end_ms": 142.94391497969627,
+      "dur_ms": 0.09508989751338959,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 10,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 142.94532709755003,
+      "end_ms": 143.09006999246776,
+      "dur_ms": 0.14474289491772652,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 10,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 143.0914329830557,
+      "end_ms": 143.24240805581212,
+      "dur_ms": 0.15097507275640965,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 10,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 143.24354007840157,
+      "end_ms": 148.84545397944748,
+      "dur_ms": 5.6019139010459185,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 10,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 143.2559231761843,
+      "end_ms": 143.65373319014907,
+      "dur_ms": 0.3978100139647722,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 10,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 148.8481091801077,
+      "end_ms": 151.859728153795,
+      "dur_ms": 3.011618973687291,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 10,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 151.8608801998198,
+      "end_ms": 151.99459297582507,
+      "dur_ms": 0.1337127760052681,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 10,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 151.99595503509045,
+      "end_ms": 152.1293770056218,
+      "dur_ms": 0.1334219705313444,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 10,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 152.13253302499652,
+      "end_ms": 152.46827597729862,
+      "dur_ms": 0.3357429523020983,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 11,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 152.4708210490644,
+      "end_ms": 152.82273408956826,
+      "dur_ms": 0.3519130405038595,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 11,
+      "is_qsa": true,
+      "event": "npu_qsa_qkv",
+      "device": "NPU",
+      "start_ms": 152.8254491277039,
+      "end_ms": 153.9628840982914,
+      "dur_ms": 1.137434970587492,
+      "pdi_kb": 119.0
+    },
+    {
+      "layer": 11,
+      "is_qsa": true,
+      "event": "npu_qsa_fa",
+      "device": "NPU",
+      "start_ms": 153.9644270669669,
+      "end_ms": 154.90083303302526,
+      "dur_ms": 0.9364059660583735,
+      "pdi_kb": 177.6
+    },
+    {
+      "layer": 11,
+      "is_qsa": true,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 154.90206517279148,
+      "end_ms": 155.63121112063527,
+      "dur_ms": 0.72914594784379,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 11,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 155.63252312131226,
+      "end_ms": 155.97116202116013,
+      "dur_ms": 0.3386388998478651,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 11,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 155.972755048424,
+      "end_ms": 156.29874914884567,
+      "dur_ms": 0.3259941004216671,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 11,
+      "is_qsa": true,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 156.30078315734863,
+      "end_ms": 156.3894401770085,
+      "dur_ms": 0.08865701965987682,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 11,
+      "is_qsa": true,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 156.3912641722709,
+      "end_ms": 156.5355360507965,
+      "dur_ms": 0.14427187852561474,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 11,
+      "is_qsa": true,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 156.53675817884505,
+      "end_ms": 156.69173002243042,
+      "dur_ms": 0.15497184358537197,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 11,
+      "is_qsa": true,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 156.69255214743316,
+      "end_ms": 162.29337407276034,
+      "dur_ms": 5.600821925327182,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 11,
+      "is_qsa": true,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 156.7047550342977,
+      "end_ms": 157.08476211875677,
+      "dur_ms": 0.3800070844590664,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 11,
+      "is_qsa": true,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 162.29605907574296,
+      "end_ms": 165.32589308917522,
+      "dur_ms": 3.0298340134322643,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 11,
+      "is_qsa": true,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 165.3280269820243,
+      "end_ms": 165.4695940669626,
+      "dur_ms": 0.14156708493828773,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 11,
+      "is_qsa": true,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 165.47082620672882,
+      "end_ms": 165.60680302791297,
+      "dur_ms": 0.13597682118415833,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 11,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 165.60935718007386,
+      "end_ms": 165.95859616063535,
+      "dur_ms": 0.3492389805614948,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 12,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 165.96149117685854,
+      "end_ms": 166.3103890605271,
+      "dur_ms": 0.3488978836685419,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 12,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 166.31376603618264,
+      "end_ms": 167.62266401201487,
+      "dur_ms": 1.308897975832224,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 12,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 167.62415715493262,
+      "end_ms": 167.77908918447793,
+      "dur_ms": 0.15493202954530716,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 12,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 167.78093320317566,
+      "end_ms": 168.84209401905537,
+      "dur_ms": 1.0611608158797026,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 12,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 168.84389705955982,
+      "end_ms": 169.5741240400821,
+      "dur_ms": 0.730226980522275,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 12,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 169.5754372049123,
+      "end_ms": 169.90700201131403,
+      "dur_ms": 0.3315648064017296,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 12,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 169.908685144037,
+      "end_ms": 170.26498704217374,
+      "dur_ms": 0.35630189813673496,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 12,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 170.26776215061545,
+      "end_ms": 170.3611381817609,
+      "dur_ms": 0.09337603114545345,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 12,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 170.3624411020428,
+      "end_ms": 170.50149315036833,
+      "dur_ms": 0.13905204832553864,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 12,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 170.50292599014938,
+      "end_ms": 170.65938119776547,
+      "dur_ms": 0.15645520761609077,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 12,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 170.6603120546788,
+      "end_ms": 176.2765741441399,
+      "dur_ms": 5.616262089461088,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 12,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 170.67205510102212,
+      "end_ms": 171.06799106113613,
+      "dur_ms": 0.39593596011400223,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 12,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 176.28022003918886,
+      "end_ms": 179.2898760177195,
+      "dur_ms": 3.0096559785306454,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 12,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 179.29110815748572,
+      "end_ms": 179.42454013973475,
+      "dur_ms": 0.13343198224902153,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 12,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 179.4255319982767,
+      "end_ms": 179.55156997777522,
+      "dur_ms": 0.1260379794985056,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 12,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 179.5528121292591,
+      "end_ms": 179.87397802062333,
+      "dur_ms": 0.3211658913642168,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 13,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 179.87658316269517,
+      "end_ms": 180.23027013987303,
+      "dur_ms": 0.35368697717785835,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 13,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 180.23338518105447,
+      "end_ms": 181.55066017061472,
+      "dur_ms": 1.3172749895602465,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 13,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 181.55226297676563,
+      "end_ms": 181.684983195737,
+      "dur_ms": 0.13272021897137165,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 13,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 181.6870071925223,
+      "end_ms": 182.74236703291535,
+      "dur_ms": 1.0553598403930664,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 13,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 182.74419009685516,
+      "end_ms": 183.47600009292364,
+      "dur_ms": 0.7318099960684776,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 13,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 183.47752303816378,
+      "end_ms": 183.81728418171406,
+      "dur_ms": 0.33976114355027676,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 13,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 183.8185761589557,
+      "end_ms": 184.1649292036891,
+      "dur_ms": 0.3463530447334051,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 13,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 184.16655319742858,
+      "end_ms": 184.25421812571585,
+      "dur_ms": 0.08766492828726768,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 13,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 184.2556311748922,
+      "end_ms": 184.39746811054647,
+      "dur_ms": 0.14183693565428257,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 13,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 184.39879012294114,
+      "end_ms": 184.55036613158882,
+      "dur_ms": 0.15157600864768028,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 13,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 184.5513479784131,
+      "end_ms": 190.1598651893437,
+      "dur_ms": 5.608517210930586,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 13,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 184.56222908571362,
+      "end_ms": 184.95212402194738,
+      "dur_ms": 0.3898949362337589,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 13,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 190.1620791759342,
+      "end_ms": 193.18458903580904,
+      "dur_ms": 3.0225098598748446,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 13,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 193.1862321216613,
+      "end_ms": 193.32120614126325,
+      "dur_ms": 0.1349740196019411,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 13,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 193.322679027915,
+      "end_ms": 193.4645571745932,
+      "dur_ms": 0.1418781466782093,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 13,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 193.46627010963857,
+      "end_ms": 193.79403814673424,
+      "dur_ms": 0.32776803709566593,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 14,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 193.7962721567601,
+      "end_ms": 194.1523440182209,
+      "dur_ms": 0.35607186146080494,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 14,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 194.154798053205,
+      "end_ms": 195.47170214354992,
+      "dur_ms": 1.3169040903449059,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 14,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 195.47304417937994,
+      "end_ms": 195.59649704024196,
+      "dur_ms": 0.12345286086201668,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 14,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 195.598219987005,
+      "end_ms": 196.6600629966706,
+      "dur_ms": 1.0618430096656084,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 14,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 196.66195707395673,
+      "end_ms": 197.39288510754704,
+      "dur_ms": 0.7309280335903168,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 14,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 197.3942171316594,
+      "end_ms": 197.73175404407084,
+      "dur_ms": 0.33753691241145134,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 14,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 197.7328360080719,
+      "end_ms": 198.08766501955688,
+      "dur_ms": 0.3548290114849806,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 14,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 198.0897190514952,
+      "end_ms": 198.1792680453509,
+      "dur_ms": 0.0895489938557148,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 14,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 198.18025012500584,
+      "end_ms": 198.31749913282692,
+      "dur_ms": 0.13724900782108307,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 14,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 198.31861113198102,
+      "end_ms": 198.4701461624354,
+      "dur_ms": 0.1515350304543972,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 14,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 198.47100810147822,
+      "end_ms": 204.0884611196816,
+      "dur_ms": 5.617453018203378,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 14,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 198.48174811340868,
+      "end_ms": 198.86485114693642,
+      "dur_ms": 0.3831030335277319,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 14,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 204.09145718440413,
+      "end_ms": 207.09912898018956,
+      "dur_ms": 3.007671795785427,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 14,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 207.10009103640914,
+      "end_ms": 207.2330010123551,
+      "dur_ms": 0.13290997594594955,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 14,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 207.2341141756624,
+      "end_ms": 207.35698519274592,
+      "dur_ms": 0.12287101708352566,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 14,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 207.35847810283303,
+      "end_ms": 207.6808661222458,
+      "dur_ms": 0.32238801941275597,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 15,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 207.68270012922585,
+      "end_ms": 208.03065598011017,
+      "dur_ms": 0.34795585088431835,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 15,
+      "is_qsa": true,
+      "event": "npu_qsa_qkv",
+      "device": "NPU",
+      "start_ms": 208.03241920657456,
+      "end_ms": 209.16950306855142,
+      "dur_ms": 1.137083861976862,
+      "pdi_kb": 119.0
+    },
+    {
+      "layer": 15,
+      "is_qsa": true,
+      "event": "npu_qsa_fa",
+      "device": "NPU",
+      "start_ms": 209.17170704342425,
+      "end_ms": 210.10968601331115,
+      "dur_ms": 0.937978969886899,
+      "pdi_kb": 177.6
+    },
+    {
+      "layer": 15,
+      "is_qsa": true,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 210.110979154706,
+      "end_ms": 210.84269904531538,
+      "dur_ms": 0.7317198906093836,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 15,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 210.84388112649322,
+      "end_ms": 211.1712780315429,
+      "dur_ms": 0.32739690504968166,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 15,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 211.1726610455662,
+      "end_ms": 211.5069911815226,
+      "dur_ms": 0.3343301359564066,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 15,
+      "is_qsa": true,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 211.50856418535113,
+      "end_ms": 211.59493713639677,
+      "dur_ms": 0.08637295104563236,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 15,
+      "is_qsa": true,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 211.5961390081793,
+      "end_ms": 211.74263604916632,
+      "dur_ms": 0.14649704098701477,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 15,
+      "is_qsa": true,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 211.74424909986556,
+      "end_ms": 211.89640602096915,
+      "dur_ms": 0.1521569211035967,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 15,
+      "is_qsa": true,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 211.8971070740372,
+      "end_ms": 217.50024310313165,
+      "dur_ms": 5.603136029094458,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 15,
+      "is_qsa": true,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 211.90849808044732,
+      "end_ms": 212.28123106993735,
+      "dur_ms": 0.3727329894900322,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 15,
+      "is_qsa": true,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 217.5024279858917,
+      "end_ms": 220.51192307844758,
+      "dur_ms": 3.0094950925558805,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 15,
+      "is_qsa": true,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 220.51350609399378,
+      "end_ms": 220.65498307347298,
+      "dur_ms": 0.1414769794791937,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 15,
+      "is_qsa": true,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 220.65611509606242,
+      "end_ms": 220.77526920475066,
+      "dur_ms": 0.11915410868823528,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 15,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 220.77699308283627,
+      "end_ms": 221.11843712627888,
+      "dur_ms": 0.3414440434426069,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 16,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 221.1207509972155,
+      "end_ms": 221.47550014778972,
+      "dur_ms": 0.3547491505742073,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 16,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 221.47808503359556,
+      "end_ms": 222.78466913849115,
+      "dur_ms": 1.3065841048955917,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 16,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 222.78651199303567,
+      "end_ms": 222.9385490063578,
+      "dur_ms": 0.15203701332211494,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 16,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 222.94038208201528,
+      "end_ms": 223.9983780309558,
+      "dur_ms": 1.0579959489405155,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 16,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 224.00018107146025,
+      "end_ms": 224.73361412994564,
+      "dur_ms": 0.7334330584853888,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 16,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 224.73519714549184,
+      "end_ms": 225.06294515915215,
+      "dur_ms": 0.3277480136603117,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 16,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 225.06436798721552,
+      "end_ms": 225.42181215249002,
+      "dur_ms": 0.35744416527450085,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 16,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 225.4235551226884,
+      "end_ms": 225.514295976609,
+      "dur_ms": 0.09074085392057896,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 16,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 225.51559912972152,
+      "end_ms": 225.6588691379875,
+      "dur_ms": 0.14327000826597214,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 16,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 225.6600810214877,
+      "end_ms": 225.81024514511228,
+      "dur_ms": 0.15016412362456322,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 16,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 225.81088612787426,
+      "end_ms": 231.57654912211,
+      "dur_ms": 5.765662994235754,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 16,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 225.82360007800162,
+      "end_ms": 226.21081001125276,
+      "dur_ms": 0.3872099332511425,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 16,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 231.57969419844449,
+      "end_ms": 234.59404916502535,
+      "dur_ms": 3.0143549665808678,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 16,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 234.5953311305493,
+      "end_ms": 234.73362205550075,
+      "dur_ms": 0.13829092495143414,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 16,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 234.7348651383072,
+      "end_ms": 234.87963806837797,
+      "dur_ms": 0.14477293007075787,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 16,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 234.88110001198947,
+      "end_ms": 235.22213310934603,
+      "dur_ms": 0.34103309735655785,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 17,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 235.22453801706433,
+      "end_ms": 235.5877731461078,
+      "dur_ms": 0.3632351290434599,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 17,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 235.59142020531,
+      "end_ms": 236.91056808456779,
+      "dur_ms": 1.3191478792577982,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 17,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 236.9120300281793,
+      "end_ms": 237.0505821891129,
+      "dur_ms": 0.13855216093361378,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 17,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 237.05246509052813,
+      "end_ms": 238.11370600014925,
+      "dur_ms": 1.0612409096211195,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 17,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 238.11508901417255,
+      "end_ms": 238.84820099920034,
+      "dur_ms": 0.7331119850277901,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 17,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 238.84979402646422,
+      "end_ms": 239.2028900794685,
+      "dur_ms": 0.35309605300426483,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 17,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 239.20467402786016,
+      "end_ms": 239.54970412887633,
+      "dur_ms": 0.3450301010161638,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 17,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 239.55150810070336,
+      "end_ms": 239.64709811843932,
+      "dur_ms": 0.0955900177359581,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 17,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 239.64835004881024,
+      "end_ms": 239.7875131573528,
+      "dur_ms": 0.13916310854256153,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 17,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 239.78880513459444,
+      "end_ms": 239.9422451853752,
+      "dur_ms": 0.15344005078077316,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 17,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 239.9427960626781,
+      "end_ms": 245.53675507195294,
+      "dur_ms": 5.59395900927484,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 17,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 239.9545880034566,
+      "end_ms": 240.34921219572425,
+      "dur_ms": 0.3946241922676563,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 17,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 245.53916906006634,
+      "end_ms": 248.5606970731169,
+      "dur_ms": 3.021528013050556,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 17,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 248.56206006370485,
+      "end_ms": 248.7077151890844,
+      "dur_ms": 0.14565512537956238,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 17,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 248.70921717956662,
+      "end_ms": 248.86644398793578,
+      "dur_ms": 0.1572268083691597,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 17,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 248.86813713237643,
+      "end_ms": 249.2287470959127,
+      "dur_ms": 0.3606099635362625,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 18,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 249.23126213252544,
+      "end_ms": 249.58156212233007,
+      "dur_ms": 0.3502999898046255,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 18,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 249.5838371105492,
+      "end_ms": 250.89518004097044,
+      "dur_ms": 1.3113429304212332,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 18,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 250.89708319865167,
+      "end_ms": 251.0293130762875,
+      "dur_ms": 0.1322298776358366,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 18,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 251.03113614022732,
+      "end_ms": 252.09752703085542,
+      "dur_ms": 1.0663908906280994,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 18,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 252.09905998781323,
+      "end_ms": 252.83322506584227,
+      "dur_ms": 0.7341650780290365,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 18,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 252.8346769977361,
+      "end_ms": 253.1674550846219,
+      "dur_ms": 0.3327780868858099,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 18,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 253.1688471790403,
+      "end_ms": 253.5298380535096,
+      "dur_ms": 0.36099087446928024,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 18,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 253.5315111745149,
+      "end_ms": 253.61939705908298,
+      "dur_ms": 0.08788588456809521,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 18,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 253.6206590011716,
+      "end_ms": 253.7651020102203,
+      "dur_ms": 0.14444300904870033,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 18,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 253.76626406796277,
+      "end_ms": 253.91860119998455,
+      "dur_ms": 0.15233713202178478,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 18,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 253.91930318437517,
+      "end_ms": 259.52297006733716,
+      "dur_ms": 5.6036668829619884,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 18,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 253.93105507828295,
+      "end_ms": 254.32943599298596,
+      "dur_ms": 0.3983809147030115,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 18,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 259.5253949984908,
+      "end_ms": 262.53331708721817,
+      "dur_ms": 3.007922088727355,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 18,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 262.53458904102445,
+      "end_ms": 262.6725600566715,
+      "dur_ms": 0.13797101564705372,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 18,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 262.67378218472004,
+      "end_ms": 262.8091271035373,
+      "dur_ms": 0.13534491881728172,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 18,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 262.81017903238535,
+      "end_ms": 263.1243020296097,
+      "dur_ms": 0.3141229972243309,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 19,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 263.12681613489985,
+      "end_ms": 263.4812952019274,
+      "dur_ms": 0.3544790670275688,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 19,
+      "is_qsa": true,
+      "event": "npu_qsa_qkv",
+      "device": "NPU",
+      "start_ms": 263.4835192002356,
+      "end_ms": 264.6235190331936,
+      "dur_ms": 1.139999832957983,
+      "pdi_kb": 119.0
+    },
+    {
+      "layer": 19,
+      "is_qsa": true,
+      "event": "npu_qsa_fa",
+      "device": "NPU",
+      "start_ms": 264.6256731823087,
+      "end_ms": 265.5661760363728,
+      "dur_ms": 0.9405028540641069,
+      "pdi_kb": 177.6
+    },
+    {
+      "layer": 19,
+      "is_qsa": true,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 265.5674491543323,
+      "end_ms": 266.2968540098518,
+      "dur_ms": 0.7294048555195332,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 19,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 266.2983371410519,
+      "end_ms": 266.6302330326289,
+      "dur_ms": 0.3318958915770054,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 19,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 266.6316160466522,
+      "end_ms": 266.97746803984046,
+      "dur_ms": 0.345851993188262,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 19,
+      "is_qsa": true,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 266.979071078822,
+      "end_ms": 267.06925104372203,
+      "dur_ms": 0.09017996490001678,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 19,
+      "is_qsa": true,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 267.07031298428774,
+      "end_ms": 267.212170176208,
+      "dur_ms": 0.14185719192028046,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 19,
+      "is_qsa": true,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 267.21330313012004,
+      "end_ms": 267.3651191871613,
+      "dur_ms": 0.15181605704128742,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 19,
+      "is_qsa": true,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 267.3674530815333,
+      "end_ms": 272.96742401085794,
+      "dur_ms": 5.599970929324627,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 19,
+      "is_qsa": true,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 267.37863407470286,
+      "end_ms": 267.7526301704347,
+      "dur_ms": 0.37399609573185444,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 19,
+      "is_qsa": true,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 272.96968805603683,
+      "end_ms": 275.9933501947671,
+      "dur_ms": 3.0236621387302876,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 19,
+      "is_qsa": true,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 275.9950631298125,
+      "end_ms": 276.12981712445617,
+      "dur_ms": 0.1347539946436882,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 19,
+      "is_qsa": true,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 276.13107999786735,
+      "end_ms": 276.26202697865665,
+      "dur_ms": 0.13094698078930378,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 19,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 276.26464213244617,
+      "end_ms": 276.59497410058975,
+      "dur_ms": 0.33033196814358234,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 20,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 276.5972791239619,
+      "end_ms": 276.9457660615444,
+      "dur_ms": 0.34848693758249283,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 20,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 276.94777003489435,
+      "end_ms": 278.2659661024809,
+      "dur_ms": 1.3181960675865412,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 20,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 278.2672781031579,
+      "end_ms": 278.4144061151892,
+      "dur_ms": 0.14712801203131676,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 20,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 278.41607900336385,
+      "end_ms": 279.47875298559666,
+      "dur_ms": 1.062673982232809,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 20,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 279.480166034773,
+      "end_ms": 280.2112540230155,
+      "dur_ms": 0.731087988242507,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 20,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 280.2125371526927,
+      "end_ms": 280.5441122036427,
+      "dur_ms": 0.33157505095005035,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 20,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 280.54528404027224,
+      "end_ms": 280.90473217889667,
+      "dur_ms": 0.3594481386244297,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 20,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 280.9064551256597,
+      "end_ms": 280.99500201642513,
+      "dur_ms": 0.08854689076542854,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 20,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 280.9960839804262,
+      "end_ms": 281.1335229780525,
+      "dur_ms": 0.13743899762630463,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 20,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 281.134826131165,
+      "end_ms": 281.2871830537915,
+      "dur_ms": 0.15235692262649536,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 20,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 281.2879551202059,
+      "end_ms": 286.89120104536414,
+      "dur_ms": 5.603245925158262,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 20,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 281.30012820474803,
+      "end_ms": 281.6840021405369,
+      "dur_ms": 0.38387393578886986,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 20,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 286.89348604530096,
+      "end_ms": 289.90023606456816,
+      "dur_ms": 3.0067500192672014,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 20,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 289.9010970722884,
+      "end_ms": 290.03427806310356,
+      "dur_ms": 0.13318099081516266,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 20,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 290.0351800490171,
+      "end_ms": 290.155827999115,
+      "dur_ms": 0.12064795009791851,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 20,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 290.156900184229,
+      "end_ms": 290.46840709634125,
+      "dur_ms": 0.311506912112236,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 21,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 290.4704010579735,
+      "end_ms": 290.82153318449855,
+      "dur_ms": 0.35113212652504444,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 21,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 290.8235869836062,
+      "end_ms": 292.1369941905141,
+      "dur_ms": 1.3134072069078684,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 21,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 292.13827615603805,
+      "end_ms": 292.2669090330601,
+      "dur_ms": 0.12863287702202797,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 21,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 292.2684720251709,
+      "end_ms": 293.31791098229587,
+      "dur_ms": 1.0494389571249485,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 21,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 293.31932310014963,
+      "end_ms": 294.0526660531759,
+      "dur_ms": 0.7333429530262947,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 21,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 294.05427910387516,
+      "end_ms": 294.3819370120764,
+      "dur_ms": 0.32765790820121765,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 21,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 294.382929103449,
+      "end_ms": 294.7284809779376,
+      "dur_ms": 0.34555187448859215,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 21,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 294.7301941458136,
+      "end_ms": 294.81794917955995,
+      "dur_ms": 0.08775503374636173,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 21,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 294.8189910966903,
+      "end_ms": 294.95790298096836,
+      "dur_ms": 0.138911884278059,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 21,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 294.9591560754925,
+      "end_ms": 295.1117840129882,
+      "dur_ms": 0.15262793749570847,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 21,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 295.11272511444986,
+      "end_ms": 300.7218830753118,
+      "dur_ms": 5.609157960861921,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 21,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 295.12432706542313,
+      "end_ms": 295.75235210359097,
+      "dur_ms": 0.6280250381678343,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 21,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 300.7240470033139,
+      "end_ms": 303.74637711793184,
+      "dur_ms": 3.0223301146179438,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 21,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 303.74768911860883,
+      "end_ms": 303.88227314688265,
+      "dur_ms": 0.13458402827382088,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 21,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 303.8835250772536,
+      "end_ms": 304.01273909956217,
+      "dur_ms": 0.12921402230858803,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 21,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 304.01424202136695,
+      "end_ms": 304.35015517286956,
+      "dur_ms": 0.33591315150260925,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 22,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 304.3524401728064,
+      "end_ms": 304.7032409813255,
+      "dur_ms": 0.350800808519125,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 22,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 304.7052649781108,
+      "end_ms": 306.01926310919225,
+      "dur_ms": 1.313998131081462,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 22,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 306.0205150395632,
+      "end_ms": 306.14541098475456,
+      "dur_ms": 0.12489594519138336,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 22,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 306.1469839885831,
+      "end_ms": 307.2056300006807,
+      "dur_ms": 1.0586460120975971,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 22,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 307.20696318894625,
+      "end_ms": 307.93806118890643,
+      "dur_ms": 0.7310979999601841,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 22,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 307.9395741224289,
+      "end_ms": 308.26705205254257,
+      "dur_ms": 0.3274779301136732,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 22,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 308.26920620165765,
+      "end_ms": 308.6255781818181,
+      "dur_ms": 0.3563719801604748,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 22,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 308.62710112705827,
+      "end_ms": 308.72523598372936,
+      "dur_ms": 0.0981348566710949,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 22,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 308.7261680047959,
+      "end_ms": 308.8622041977942,
+      "dur_ms": 0.13603619299829006,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 22,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 308.86316602118313,
+      "end_ms": 309.01366006582975,
+      "dur_ms": 0.15049404464662075,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 22,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 309.0141511056572,
+      "end_ms": 314.61709714494646,
+      "dur_ms": 5.602946039289236,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 22,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 309.02534211054444,
+      "end_ms": 309.40995714627206,
+      "dur_ms": 0.3846150357276201,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 22,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 314.6192610729486,
+      "end_ms": 317.62507907114923,
+      "dur_ms": 3.005817998200655,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 22,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 317.62598105706275,
+      "end_ms": 317.76310014538467,
+      "dur_ms": 0.1371190883219242,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 22,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 317.76425219140947,
+      "end_ms": 317.88353715091944,
+      "dur_ms": 0.11928495950996876,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 22,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 317.8848591633141,
+      "end_ms": 318.19798005744815,
+      "dur_ms": 0.31312089413404465,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 23,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 318.199863191694,
+      "end_ms": 318.5503841377795,
+      "dur_ms": 0.35052094608545303,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 23,
+      "is_qsa": true,
+      "event": "npu_qsa_qkv",
+      "device": "NPU",
+      "start_ms": 318.5525480657816,
+      "end_ms": 319.6807361673564,
+      "dur_ms": 1.1281881015747786,
+      "pdi_kb": 119.0
+    },
+    {
+      "layer": 23,
+      "is_qsa": true,
+      "event": "npu_qsa_fa",
+      "device": "NPU",
+      "start_ms": 319.68263909220695,
+      "end_ms": 320.62088907696307,
+      "dur_ms": 0.9382499847561121,
+      "pdi_kb": 177.6
+    },
+    {
+      "layer": 23,
+      "is_qsa": true,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 320.6221910659224,
+      "end_ms": 321.35568419471383,
+      "dur_ms": 0.7334931287914515,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 23,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 321.3573379907757,
+      "end_ms": 321.6849050950259,
+      "dur_ms": 0.32756710425019264,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 23,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 321.68635819107294,
+      "end_ms": 322.0200471114367,
+      "dur_ms": 0.33368892036378384,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 23,
+      "is_qsa": true,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 322.02167017385364,
+      "end_ms": 322.1098470967263,
+      "dur_ms": 0.08817692287266254,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 23,
+      "is_qsa": true,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 322.1109490841627,
+      "end_ms": 322.2522351425141,
+      "dur_ms": 0.14128605835139751,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 23,
+      "is_qsa": true,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 322.25346798077226,
+      "end_ms": 322.40517414174974,
+      "dur_ms": 0.1517061609774828,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 23,
+      "is_qsa": true,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 322.40596506744623,
+      "end_ms": 328.01305898465216,
+      "dur_ms": 5.60709391720593,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 23,
+      "is_qsa": true,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 322.4173670168966,
+      "end_ms": 322.7962711825967,
+      "dur_ms": 0.378904165700078,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 23,
+      "is_qsa": true,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 328.0153931118548,
+      "end_ms": 331.03512809611857,
+      "dur_ms": 3.0197349842637777,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 23,
+      "is_qsa": true,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 331.0376931913197,
+      "end_ms": 331.1736290343106,
+      "dur_ms": 0.13593584299087524,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 23,
+      "is_qsa": true,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 331.1748921405524,
+      "end_ms": 331.3195339869708,
+      "dur_ms": 0.14464184641838074,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 23,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 331.32105716504157,
+      "end_ms": 331.6822990309447,
+      "dur_ms": 0.3612418659031391,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 24,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 331.68435213156044,
+      "end_ms": 332.0379192009568,
+      "dur_ms": 0.3535670693963766,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 24,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 332.04079512506723,
+      "end_ms": 333.36391020566225,
+      "dur_ms": 1.3231150805950165,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 24,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 333.3658732008189,
+      "end_ms": 333.5200541187078,
+      "dur_ms": 0.15418091788887978,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 24,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 333.5219081491232,
+      "end_ms": 334.5856440719217,
+      "dur_ms": 1.0637359227985144,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 24,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 334.58701614290476,
+      "end_ms": 335.31805500388145,
+      "dur_ms": 0.731038860976696,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 24,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 335.31976817175746,
+      "end_ms": 335.6697380077094,
+      "dur_ms": 0.3499698359519243,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 24,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 335.6714809779078,
+      "end_ms": 336.0316101461649,
+      "dur_ms": 0.36012916825711727,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 24,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 336.03376406244934,
+      "end_ms": 336.1285531427711,
+      "dur_ms": 0.09478908032178879,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 24,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 336.1300961114466,
+      "end_ms": 336.26731508411467,
+      "dur_ms": 0.13721897266805172,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 24,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 336.26863709650934,
+      "end_ms": 336.4191011060029,
+      "dur_ms": 0.1504640094935894,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 24,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 336.41984313726425,
+      "end_ms": 342.02894009649754,
+      "dur_ms": 5.609096959233284,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 24,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 336.43705514259636,
+      "end_ms": 336.83233009651303,
+      "dur_ms": 0.3952749539166689,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 24,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 342.0315550174564,
+      "end_ms": 345.04173207096756,
+      "dur_ms": 3.0101770535111427,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 24,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 345.04363499581814,
+      "end_ms": 345.1766159851104,
+      "dur_ms": 0.13298098929226398,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 24,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 345.17806908115745,
+      "end_ms": 345.309877069667,
+      "dur_ms": 0.1318079885095358,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 24,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 345.31155112199485,
+      "end_ms": 345.64116201363504,
+      "dur_ms": 0.3296108916401863,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 25,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 345.6434770487249,
+      "end_ms": 346.0071322042495,
+      "dur_ms": 0.3636551555246115,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 25,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 346.0096470080316,
+      "end_ms": 347.31830516830087,
+      "dur_ms": 1.3086581602692604,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 25,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 347.31988818384707,
+      "end_ms": 347.4556840956211,
+      "dur_ms": 0.13579591177403927,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 25,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 347.4577881861478,
+      "end_ms": 348.59468205831945,
+      "dur_ms": 1.1368938721716404,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 25,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 348.5991000197828,
+      "end_ms": 349.345097085461,
+      "dur_ms": 0.7459970656782389,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 25,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 349.3477921001613,
+      "end_ms": 349.7426270041615,
+      "dur_ms": 0.3948349040001631,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 25,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 349.74557207897305,
+      "end_ms": 350.0970951281488,
+      "dur_ms": 0.3515230491757393,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 25,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 350.10201414115727,
+      "end_ms": 350.2072130795568,
+      "dur_ms": 0.1051989383995533,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 25,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 350.2093970309943,
+      "end_ms": 350.380830001086,
+      "dur_ms": 0.17143297009170055,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 25,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 350.3830339759588,
+      "end_ms": 350.53733503445983,
+      "dur_ms": 0.15430105850100517,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 25,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 350.53854808211327,
+      "end_ms": 356.14629299379885,
+      "dur_ms": 5.607744911685586,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 25,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 350.5597780458629,
+      "end_ms": 350.98921810276806,
+      "dur_ms": 0.4294400569051504,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 25,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 356.14979919046164,
+      "end_ms": 359.1802241280675,
+      "dur_ms": 3.030424937605858,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 25,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 359.1824481263757,
+      "end_ms": 359.3248671386391,
+      "dur_ms": 0.14241901226341724,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 25,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 359.326871111989,
+      "end_ms": 359.48923719115555,
+      "dur_ms": 0.16236607916653156,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 25,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 359.4911911059171,
+      "end_ms": 359.82103319838643,
+      "dur_ms": 0.3298420924693346,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 26,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 359.824359184131,
+      "end_ms": 360.18450814299285,
+      "dur_ms": 0.36014895886182785,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 26,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 360.1870131678879,
+      "end_ms": 361.5047379862517,
+      "dur_ms": 1.3177248183637857,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 26,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 361.50671215727925,
+      "end_ms": 361.64359003305435,
+      "dur_ms": 0.1368778757750988,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 26,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 361.64614418521523,
+      "end_ms": 362.69194702617824,
+      "dur_ms": 1.045802840963006,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 26,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 362.6937901135534,
+      "end_ms": 363.423656206578,
+      "dur_ms": 0.7298660930246115,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 26,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 363.42512909322977,
+      "end_ms": 363.7606520205736,
+      "dur_ms": 0.33552292734384537,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 26,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 363.76207508146763,
+      "end_ms": 364.12998801097274,
+      "dur_ms": 0.3679129295051098,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 26,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 364.1318220179528,
+      "end_ms": 364.22053910791874,
+      "dur_ms": 0.08871708996593952,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 26,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 364.2219020985067,
+      "end_ms": 364.3632181920111,
+      "dur_ms": 0.14131609350442886,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 26,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 364.36449107714,
+      "end_ms": 364.51654718257487,
+      "dur_ms": 0.15205610543489456,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 26,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 364.51745918020606,
+      "end_ms": 370.1247940771282,
+      "dur_ms": 5.6073348969221115,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 26,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 364.5296320319176,
+      "end_ms": 364.92526810616255,
+      "dur_ms": 0.39563607424497604,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 26,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 370.1274190098047,
+      "end_ms": 373.1335471384227,
+      "dur_ms": 3.006128128618002,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 26,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 373.1347799766809,
+      "end_ms": 373.2678710948676,
+      "dur_ms": 0.13309111818671227,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 26,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 373.2691630721092,
+      "end_ms": 373.39994008652866,
+      "dur_ms": 0.13077701441943645,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 26,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 373.40125208720565,
+      "end_ms": 373.7248631659895,
+      "dur_ms": 0.32361107878386974,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 27,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 373.72693605720997,
+      "end_ms": 374.0833289921284,
+      "dur_ms": 0.3563929349184036,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 27,
+      "is_qsa": true,
+      "event": "npu_qsa_qkv",
+      "device": "NPU",
+      "start_ms": 374.08583308570087,
+      "end_ms": 375.2245311625302,
+      "dur_ms": 1.1386980768293142,
+      "pdi_kb": 119.0
+    },
+    {
+      "layer": 27,
+      "is_qsa": true,
+      "event": "npu_qsa_fa",
+      "device": "NPU",
+      "start_ms": 375.2264240756631,
+      "end_ms": 376.163732027635,
+      "dur_ms": 0.9373079519718885,
+      "pdi_kb": 177.6
+    },
+    {
+      "layer": 27,
+      "is_qsa": true,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 376.1651951353997,
+      "end_ms": 376.8946900963783,
+      "dur_ms": 0.7294949609786272,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 27,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 376.8969241064042,
+      "end_ms": 377.221497008577,
+      "dur_ms": 0.3245729021728039,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 27,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 377.2229989990592,
+      "end_ms": 377.5580811779946,
+      "dur_ms": 0.3350821789354086,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 27,
+      "is_qsa": true,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 377.5598150677979,
+      "end_ms": 377.6501251850277,
+      "dur_ms": 0.0903101172298193,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 27,
+      "is_qsa": true,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 377.65164813026786,
+      "end_ms": 377.7927940245718,
+      "dur_ms": 0.14114589430391788,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 27,
+      "is_qsa": true,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 377.7943071909249,
+      "end_ms": 377.94658401980996,
+      "dur_ms": 0.15227682888507843,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 27,
+      "is_qsa": true,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 377.9475160408765,
+      "end_ms": 383.5495300590992,
+      "dur_ms": 5.60201401822269,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 27,
+      "is_qsa": true,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 377.95865698717535,
+      "end_ms": 378.3327720593661,
+      "dur_ms": 0.37411507219076157,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 27,
+      "is_qsa": true,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 383.55185417458415,
+      "end_ms": 386.56311319209635,
+      "dur_ms": 3.0112590175122023,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 27,
+      "is_qsa": true,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 386.5645059850067,
+      "end_ms": 386.701303999871,
+      "dur_ms": 0.13679801486432552,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 27,
+      "is_qsa": true,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 386.70252612791955,
+      "end_ms": 386.8238350842148,
+      "dur_ms": 0.12130895629525185,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 27,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 386.82580809108913,
+      "end_ms": 387.1576541569084,
+      "dur_ms": 0.33184606581926346,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 28,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 387.15999899432063,
+      "end_ms": 387.50413805246353,
+      "dur_ms": 0.34413905814290047,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 28,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 387.5063320156187,
+      "end_ms": 388.812956167385,
+      "dur_ms": 1.3066241517663002,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 28,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 388.81462905555964,
+      "end_ms": 388.9649121556431,
+      "dur_ms": 0.15028310008347034,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 28,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 388.9670860953629,
+      "end_ms": 390.0255220942199,
+      "dur_ms": 1.0584359988570213,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 28,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 390.0270650628954,
+      "end_ms": 390.75161213986576,
+      "dur_ms": 0.7245470769703388,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 28,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 390.7529541756958,
+      "end_ms": 391.08384819701314,
+      "dur_ms": 0.3308940213173628,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 28,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 391.08509104698896,
+      "end_ms": 391.44229399971664,
+      "dur_ms": 0.35720295272767544,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 28,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 391.4441280066967,
+      "end_ms": 391.53639203868806,
+      "dur_ms": 0.09226403199136257,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 28,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 391.5377240628004,
+      "end_ms": 391.6826171334833,
+      "dur_ms": 0.14489307068288326,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 28,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 391.6841901373118,
+      "end_ms": 391.8347340077162,
+      "dur_ms": 0.15054387040436268,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 28,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 391.83538500219584,
+      "end_ms": 397.4401250015944,
+      "dur_ms": 5.604739999398589,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 28,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 391.8466370087117,
+      "end_ms": 392.23167300224304,
+      "dur_ms": 0.3850359935313463,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 28,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 397.44265004992485,
+      "end_ms": 400.4429681226611,
+      "dur_ms": 3.0003180727362633,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 28,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 400.444561149925,
+      "end_ms": 400.5782431922853,
+      "dur_ms": 0.1336820423603058,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 28,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 400.5793849937618,
+      "end_ms": 400.70991101674736,
+      "dur_ms": 0.13052602298557758,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 28,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 400.7113641127944,
+      "end_ms": 401.08769410289824,
+      "dur_ms": 0.37632999010384083,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 29,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 401.0903690941632,
+      "end_ms": 401.4522510115057,
+      "dur_ms": 0.3618819173425436,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 29,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 401.45418513566256,
+      "end_ms": 402.7693651150912,
+      "dur_ms": 1.315179979428649,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 29,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 402.7705970220268,
+      "end_ms": 402.91561116464436,
+      "dur_ms": 0.14501414261758327,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 29,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 402.91727404110134,
+      "end_ms": 403.97614100947976,
+      "dur_ms": 1.0588669683784246,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 29,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 403.97750306874514,
+      "end_ms": 404.6994550153613,
+      "dur_ms": 0.7219519466161728,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 29,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 404.7006571199745,
+      "end_ms": 405.0684601534158,
+      "dur_ms": 0.36780303344130516,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 29,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 405.0700741354376,
+      "end_ms": 405.40561615489423,
+      "dur_ms": 0.335542019456625,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 29,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 405.40766017511487,
+      "end_ms": 405.50569514743984,
+      "dur_ms": 0.09803497232496738,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 29,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 405.5069980677217,
+      "end_ms": 405.68057517521083,
+      "dur_ms": 0.17357710748910904,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 29,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 405.68178705871105,
+      "end_ms": 405.8315900620073,
+      "dur_ms": 0.14980300329625607,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 29,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 405.83240101113915,
+      "end_ms": 411.4363791886717,
+      "dur_ms": 5.603978177532554,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 29,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 405.84333217702806,
+      "end_ms": 406.23057214543223,
+      "dur_ms": 0.38723996840417385,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 29,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 411.4385030698031,
+      "end_ms": 414.45105406455696,
+      "dur_ms": 3.0125509947538376,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 29,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 414.452507160604,
+      "end_ms": 414.5864301826805,
+      "dur_ms": 0.13392302207648754,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 29,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 414.58746208809316,
+      "end_ms": 414.73353700712323,
+      "dur_ms": 0.1460749190300703,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 29,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 414.7353901062161,
+      "end_ms": 415.0546931196004,
+      "dur_ms": 0.3193030133843422,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 30,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 415.0567261967808,
+      "end_ms": 415.4032601509243,
+      "dur_ms": 0.34653395414352417,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 30,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 415.40573514066637,
+      "end_ms": 416.70994414016604,
+      "dur_ms": 1.3042089994996786,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 30,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 416.71111597679555,
+      "end_ms": 416.8362719938159,
+      "dur_ms": 0.12515601702034473,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 30,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 416.83834604918957,
+      "end_ms": 417.89371613413095,
+      "dur_ms": 1.0553700849413872,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 30,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 417.8950490895659,
+      "end_ms": 418.62421412952244,
+      "dur_ms": 0.7291650399565697,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 30,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 418.6253761872649,
+      "end_ms": 418.9610290341079,
+      "dur_ms": 0.3356528468430042,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 30,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 418.962141033262,
+      "end_ms": 419.3121811840683,
+      "dur_ms": 0.3500401508063078,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 30,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 419.3140650168061,
+      "end_ms": 419.4048361387104,
+      "dur_ms": 0.09077112190425396,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 30,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 419.40602799877524,
+      "end_ms": 419.5444791112095,
+      "dur_ms": 0.138451112434268,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 30,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 419.5456621237099,
+      "end_ms": 419.70263817347586,
+      "dur_ms": 0.15697604976594448,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 30,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 419.70375017262995,
+      "end_ms": 425.3074671141803,
+      "dur_ms": 5.603716941550374,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 30,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 419.7185880038887,
+      "end_ms": 420.10620911605656,
+      "dur_ms": 0.38762111216783524,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 30,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 425.3107230179012,
+      "end_ms": 428.3169631380588,
+      "dur_ms": 3.0062401201575994,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 30,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 428.323325002566,
+      "end_ms": 428.55896917171776,
+      "dur_ms": 0.235644169151783,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 30,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 428.5617540590465,
+      "end_ms": 428.7510111462325,
+      "dur_ms": 0.1892570871859789,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 30,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 428.75390709377825,
+      "end_ms": 429.12762099877,
+      "dur_ms": 0.37371390499174595,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 31,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 429.1314990259707,
+      "end_ms": 429.50062500312924,
+      "dur_ms": 0.36912597715854645,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 31,
+      "is_qsa": true,
+      "event": "npu_qsa_qkv",
+      "device": "NPU",
+      "start_ms": 429.50470210053027,
+      "end_ms": 430.66417914815247,
+      "dur_ms": 1.1594770476222038,
+      "pdi_kb": 119.0
+    },
+    {
+      "layer": 31,
+      "is_qsa": true,
+      "event": "npu_qsa_fa",
+      "device": "NPU",
+      "start_ms": 430.6679160799831,
+      "end_ms": 431.6163950134069,
+      "dur_ms": 0.9484789334237576,
+      "pdi_kb": 177.6
+    },
+    {
+      "layer": 31,
+      "is_qsa": true,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 431.61798804067075,
+      "end_ms": 432.3535051662475,
+      "dur_ms": 0.7355171255767345,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 31,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 432.35513800755143,
+      "end_ms": 432.69152217544615,
+      "dur_ms": 0.33638416789472103,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 31,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 432.6930050738156,
+      "end_ms": 433.02313704043627,
+      "dur_ms": 0.33013196662068367,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 31,
+      "is_qsa": true,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 433.02504112944007,
+      "end_ms": 433.11787606216967,
+      "dur_ms": 0.09283493272960186,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 31,
+      "is_qsa": true,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 433.1194090191275,
+      "end_ms": 433.2809040788561,
+      "dur_ms": 0.16149505972862244,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 31,
+      "is_qsa": true,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 433.282416081056,
+      "end_ms": 433.4364370442927,
+      "dur_ms": 0.15402096323668957,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 31,
+      "is_qsa": true,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 433.43720817938447,
+      "end_ms": 439.04787907376885,
+      "dur_ms": 5.610670894384384,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 31,
+      "is_qsa": true,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 433.4503731224686,
+      "end_ms": 433.85233101435006,
+      "dur_ms": 0.4019578918814659,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 31,
+      "is_qsa": true,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 439.0503640752286,
+      "end_ms": 442.07437615841627,
+      "dur_ms": 3.0240120831876993,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 31,
+      "is_qsa": true,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 442.0773619785905,
+      "end_ms": 442.21513206139207,
+      "dur_ms": 0.13777008280158043,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 31,
+      "is_qsa": true,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 442.2165241558105,
+      "end_ms": 442.37002404406667,
+      "dur_ms": 0.1534998882561922,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 31,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 442.3720280174166,
+      "end_ms": 442.7196430042386,
+      "dur_ms": 0.3476149868220091,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 32,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 442.7220581565052,
+      "end_ms": 443.0740620009601,
+      "dur_ms": 0.35200384445488453,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 32,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 443.0768371094018,
+      "end_ms": 444.38782916404307,
+      "dur_ms": 1.3109920546412468,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 32,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 444.38958214595914,
+      "end_ms": 444.55321109853685,
+      "dur_ms": 0.16362895257771015,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 32,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 444.5552851539105,
+      "end_ms": 445.61989209614694,
+      "dur_ms": 1.0646069422364235,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 32,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 445.63085306435823,
+      "end_ms": 446.36922609061,
+      "dur_ms": 0.7383730262517929,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 32,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 446.37036812491715,
+      "end_ms": 446.71380519866943,
+      "dur_ms": 0.34343707375228405,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 32,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 446.71514816582203,
+      "end_ms": 447.06923607736826,
+      "dur_ms": 0.3540879115462303,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 32,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 447.0711690373719,
+      "end_ms": 447.16421514749527,
+      "dur_ms": 0.09304611012339592,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 32,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 447.16519699431956,
+      "end_ms": 447.323365136981,
+      "dur_ms": 0.1581681426614523,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 32,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 447.3247181158513,
+      "end_ms": 447.4781171884388,
+      "dur_ms": 0.15339907258749008,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 32,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 447.4790079984814,
+      "end_ms": 453.08159408159554,
+      "dur_ms": 5.602586083114147,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 32,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 447.49011914245784,
+      "end_ms": 447.88312120363116,
+      "dur_ms": 0.3930020611733198,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 32,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 453.08428909629583,
+      "end_ms": 456.08232310041785,
+      "dur_ms": 2.998034004122019,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 32,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 456.0843671206385,
+      "end_ms": 456.2217660713941,
+      "dur_ms": 0.13739895075559616,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 32,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 456.2229881994426,
+      "end_ms": 456.36705006472766,
+      "dur_ms": 0.14406186528503895,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 32,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 456.36821212247014,
+      "end_ms": 456.71409415081143,
+      "dur_ms": 0.34588202834129333,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 33,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 456.7163581959903,
+      "end_ms": 457.0673801936209,
+      "dur_ms": 0.35102199763059616,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 33,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 457.0707371458411,
+      "end_ms": 458.39406200684607,
+      "dur_ms": 1.3233248610049486,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 33,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 458.39558518491685,
+      "end_ms": 458.53899512439966,
+      "dur_ms": 0.1434099394828081,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 33,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 458.54066917672753,
+      "end_ms": 459.59806302562356,
+      "dur_ms": 1.0573938488960266,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 33,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 459.5993650145829,
+      "end_ms": 460.32852004282176,
+      "dur_ms": 0.7291550282388926,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 33,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 460.32968210056424,
+      "end_ms": 460.6650951318443,
+      "dur_ms": 0.33541303128004074,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 33,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 460.66641714423895,
+      "end_ms": 461.0081419814378,
+      "dur_ms": 0.3417248371988535,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 33,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 461.01180906407535,
+      "end_ms": 461.10461419448256,
+      "dur_ms": 0.09280513040721416,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 33,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 461.1056961584836,
+      "end_ms": 461.26491599716246,
+      "dur_ms": 0.15921983867883682,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 33,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 461.26591810025275,
+      "end_ms": 461.41922706738114,
+      "dur_ms": 0.15330896712839603,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 33,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 461.41993813216686,
+      "end_ms": 467.0304690953344,
+      "dur_ms": 5.610530963167548,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 33,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 461.4318311214447,
+      "end_ms": 461.8144421838224,
+      "dur_ms": 0.38261106237769127,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 33,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 467.03373501077294,
+      "end_ms": 470.0569261331111,
+      "dur_ms": 3.0231911223381758,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 33,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 470.05834919400513,
+      "end_ms": 470.1953970361501,
+      "dur_ms": 0.13704784214496613,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 33,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 470.196639187634,
+      "end_ms": 470.34259513020515,
+      "dur_ms": 0.14595594257116318,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 33,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 470.34421819262207,
+      "end_ms": 470.6962921191007,
+      "dur_ms": 0.35207392647862434,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 34,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 470.6993370782584,
+      "end_ms": 471.0397191811353,
+      "dur_ms": 0.3403821028769016,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 34,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 471.0423641372472,
+      "end_ms": 472.35184418968856,
+      "dur_ms": 1.3094800524413586,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 34,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 472.3530460614711,
+      "end_ms": 472.48949320055544,
+      "dur_ms": 0.13644713908433914,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 34,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 472.491075983271,
+      "end_ms": 473.5496530774981,
+      "dur_ms": 1.0585770942270756,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 34,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 473.55085518211126,
+      "end_ms": 474.28210405632854,
+      "dur_ms": 0.7312488742172718,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 34,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 474.2834970820695,
+      "end_ms": 474.622666137293,
+      "dur_ms": 0.33916905522346497,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 34,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 474.62390805594623,
+      "end_ms": 474.9769240152091,
+      "dur_ms": 0.3530159592628479,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 34,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 474.97871797531843,
+      "end_ms": 475.07211402989924,
+      "dur_ms": 0.09339605458080769,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 34,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 475.0733361579478,
+      "end_ms": 475.2346200402826,
+      "dur_ms": 0.16128388233482838,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 34,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 475.2357420511544,
+      "end_ms": 475.3883699886501,
+      "dur_ms": 0.15262793749570847,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 34,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 475.38918210193515,
+      "end_ms": 480.98874115385115,
+      "dur_ms": 5.599559051916003,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 34,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 475.4012341145426,
+      "end_ms": 475.8104661013931,
+      "dur_ms": 0.4092319868505001,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 34,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 480.9921181295067,
+      "end_ms": 483.995552174747,
+      "dur_ms": 3.003434045240283,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 34,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 483.996493043378,
+      "end_ms": 484.13178813643754,
+      "dur_ms": 0.1352950930595398,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 34,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 484.13264006376266,
+      "end_ms": 484.277704032138,
+      "dur_ms": 0.1450639683753252,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 34,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 484.2790060210973,
+      "end_ms": 484.6142481546849,
+      "dur_ms": 0.3352421335875988,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 35,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 484.6172141842544,
+      "end_ms": 484.9716720636934,
+      "dur_ms": 0.3544578794389963,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 35,
+      "is_qsa": true,
+      "event": "npu_qsa_qkv",
+      "device": "NPU",
+      "start_ms": 484.9733761511743,
+      "end_ms": 486.11088120378554,
+      "dur_ms": 1.1375050526112318,
+      "pdi_kb": 119.0
+    },
+    {
+      "layer": 35,
+      "is_qsa": true,
+      "event": "npu_qsa_fa",
+      "device": "NPU",
+      "start_ms": 486.1124639865011,
+      "end_ms": 487.04906017519534,
+      "dur_ms": 0.9365961886942387,
+      "pdi_kb": 177.6
+    },
+    {
+      "layer": 35,
+      "is_qsa": true,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 487.05032211728394,
+      "end_ms": 487.780359108001,
+      "dur_ms": 0.7300369907170534,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 35,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 487.78164107352495,
+      "end_ms": 488.11635305173695,
+      "dur_ms": 0.33471197821199894,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 35,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 488.1175351329148,
+      "end_ms": 488.44198719598353,
+      "dur_ms": 0.3244520630687475,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 35,
+      "is_qsa": true,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 488.4435401763767,
+      "end_ms": 488.53377997875214,
+      "dur_ms": 0.09023980237543583,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 35,
+      "is_qsa": true,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 488.5350421536714,
+      "end_ms": 488.7001630850136,
+      "dur_ms": 0.16512093134224415,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 35,
+      "is_qsa": true,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 488.70129603892565,
+      "end_ms": 488.8538531959057,
+      "dur_ms": 0.1525571569800377,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 35,
+      "is_qsa": true,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 488.8545849826187,
+      "end_ms": 494.4514590315521,
+      "dur_ms": 5.596874048933387,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 35,
+      "is_qsa": true,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 488.8657759875059,
+      "end_ms": 489.2396409995854,
+      "dur_ms": 0.3738650120794773,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 35,
+      "is_qsa": true,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 494.45371399633586,
+      "end_ms": 497.4704731721431,
+      "dur_ms": 3.0167591758072376,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 35,
+      "is_qsa": true,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 497.4718550220132,
+      "end_ms": 497.6086029782891,
+      "dur_ms": 0.13674795627593994,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 35,
+      "is_qsa": true,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 497.60958505794406,
+      "end_ms": 497.74159397929907,
+      "dur_ms": 0.13200892135500908,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 35,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 497.7443190291524,
+      "end_ms": 498.07910015806556,
+      "dur_ms": 0.33478112891316414,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 36,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 498.08079400099814,
+      "end_ms": 498.4246219974011,
+      "dur_ms": 0.3438279964029789,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 36,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 498.4271670691669,
+      "end_ms": 499.73397119902074,
+      "dur_ms": 1.3068041298538446,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 36,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 499.73557400517166,
+      "end_ms": 499.89858199842274,
+      "dur_ms": 0.16300799325108528,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 36,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 499.9003449920565,
+      "end_ms": 500.9598631877452,
+      "dur_ms": 1.0595181956887245,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 36,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 500.9611651767045,
+      "end_ms": 501.68440910056233,
+      "dur_ms": 0.7232439238578081,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 36,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 501.68583216145635,
+      "end_ms": 502.26039602421224,
+      "dur_ms": 0.5745638627558947,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 36,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 502.2618880029768,
+      "end_ms": 502.61395215056837,
+      "dur_ms": 0.3520641475915909,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 36,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 502.61540501378477,
+      "end_ms": 502.7114760596305,
+      "dur_ms": 0.096071045845747,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 36,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 502.7127889916301,
+      "end_ms": 502.86763114854693,
+      "dur_ms": 0.15484215691685677,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 36,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 502.868743147701,
+      "end_ms": 503.02109005860984,
+      "dur_ms": 0.15234691090881824,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 36,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 503.0216311570257,
+      "end_ms": 508.631510194391,
+      "dur_ms": 5.609879037365317,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 36,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 503.0333229806274,
+      "end_ms": 503.43028199858963,
+      "dur_ms": 0.39695901796221733,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 36,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 508.63449601456523,
+      "end_ms": 511.6420681588352,
+      "dur_ms": 3.0075721442699432,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 36,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 511.64305908605456,
+      "end_ms": 511.77894603461027,
+      "dur_ms": 0.13588694855570793,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 36,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 511.78002799861133,
+      "end_ms": 511.9174770079553,
+      "dur_ms": 0.13744900934398174,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 36,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 511.9187789969146,
+      "end_ms": 512.2372400946915,
+      "dur_ms": 0.3184610977768898,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 37,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 512.2385721188039,
+      "end_ms": 512.5839139800519,
+      "dur_ms": 0.34534186124801636,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 37,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 512.5859470572323,
+      "end_ms": 513.9023100491613,
+      "dur_ms": 1.3163629919290543,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 37,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 513.9046739786863,
+      "end_ms": 514.0400500968099,
+      "dur_ms": 0.13537611812353134,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 37,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 514.0423441771418,
+      "end_ms": 515.1020120829344,
+      "dur_ms": 1.059667905792594,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 37,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 515.1034949813038,
+      "end_ms": 515.8382609952241,
+      "dur_ms": 0.7347660139203072,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 37,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 515.8397941850126,
+      "end_ms": 516.1730721592903,
+      "dur_ms": 0.33327797427773476,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 37,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 516.1744151264429,
+      "end_ms": 516.5118211880326,
+      "dur_ms": 0.33740606158971786,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 37,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 516.5136840660125,
+      "end_ms": 516.6050270199776,
+      "dur_ms": 0.09134295396506786,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 37,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 516.6060391347855,
+      "end_ms": 516.7701779864728,
+      "dur_ms": 0.16413885168731213,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 37,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 516.7716110590845,
+      "end_ms": 516.9242890551686,
+      "dur_ms": 0.15267799608409405,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 37,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 516.9271540362388,
+      "end_ms": 522.5241989828646,
+      "dur_ms": 5.597044946625829,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 37,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 516.939037013799,
+      "end_ms": 517.3371171113104,
+      "dur_ms": 0.3980800975114107,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 37,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 522.5282669998705,
+      "end_ms": 525.5611061584204,
+      "dur_ms": 3.032839158549905,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 37,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 525.5630200263113,
+      "end_ms": 525.7034450769424,
+      "dur_ms": 0.1404250506311655,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 37,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 525.7048769854009,
+      "end_ms": 525.8574450854212,
+      "dur_ms": 0.15256810002028942,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 37,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 525.859238114208,
+      "end_ms": 526.2023250106722,
+      "dur_ms": 0.34308689646422863,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 38,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 526.2049899902195,
+      "end_ms": 526.5637270640582,
+      "dur_ms": 0.3587370738387108,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 38,
+      "is_qsa": false,
+      "event": "npu_gdn_qkv",
+      "device": "NPU",
+      "start_ms": 526.5657410491258,
+      "end_ms": 527.8814621269703,
+      "dur_ms": 1.3157210778445005,
+      "pdi_kb": 121.2
+    },
+    {
+      "layer": 38,
+      "is_qsa": false,
+      "event": "cpu_conv1d_k4",
+      "device": "CPU",
+      "start_ms": 527.8827741276473,
+      "end_ms": 528.0200531706214,
+      "dur_ms": 0.13727904297411442,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 38,
+      "is_qsa": false,
+      "event": "npu_gdn_wy",
+      "device": "NPU",
+      "start_ms": 528.0219770502299,
+      "end_ms": 529.1152792051435,
+      "dur_ms": 1.0933021549135447,
+      "pdi_kb": 340.5
+    },
+    {
+      "layer": 38,
+      "is_qsa": false,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 529.1186650283635,
+      "end_ms": 529.8689501360059,
+      "dur_ms": 0.7502851076424122,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 38,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 529.8719860147685,
+      "end_ms": 530.2483150735497,
+      "dur_ms": 0.3763290587812662,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 38,
+      "is_qsa": false,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 530.2498580422252,
+      "end_ms": 530.6000590790063,
+      "dur_ms": 0.3502010367810726,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 38,
+      "is_qsa": false,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 530.6018621195108,
+      "end_ms": 530.7053171563894,
+      "dur_ms": 0.10345503687858582,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 38,
+      "is_qsa": false,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 530.7071811985224,
+      "end_ms": 530.8604501187801,
+      "dur_ms": 0.15326892025768757,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 38,
+      "is_qsa": false,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 530.8626140467823,
+      "end_ms": 531.0157621279359,
+      "dur_ms": 0.1531480811536312,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 38,
+      "is_qsa": false,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 531.0169050935656,
+      "end_ms": 536.6187191102654,
+      "dur_ms": 5.601814016699791,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 38,
+      "is_qsa": false,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 531.0366821940988,
+      "end_ms": 531.4778941683471,
+      "dur_ms": 0.44121197424829006,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 38,
+      "is_qsa": false,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 536.6219950374216,
+      "end_ms": 539.6294761449099,
+      "dur_ms": 3.0074811074882746,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 38,
+      "is_qsa": false,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 539.6307490300387,
+      "end_ms": 539.7699610330164,
+      "dur_ms": 0.13921200297772884,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 38,
+      "is_qsa": false,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 539.7714141290635,
+      "end_ms": 539.9350731167942,
+      "dur_ms": 0.1636589877307415,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 38,
+      "is_qsa": false,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 539.9367960635573,
+      "end_ms": 540.2720780111849,
+      "dur_ms": 0.3352819476276636,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 39,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_attn",
+      "device": "CPU",
+      "start_ms": 540.274613071233,
+      "end_ms": 540.6263961922377,
+      "dur_ms": 0.35178312100470066,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 39,
+      "is_qsa": true,
+      "event": "npu_qsa_qkv",
+      "device": "NPU",
+      "start_ms": 540.6292721163481,
+      "end_ms": 541.7688312008977,
+      "dur_ms": 1.1395590845495462,
+      "pdi_kb": 119.0
+    },
+    {
+      "layer": 39,
+      "is_qsa": true,
+      "event": "npu_qsa_fa",
+      "device": "NPU",
+      "start_ms": 541.7713550850749,
+      "end_ms": 542.7056672051549,
+      "dur_ms": 0.9343121200799942,
+      "pdi_kb": 177.6
+    },
+    {
+      "layer": 39,
+      "is_qsa": true,
+      "event": "npu_dense_out",
+      "device": "NPU",
+      "start_ms": 542.7070201840252,
+      "end_ms": 543.438218999654,
+      "dur_ms": 0.7311988156288862,
+      "pdi_kb": 121.7
+    },
+    {
+      "layer": 39,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_attn",
+      "device": "CPU",
+      "start_ms": 543.4396311175078,
+      "end_ms": 543.7769182026386,
+      "dur_ms": 0.33728708513081074,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 39,
+      "is_qsa": true,
+      "event": "cpu_rms_hc_down_ffn",
+      "device": "CPU",
+      "start_ms": 543.7783000525087,
+      "end_ms": 544.1039241850376,
+      "dur_ms": 0.3256241325289011,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 39,
+      "is_qsa": true,
+      "event": "cpu_router",
+      "device": "CPU",
+      "start_ms": 544.1056571435183,
+      "end_ms": 544.1967390943319,
+      "dur_ms": 0.09108195081353188,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 39,
+      "is_qsa": true,
+      "event": "cpu_moe_gather_pack",
+      "device": "CPU",
+      "start_ms": 544.1981020849198,
+      "end_ms": 544.3633929826319,
+      "dur_ms": 0.16529089771211147,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 39,
+      "is_qsa": true,
+      "event": "dma_bo_sync_h2d",
+      "device": "DMA_SYNC",
+      "start_ms": 544.3649759981781,
+      "end_ms": 544.5170029997826,
+      "dur_ms": 0.15202700160443783,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 39,
+      "is_qsa": true,
+      "event": "npu_moe_gu_256",
+      "device": "NPU",
+      "start_ms": 544.517835136503,
+      "end_ms": 550.1133871730417,
+      "dur_ms": 5.59555203653872,
+      "pdi_kb": 111.8
+    },
+    {
+      "layer": 39,
+      "is_qsa": true,
+      "event": "cpu_shared_expert_overlapped",
+      "device": "CPU_OVERLAP",
+      "start_ms": 544.5296471007168,
+      "end_ms": 544.9125589802861,
+      "dur_ms": 0.38291187956929207,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 39,
+      "is_qsa": true,
+      "event": "npu_moe_dn_256",
+      "device": "NPU",
+      "start_ms": 550.1161320134997,
+      "end_ms": 553.1402952037752,
+      "dur_ms": 3.0241631902754307,
+      "pdi_kb": 111.9
+    },
+    {
+      "layer": 39,
+      "is_qsa": true,
+      "event": "dma_bo_sync_d2h",
+      "device": "DMA_SYNC",
+      "start_ms": 553.1418181490153,
+      "end_ms": 553.2798380590975,
+      "dur_ms": 0.13801991008222103,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 39,
+      "is_qsa": true,
+      "event": "cpu_moe_scatter_reduce",
+      "device": "CPU",
+      "start_ms": 553.2814010512084,
+      "end_ms": 553.4328070934862,
+      "dur_ms": 0.15140604227781296,
+      "pdi_kb": 0.0
+    },
+    {
+      "layer": 39,
+      "is_qsa": true,
+      "event": "cpu_hc_up_resid_ffn",
+      "device": "CPU",
+      "start_ms": 553.4347801003605,
+      "end_ms": 553.7799310404807,
+      "dur_ms": 0.3451509401202202,
+      "pdi_kb": 0.0
+    }
+  ]
+}

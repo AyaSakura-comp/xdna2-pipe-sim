@@ -45,6 +45,7 @@ from elf_analyzer import (
     disassemble_elf,
     parse_disassembly,
 )
+from mlir_parser import parse_mlir_dataflow
 from spec_db import XDNA2ArchSpec, calibrated_strix_halo_spec
 
 
@@ -445,6 +446,16 @@ def _analyze_gemm_elf(
             tot_frac += ov
         return tot_frac / len(w_bufs)
 
+    # Extract exact per-iteration lock-wrapper stride from disassembled `main()`!
+    def _main_wrapper_stride(fmap: Dict[str, List[VliwBundle]], default: int = 16) -> int:
+        mb = fmap.get("main", [])
+        jls = [i for i, b in enumerate(mb) if b.is_call]
+        return (jls[1] - jls[0]) if len(jls) >= 2 else default
+
+    head_wrap = _main_wrapper_stride(fh, 8)
+    body_wrap = _main_wrapper_stride(fb, 8)
+    tail_wrap = _main_wrapper_stride(ft, 16)
+
     # Detect whether body calls `get_scd` BEFORE its inner MAC ZLOOP (wavefront cascade serialization!)
     b_bnds = fb[fn_body]
     first_scd = next((i for i, b in enumerate(b_bnds) if b.is_cascade_get), None)
@@ -455,6 +466,11 @@ def _analyze_gemm_elf(
         head_cyc=ph.est_active_cycles,
         body_cyc=pb.est_active_cycles,
         tail_cyc=pt.est_active_cycles + tail_extra_cyc,
+        tail_self_cyc=pt.est_active_cycles,
+        tail_callee_cyc=tail_extra_cyc,
+        head_wrapper_cyc=head_wrap,
+        body_wrapper_cyc=body_wrap,
+        tail_wrapper_cyc=tail_wrap,
         head_vmac=ph.est_vmac_cycles,
         body_vmac=pb.est_vmac_cycles,
         tail_vmac=pt.est_vmac_cycles + tail_extra_vmac,
@@ -481,7 +497,9 @@ def _analyze_gemm_elf(
 # Cycle-Accurate Discrete-Event Simulator for Each Qwen4 Operator Class
 # ---------------------------------------------------------------------------
 def simulate_moe_w4_op(name: str, cfg: dict, elf_info: dict, pdi_kb: float, hw: Qwen4HwSpec) -> dict:
-    """Simulate Qwen4 MoE W4 (HW_PAD_HALF=1, Cascade CH=4/8, FUSE_SWIGLU)."""
+    """Simulate Qwen4 MoE W4 (HW_PAD_HALF=1, Cascade CH=4/8, FUSE_SWIGLU) with exact
+    per-column ELF lock-wrapper strides, inclusive tail callee cycles (2x fused_swiglu64),
+    per-column HEAD LOCK_STALL vs BODY/TAIL CASCADE_STALL attribution, and Arithmetic Intensity."""
     NC, NW, KB, CH, YS = cfg["NC"], cfg["NW"], cfg["KB"], cfg["CH"], cfg["YS"]
     NCOL, NROW = 8, 4
     n_iters = NC * NW  # 8192 for NC=256, NW=32
@@ -497,25 +515,18 @@ def simulate_moe_w4_op(name: str, cfg: dict, elf_info: dict, pdi_kb: float, hw: 
     tot_ddr_r = tot_ddr_a + tot_ddr_w
     tot_ddr_w_out = ((NCOL // CH) * YS) * NC * NW * (NROW // YS) * y_obj
 
-    # Core VLIW + cascade + bank conflict per iter (Head, Body, Tail!)
-    wrapper_cyc = 22  # outer `main` acq(W)/acq(Y)/call/rel(Y)/rel(W) + 5c call/ret
-    head_step = elf_info["head_cyc"] + wrapper_cyc + elf_info["head_dual_ld"] * elf_info["bank_overlap_head"] * hw.dual_load_same_bank_stall
-    body_step = elf_info["body_cyc"] + wrapper_cyc + elf_info["body_dual_ld"] * elf_info["bank_overlap_body"] * hw.dual_load_same_bank_stall
-    tail_step = elf_info["tail_cyc"] + wrapper_cyc + elf_info["tail_dual_ld"] * elf_info["bank_overlap_tail"] * hw.dual_load_same_bank_stall
+    # Exact per-column core VLIW + main() lock-wrapper + bank conflict per iter (Head, Body, Tail!)
+    head_step = elf_info["head_cyc"] + elf_info.get("head_wrapper_cyc", 8) + elf_info["head_dual_ld"] * elf_info["bank_overlap_head"] * hw.dual_load_same_bank_stall
+    body_step = elf_info["body_cyc"] + elf_info.get("body_wrapper_cyc", 8) + elf_info["body_dual_ld"] * elf_info["bank_overlap_body"] * hw.dual_load_same_bank_stall
+    tail_step = elf_info["tail_cyc"] + elf_info.get("tail_wrapper_cyc", 16) + elf_info["tail_dual_ld"] * elf_info["bank_overlap_tail"] * hw.dual_load_same_bank_stall
     core_step_cyc = max(head_step, body_step, tail_step)
 
-    # Discrete-event chunk-level pipeline across NC experts:
-    # Each expert chunk streams (4*a_ddr + NW*w_obj) per col IN and (NW*(NROW//YS)*y_obj) per Y-shim OUT!
-    # Effective DDR B/cyc accounting for concurrent R+W
-    w_frac = tot_ddr_w_out / max(1, tot_ddr_r + tot_ddr_w_out)
-    # When writes are small (1.4% on moe_gu, 10.2% on moe_dn), read+write share the DDR interface:
-    # R+W time floor = max(R / ddr_r_bpc, W / ddr_w_bpc, (R + W) / ddr_rw_sum_bpc)
+    # Discrete-event chunk-level pipeline across NC experts (independent per-col MemTile L2 + W Multicast!)
     ddr_r_cyc_chunk = (tot_ddr_r / NC) / hw.ddr_r_bpc()
     ddr_rw_cyc_chunk = ((tot_ddr_r + tot_ddr_w_out) / NC) / hw.ddr_rw_sum_bpc()
     ddr_cyc_chunk = max(ddr_r_cyc_chunk, ddr_rw_cyc_chunk)
 
-    # Core DMA MemTile->L1 stream floor per chunk (64-bit = 8 B/cyc; W broadcast to 4 cores, A split!)
-    # Note: W is broadcast per col (w_obj / 8 B/cyc per iter), A is split 4-way (a_l1 / 8 B/cyc per chunk)
+    # Core DMA MemTile->L1 stream floor per chunk (64-bit = 8 B/cyc; W broadcast to 4 cores, A split 4-way!)
     cdma_w_cyc_chunk = NW * (w_obj / hw.stream_bpc + hw.lat_bd_switch_cyc)
     cdma_a_cyc_chunk = a_l1 / hw.stream_bpc + hw.lat_bd_switch_cyc
     cdma_cyc_chunk = max(cdma_w_cyc_chunk, cdma_a_cyc_chunk)
@@ -523,8 +534,14 @@ def simulate_moe_w4_op(name: str, cfg: dict, elf_info: dict, pdi_kb: float, hw: 
     # Core VLIW compute floor per chunk (NW iterations)
     core_cyc_chunk = NW * core_step_cyc
 
-    # Startup fill + steady-state pipeline + tail drain (including CH-1 cascade hops!)
-    fill_cyc = hw.lat_shim_setup_cyc + (4 * a_ddr + w_obj) / (hw.ddr_r_bpc() / NCOL) + 2 * hw.lat_stream_hop_cyc + a_l1 / hw.stream_bpc + (CH - 1) * hw.lat_cascade_hop_cyc
+    # Startup fill + steady-state pipeline + tail drain (including CH-1 cascade wavefront fill!)
+    fill_cyc = (
+        hw.lat_shim_setup_cyc
+        + (4 * a_ddr + w_obj) / (hw.ddr_r_bpc() / NCOL)
+        + 2 * hw.lat_stream_hop_cyc
+        + a_l1 / hw.stream_bpc
+        + (CH - 1) * (body_step + hw.lat_cascade_hop_cyc)
+    )
     steady_cyc_chunk = max(ddr_cyc_chunk, cdma_cyc_chunk, core_cyc_chunk)
     drain_cyc = (CH - 1) * hw.lat_cascade_hop_cyc + (y_obj / hw.stream_bpc) + 2 * hw.lat_stream_hop_cyc + hw.lat_lock_handoff_cyc * 2
     total_cycles = fill_cyc + NC * steady_cyc_chunk + drain_cyc
@@ -536,12 +553,28 @@ def simulate_moe_w4_op(name: str, cfg: dict, elf_info: dict, pdi_kb: float, hw: 
     macs_per_core_iter = 128 * 512 if KB == 32 else 64 * 512  # 128 or 64 vmacs * 512 MACs
     r5_mac = (n_iters * macs_per_core_iter) / 512.0
 
+    # Per-column steady-state utilization & causal stall attribution:
+    # Col 0 (HEAD) blocks on W LOCK_STALL from DDR; Col 1..CH-1 block on upstream CASCADE_STALL (`vmov bm*, scd`)!
+    iter_cadence = steady_cyc_chunk / NW
+    head_active_pct = round(100.0 * head_step / max(1.0, iter_cadence), 1)
+    tail_active_pct = round(100.0 * tail_step / max(1.0, iter_cadence), 1)
+
+    # Real arithmetic intensity (16 active tokens/expert @ L=512, Top-8, 256 experts) vs HW Ridge Point
+    real_ops = 2.0 * NC * 16 * (CH * KB * 8) * ((NW * 32) * (NCOL // CH))
+    ai_real = real_ops / max(1, tot_ddr_r + tot_ddr_w_out)
+    ridge_hw = (32 * 512 * 2 * hw.f_core_ghz) / hw.ddr_read_gbs
+
     array_ms = total_cycles / (hw.f_core_ghz * 1e6)
     xcl_ms = array_ms + hw.xrt_launch_us / 1e3
     elf_ms = array_ms + hw.elf_launch_us(pdi_kb) / 1e3
-    bottleneck = "R1_DDR_SHIM_AGGREGATE" if r1_ddr >= max(r2_stream, r4_vliw) else (
-        "R4_CORE_VLIW_SCHEDULE" if r4_vliw >= r2_stream else "R2_AXI4_STREAM_LINK"
-    )
+    ranked = sorted([
+        ("R1_DDR_SHIM_AGGREGATE", r1_ddr),
+        ("R4_TAIL_FUSED_SWIGLU" if cfg.get("FUSE_SWIGLU") else "R4_CORE_VLIW_SCHEDULE", r4_vliw),
+        ("R2_AXI4_STREAM_LINK", r2_stream),
+        ("R5_IDEAL_MAC", r5_mac),
+    ], key=lambda x: -x[1])
+    bottleneck = ranked[0][0]
+    secondary_bottleneck = ranked[1][0]
 
     return dict(
         name=name, kind="moe_w4", pdi_kb=round(pdi_kb, 1),
@@ -551,9 +584,20 @@ def simulate_moe_w4_op(name: str, cfg: dict, elf_info: dict, pdi_kb: float, hw: 
         ddr_read_mb=tot_ddr_r / 1e6, ddr_write_mb=tot_ddr_w_out / 1e6,
         ach_ddr_gbs=(tot_ddr_r / 1e9) / (array_ms / 1e3),
         core_step_cyc=round(core_step_cyc, 1),
+        head_step_cyc=round(head_step, 1),
+        body_step_cyc=round(body_step, 1),
+        tail_step_cyc=round(tail_step, 1),
+        tail_callee_cyc=int(elf_info.get("tail_callee_cyc", 0)),
+        head_active_pct=head_active_pct,
+        head_w_lock_stall_pct=round(max(0.0, 100.0 - head_active_pct), 1),
+        tail_active_pct=tail_active_pct,
+        tail_cascade_stall_pct=round(max(0.0, 100.0 - tail_active_pct), 1),
+        real_ai_ops_per_byte=round(ai_real, 1),
+        hw_ridge_ops_per_byte=round(ridge_hw, 1),
         vmac_pct=round(100.0 * elf_info["tail_vmac"] / max(1, elf_info["tail_cyc"]), 1),
         roofs=dict(R1_DDR=round(r1_ddr), R2_STREAM=round(r2_stream), R4_VLIW=round(r4_vliw), R5_MAC=round(r5_mac)),
         bottleneck=bottleneck,
+        secondary_bottleneck=secondary_bottleneck,
     )
 
 
@@ -575,15 +619,14 @@ def simulate_dense_w8_op(name: str, cfg: dict, elf_info: dict, pdi_kb: float, hw
     tot_ddr_r = tot_ddr_a + tot_ddr_w
     tot_ddr_y = ((NCOL // CH) * YS) * NC * P * NW * (NROW // YS) * y_obj
 
-    # Core active + L1 bank conflict per iter (Head(0,2), Body(1,2), Tail(7,2)!)
+    # Core active + exact main() lock-wrapper + L1 bank conflict per iter (Head(0,2), Body(1,2), Tail(7,2)!)
     # CRITICAL hardware finding from EventPC 0x49a (`vmov mcd`): Body(1,2) is the bottleneck column!
-    wrapper_cyc = 24  # acq(W)/acq(Y)/call/rel(Y)/rel(W)
     head_mem = elf_info["head_dual_ld"] * elf_info["bank_overlap_head"] * hw.dual_load_same_bank_stall
     body_mem = elf_info["body_dual_ld"] * elf_info["bank_overlap_body"] * hw.dual_load_same_bank_stall
     tail_mem = elf_info["tail_dual_ld"] * elf_info["bank_overlap_tail"] * hw.dual_load_same_bank_stall
-    head_step = elf_info["head_cyc"] + wrapper_cyc + head_mem
-    body_step = elf_info["body_cyc"] + wrapper_cyc + body_mem
-    tail_step = elf_info["tail_cyc"] + wrapper_cyc + tail_mem
+    head_step = elf_info["head_cyc"] + elf_info.get("head_wrapper_cyc", 8) + head_mem
+    body_step = elf_info["body_cyc"] + elf_info.get("body_wrapper_cyc", 8) + body_mem
+    tail_step = elf_info["tail_cyc"] + elf_info.get("tail_wrapper_cyc", 16) + tail_mem
     core_step_cyc = max(head_step, body_step, tail_step)
 
     # Wavefront cascade fill/drain penalty per pass when `cas_get()` precedes the MAC loop:
@@ -909,6 +952,33 @@ def _worker_emulate_one(args):
         res = simulate_qsa_fa_op(name, cfg, info, pdi_kb, hw)
     else:
         raise ValueError(kind)
+
+    # Attach real compiled MLIR inter-tile routing topology (switchboxes, circuit/multicast/West-Turn/packet)
+    mlir_p = elf_dir / "mlirs" / f"{name}.mlir"
+    if mlir_p.exists():
+        rt = parse_mlir_dataflow(mlir_p).routing
+        res["routing"] = dict(
+            n_switchboxes=rt.n_switchboxes,
+            n_circuit_edges_total=rt.n_circuit_edges_total,
+            n_multicast_forks=rt.n_multicast_forks,
+            n_cross_col_hops=rt.n_cross_col_hops,
+            n_data_plane_packet_rules=rt.n_data_plane_packet_rules,
+            n_ctrl_overlay_packet_rules=rt.n_ctrl_overlay_packet_rules,
+            hw_pad_bds=rt.hw_pad_bds,
+            has_load_pdi=rt.has_load_pdi,
+        )
+
+    # Attach exact PDI CDO payload breakdown (cdo_elfs PM vs cdo_init SB/DMA vs cdo_enable)
+    cdo_dir = elf_dir / "elf.prj" / f"cdo_{name}"
+    if cdo_dir.exists():
+        c_elfs = cdo_dir / f"{name}_aie_cdo_elfs.bin"
+        c_init = cdo_dir / f"{name}_aie_cdo_init.bin"
+        c_en = cdo_dir / f"{name}_aie_cdo_enable.bin"
+        res["pdi_cdo_kb"] = dict(
+            elfs_kb=round(c_elfs.stat().st_size / 1024.0, 2) if c_elfs.exists() else 0.0,
+            init_kb=round(c_init.stat().st_size / 1024.0, 2) if c_init.exists() else 0.0,
+            enable_kb=round(c_en.stat().st_size / 1024.0, 2) if c_en.exists() else 0.0,
+        )
     return name, res
 
 

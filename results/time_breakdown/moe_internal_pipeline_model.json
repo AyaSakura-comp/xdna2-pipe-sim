@@ -1,0 +1,2158 @@
+{
+  "validation": {
+    "moe_gu_40l_silicon_ms": 209.13,
+    "moe_gu_40l_sim_ms": 213.24,
+    "moe_gu_err_pct": 1.96,
+    "moe_dn_40l_silicon_ms": 105.36,
+    "moe_dn_40l_sim_ms": 106.64,
+    "moe_dn_err_pct": 1.22
+  },
+  "sims": {
+    "moe_gu_256": {
+      "op_name": "moe_gu_256",
+      "cfg": {
+        "NC": 256,
+        "NW": 32,
+        "KB": 32,
+        "CH": 8,
+        "YS": 2,
+        "FUSE_SWIGLU": 1,
+        "HW_PAD_HALF": 1
+      },
+      "routing_summary": {
+        "n_switchboxes": 48,
+        "n_circuit_edges_sb": 228,
+        "n_circuit_edges_shim_mux": 18,
+        "n_circuit_edges_total": 246,
+        "n_multicast_forks": 24,
+        "multicast_forks": [
+          {
+            "tile": [
+              0,
+              2
+            ],
+            "src": "South:1",
+            "dsts": [
+              "DMA:1",
+              "North:5"
+            ]
+          },
+          {
+            "tile": [
+              0,
+              3
+            ],
+            "src": "South:5",
+            "dsts": [
+              "DMA:1",
+              "North:0"
+            ]
+          },
+          {
+            "tile": [
+              0,
+              4
+            ],
+            "src": "South:0",
+            "dsts": [
+              "DMA:1",
+              "North:0"
+            ]
+          },
+          {
+            "tile": [
+              1,
+              2
+            ],
+            "src": "South:1",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              1,
+              3
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              1,
+              4
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:5"
+            ]
+          },
+          {
+            "tile": [
+              2,
+              2
+            ],
+            "src": "South:1",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              2,
+              3
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              2,
+              4
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:2"
+            ]
+          },
+          {
+            "tile": [
+              3,
+              2
+            ],
+            "src": "South:1",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              3,
+              3
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              3,
+              4
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:2"
+            ]
+          },
+          {
+            "tile": [
+              4,
+              2
+            ],
+            "src": "South:1",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              4,
+              3
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              4,
+              4
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:2"
+            ]
+          },
+          {
+            "tile": [
+              5,
+              2
+            ],
+            "src": "South:1",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              5,
+              3
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              5,
+              4
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:2"
+            ]
+          },
+          {
+            "tile": [
+              6,
+              2
+            ],
+            "src": "South:1",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              6,
+              3
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              6,
+              4
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              7,
+              2
+            ],
+            "src": "South:1",
+            "dsts": [
+              "DMA:1",
+              "North:4"
+            ]
+          },
+          {
+            "tile": [
+              7,
+              3
+            ],
+            "src": "South:4",
+            "dsts": [
+              "DMA:1",
+              "North:5"
+            ]
+          },
+          {
+            "tile": [
+              7,
+              4
+            ],
+            "src": "South:5",
+            "dsts": [
+              "DMA:1",
+              "North:4"
+            ]
+          }
+        ],
+        "n_cross_col_hops": 4,
+        "cross_col_hops": [
+          {
+            "tile": [
+              6,
+              3
+            ],
+            "src": "East:0",
+            "dst": "South:1"
+          },
+          {
+            "tile": [
+              6,
+              3
+            ],
+            "src": "East:1",
+            "dst": "South:2"
+          },
+          {
+            "tile": [
+              7,
+              3
+            ],
+            "src": "North:0",
+            "dst": "West:0"
+          },
+          {
+            "tile": [
+              7,
+              3
+            ],
+            "src": "North:3",
+            "dst": "West:1"
+          }
+        ],
+        "n_packet_rules_total": 8,
+        "n_data_plane_packet_rules": 0,
+        "n_ctrl_overlay_packet_rules": 8,
+        "packet_rules_sample": [
+          {
+            "tile": [
+              0,
+              0
+            ],
+            "slave_port": "TileControl:0",
+            "is_ctrl_pkt_overlay": true,
+            "rules": [
+              {
+                "mask": 31,
+                "pkt_id": 15,
+                "amsel": "%0"
+              }
+            ],
+            "amsels": [
+              {
+                "var": "%0",
+                "arbiter": 5,
+                "msel": 3
+              }
+            ],
+            "mastersets": [
+              {
+                "port": "South:0",
+                "amsel": "%0",
+                "keep_hdr": true
+              }
+            ]
+          },
+          {
+            "tile": [
+              1,
+              0
+            ],
+            "slave_port": "TileControl:0",
+            "is_ctrl_pkt_overlay": true,
+            "rules": [
+              {
+                "mask": 31,
+                "pkt_id": 15,
+                "amsel": "%0"
+              }
+            ],
+            "amsels": [
+              {
+                "var": "%0",
+                "arbiter": 5,
+                "msel": 3
+              }
+            ],
+            "mastersets": [
+              {
+                "port": "South:0",
+                "amsel": "%0",
+                "keep_hdr": true
+              }
+            ]
+          }
+        ],
+        "n_locks": 224,
+        "hw_pad_bds": 64,
+        "has_load_pdi": true,
+        "shim_bds": [
+          {
+            "col": 0,
+            "dir": "MM2S",
+            "sym": "a3_0_shim_alloc",
+            "len_bytes": 1179648
+          },
+          {
+            "col": 0,
+            "dir": "MM2S",
+            "sym": "w3_0_shim_alloc",
+            "len_bytes": 35651584
+          },
+          {
+            "col": 1,
+            "dir": "MM2S",
+            "sym": "a3_1_shim_alloc",
+            "len_bytes": 1179648
+          },
+          {
+            "col": 1,
+            "dir": "MM2S",
+            "sym": "w3_1_shim_alloc",
+            "len_bytes": 35651584
+          },
+          {
+            "col": 2,
+            "dir": "MM2S",
+            "sym": "a3_2_shim_alloc",
+            "len_bytes": 1179648
+          },
+          {
+            "col": 2,
+            "dir": "MM2S",
+            "sym": "w3_2_shim_alloc",
+            "len_bytes": 35651584
+          },
+          {
+            "col": 3,
+            "dir": "MM2S",
+            "sym": "a3_3_shim_alloc",
+            "len_bytes": 1179648
+          },
+          {
+            "col": 3,
+            "dir": "MM2S",
+            "sym": "w3_3_shim_alloc",
+            "len_bytes": 35651584
+          },
+          {
+            "col": 4,
+            "dir": "MM2S",
+            "sym": "a3_4_shim_alloc",
+            "len_bytes": 1179648
+          },
+          {
+            "col": 4,
+            "dir": "MM2S",
+            "sym": "w3_4_shim_alloc",
+            "len_bytes": 35651584
+          },
+          {
+            "col": 5,
+            "dir": "MM2S",
+            "sym": "a3_5_shim_alloc",
+            "len_bytes": 1179648
+          },
+          {
+            "col": 5,
+            "dir": "MM2S",
+            "sym": "w3_5_shim_alloc",
+            "len_bytes": 35651584
+          },
+          {
+            "col": 6,
+            "dir": "MM2S",
+            "sym": "a3_6_shim_alloc",
+            "len_bytes": 1179648
+          },
+          {
+            "col": 6,
+            "dir": "MM2S",
+            "sym": "w3_6_shim_alloc",
+            "len_bytes": 35651584
+          },
+          {
+            "col": 7,
+            "dir": "MM2S",
+            "sym": "a3_7_shim_alloc",
+            "len_bytes": 1179648
+          },
+          {
+            "col": 7,
+            "dir": "MM2S",
+            "sym": "w3_7_shim_alloc",
+            "len_bytes": 35651584
+          },
+          {
+            "col": 7,
+            "dir": "S2MM",
+            "sym": "y3_7_0_shim_alloc",
+            "len_bytes": 2097152
+          },
+          {
+            "col": 6,
+            "dir": "S2MM",
+            "sym": "y3_7_1_shim_alloc",
+            "len_bytes": 2097152
+          }
+        ]
+      },
+      "elf_summary": {
+        "HEAD": {
+          "tile": "0_2",
+          "fn": "moe_w4_mac_h",
+          "fn_self_cyc": 271,
+          "callee_cyc": 0,
+          "callees": [],
+          "fn_active_cyc": 271,
+          "wrapper_cyc": 8,
+          "total_core_cyc": 279,
+          "vmac_cyc": 128,
+          "load_cyc": 235,
+          "dual_load_cyc": 21,
+          "store_cyc": 0,
+          "nop_cyc": 2,
+          "zloop_trip": 7,
+          "zloop_ii": 30,
+          "zloop_vmac_per_iter": 16,
+          "zloop_nop_per_iter": 0,
+          "n_scd_ops": 0,
+          "n_mcd_ops": 16,
+          "n_sp_spill_ops": 0,
+          "l1_banks": {
+            "_sp_start_value_DM_stack": [
+              0
+            ],
+            "w1_0_0_cons_buff_0": [
+              0,
+              1
+            ],
+            "w1_0_0_cons_buff_1": [
+              2,
+              3
+            ],
+            "a1_0_0_cons_buff_0": [
+              4,
+              5
+            ],
+            "a1_0_0_cons_buff_1": [
+              6,
+              7
+            ]
+          },
+          "a_w_bank_conflict": false,
+          "w_pingpong_bank_conflict": false,
+          "w0_y0_bank_overlap": false
+        },
+        "BODY": {
+          "tile": "1_2",
+          "fn": "moe_w4_mac",
+          "fn_self_cyc": 278,
+          "callee_cyc": 0,
+          "callees": [],
+          "fn_active_cyc": 278,
+          "wrapper_cyc": 8,
+          "total_core_cyc": 286,
+          "vmac_cyc": 128,
+          "load_cyc": 227,
+          "dual_load_cyc": 21,
+          "store_cyc": 0,
+          "nop_cyc": 2,
+          "zloop_trip": 7,
+          "zloop_ii": 30,
+          "zloop_vmac_per_iter": 16,
+          "zloop_nop_per_iter": 0,
+          "n_scd_ops": 16,
+          "n_mcd_ops": 16,
+          "n_sp_spill_ops": 0,
+          "l1_banks": {
+            "_sp_start_value_DM_stack": [
+              0
+            ],
+            "w1_1_0_cons_buff_0": [
+              0,
+              1
+            ],
+            "w1_1_0_cons_buff_1": [
+              2,
+              3
+            ],
+            "a1_1_0_cons_buff_0": [
+              4,
+              5
+            ],
+            "a1_1_0_cons_buff_1": [
+              6,
+              7
+            ]
+          },
+          "a_w_bank_conflict": false,
+          "w_pingpong_bank_conflict": false,
+          "w0_y0_bank_overlap": false
+        },
+        "TAIL": {
+          "tile": "7_2",
+          "fn": "moe_w4_mac_t",
+          "fn_self_cyc": 329,
+          "callee_cyc": 396,
+          "callees": [
+            {
+              "name": "_ZL14fused_swiglu64N3aie5accumIu10__accfloatLj64EEES1_",
+              "cyc": 198,
+              "vmac": 5
+            },
+            {
+              "name": "_ZL14fused_swiglu64N3aie5accumIu10__accfloatLj64EEES1_",
+              "cyc": 198,
+              "vmac": 5
+            }
+          ],
+          "fn_active_cyc": 725,
+          "wrapper_cyc": 16,
+          "total_core_cyc": 741,
+          "vmac_cyc": 138,
+          "load_cyc": 240,
+          "dual_load_cyc": 21,
+          "store_cyc": 45,
+          "nop_cyc": 83,
+          "zloop_trip": 7,
+          "zloop_ii": 30,
+          "zloop_vmac_per_iter": 16,
+          "zloop_nop_per_iter": 0,
+          "n_scd_ops": 16,
+          "n_mcd_ops": 0,
+          "n_sp_spill_ops": 24,
+          "l1_banks": {
+            "_sp_start_value_DM_stack": [
+              0
+            ],
+            "w1_7_0_cons_buff_0": [
+              0
+            ],
+            "y1_7_0_0_buff_0": [
+              0,
+              1
+            ],
+            "w1_7_0_cons_buff_1": [
+              2
+            ],
+            "y1_7_0_0_buff_1": [
+              2,
+              3
+            ],
+            "a1_7_0_cons_buff_0": [
+              4,
+              5
+            ],
+            "a1_7_0_cons_buff_1": [
+              6,
+              7
+            ]
+          },
+          "a_w_bank_conflict": false,
+          "w_pingpong_bank_conflict": false,
+          "w0_y0_bank_overlap": true
+        }
+      },
+      "steady_state": {
+        "cyc_per_iter": 1157.7,
+        "ddr_cyc_per_iter": 1157.7,
+        "w_mcast_cyc_per_iter": 544.0,
+        "tail_core_active_cyc": 741,
+        "tail_core_active_pct": 64.0,
+        "tail_core_w_lock_stall_pct": 0.0,
+        "tail_core_cas_stall_pct": 36.0,
+        "head_core_active_pct": 24.1,
+        "head_core_w_lock_stall_pct": 75.9,
+        "fill_cyc": 5588.6,
+        "drain_cyc": 151.0,
+        "total_cycles_8192": 9489948.0,
+        "sim_array_ms": 5.331,
+        "ddr_read_mb": 294.65,
+        "ddr_write_mb": 8.39,
+        "ach_ddr_read_gbs": 55.27,
+        "real_ai_ops_per_byte": 56.7,
+        "hw_ridge_ops_per_byte": 1054.7,
+        "ridge_ratio": 18.6
+      },
+      "stages_per_iter": [
+        {
+          "stage": "1. Host DDR <-> IF 匯流排 (55.3 GB/s)",
+          "cycles": 1157.7,
+          "bytes_per_iter": 35968,
+          "bw": "55.3 GB/s R / 64 GB/s RW"
+        },
+        {
+          "stage": "2. Core TAIL VLIW (+2×SwiGLU / Wrap)",
+          "cycles": 741.0,
+          "bytes_per_iter": 0,
+          "bw": "self=329+callee=396+w=16c"
+        },
+        {
+          "stage": "3. Shim -> MemTile Link (64b/col)",
+          "cycles": 544.0,
+          "bytes_per_iter": 4352,
+          "bw": "8 B/cyc/col (14.2 GB/s/col)"
+        },
+        {
+          "stage": "4. MemTile -> Core W 廣播樹 (64b/col)",
+          "cycles": 544.0,
+          "bytes_per_iter": 4352,
+          "bw": "8 B/cyc/col (Circuit Multicast)"
+        },
+        {
+          "stage": "5. Core HEAD/BODY VLIW + Lock Wrapper",
+          "cycles": 286.0,
+          "bytes_per_iter": 0,
+          "bw": "Peano II=30 (真實 ELF)"
+        },
+        {
+          "stage": "6. 理想硬體 MAC 引擎 (512 MAC/cyc)",
+          "cycles": 128.0,
+          "bytes_per_iter": 0,
+          "bw": "512 MAC/cyc/core (58.3 TOPS)"
+        },
+        {
+          "stage": "7. Y 回寫 + Col7→6 西轉 (64b)",
+          "cycles": 64.0,
+          "bytes_per_iter": 512,
+          "bw": "8 B/cyc × 2 Shims"
+        },
+        {
+          "stage": "8. A 啟動資料 (MemTile HW Zero-Pad)",
+          "cycles": 9.0,
+          "bytes_per_iter": 72,
+          "bw": "4 條獨立北向 Circuit Link"
+        },
+        {
+          "stage": "9. 512b 水平 Cascade 累加匯流排",
+          "cycles": 16.0,
+          "bytes_per_iter": 1024,
+          "bw": "64 B/cyc (512-bit FIFO)"
+        },
+        {
+          "stage": "10. TileControl Packet Overlay (TCT)",
+          "cycles": 0.1,
+          "bytes_per_iter": 4,
+          "bw": "Packet ID=15 (僅結束回報)"
+        }
+      ],
+      "trace_spans": [
+        {
+          "iter": 0,
+          "track": "DDR_IF_55GBs",
+          "label": "W[0] DDR 8×4352B",
+          "start": 3236.5808318264017,
+          "end": 4357.240506329114
+        },
+        {
+          "iter": 0,
+          "track": "SHIM_TO_MT",
+          "label": "Shim→MT W[0]",
+          "start": 3248.5808318264017,
+          "end": 4364.240506329114
+        },
+        {
+          "iter": 0,
+          "track": "MT_W_MCAST",
+          "label": "W Multicast[0]",
+          "start": 4368.240506329114,
+          "end": 4931.240506329114
+        },
+        {
+          "iter": 0,
+          "track": "CORE_HEAD",
+          "label": "H[0]",
+          "start": 4935.240506329114,
+          "end": 5214.240506329114
+        },
+        {
+          "iter": 0,
+          "track": "CASCADE_512B",
+          "label": "Cas0→7[0]",
+          "start": 5198.240506329114,
+          "end": 7244.240506329114
+        },
+        {
+          "iter": 0,
+          "track": "CORE_BODY",
+          "label": "B1[0]",
+          "start": 5218.240506329114,
+          "end": 5504.240506329114
+        },
+        {
+          "iter": 0,
+          "track": "CORE_TAIL",
+          "label": "T[0]+SwiGLU",
+          "start": 6958.240506329114,
+          "end": 7699.240506329114
+        },
+        {
+          "iter": 0,
+          "track": "Y_DRAIN_WEST",
+          "label": "Y[0]",
+          "start": 7703.240506329114,
+          "end": 7794.240506329114
+        },
+        {
+          "iter": 1,
+          "track": "DDR_IF_55GBs",
+          "label": "W[1] DDR 8×4352B",
+          "start": 4357.240506329114,
+          "end": 5514.980831826402
+        },
+        {
+          "iter": 1,
+          "track": "SHIM_TO_MT",
+          "label": "Shim→MT W[1]",
+          "start": 4369.240506329114,
+          "end": 5521.980831826402
+        },
+        {
+          "iter": 1,
+          "track": "MT_W_MCAST",
+          "label": "W Multicast[1]",
+          "start": 5525.980831826402,
+          "end": 6088.980831826402
+        },
+        {
+          "iter": 1,
+          "track": "CORE_HEAD",
+          "label": "H[1]",
+          "start": 6092.980831826402,
+          "end": 6371.980831826402
+        },
+        {
+          "iter": 1,
+          "track": "CASCADE_512B",
+          "label": "Cas0→7[1]",
+          "start": 6355.980831826402,
+          "end": 8401.980831826402
+        },
+        {
+          "iter": 1,
+          "track": "CORE_BODY",
+          "label": "B1[1]",
+          "start": 6375.980831826402,
+          "end": 6661.980831826402
+        },
+        {
+          "iter": 1,
+          "track": "CORE_TAIL",
+          "label": "T[1]+SwiGLU",
+          "start": 8115.980831826402,
+          "end": 8856.980831826402
+        },
+        {
+          "iter": 1,
+          "track": "Y_DRAIN_WEST",
+          "label": "Y[1]",
+          "start": 8860.980831826402,
+          "end": 8951.980831826402
+        },
+        {
+          "iter": 2,
+          "track": "DDR_IF_55GBs",
+          "label": "W[2] DDR 8×4352B",
+          "start": 5514.980831826402,
+          "end": 6672.72115732369
+        },
+        {
+          "iter": 2,
+          "track": "SHIM_TO_MT",
+          "label": "Shim→MT W[2]",
+          "start": 5526.980831826402,
+          "end": 6679.72115732369
+        },
+        {
+          "iter": 2,
+          "track": "MT_W_MCAST",
+          "label": "W Multicast[2]",
+          "start": 6683.72115732369,
+          "end": 7246.72115732369
+        },
+        {
+          "iter": 2,
+          "track": "CORE_HEAD",
+          "label": "H[2]",
+          "start": 7250.72115732369,
+          "end": 7529.72115732369
+        },
+        {
+          "iter": 2,
+          "track": "CASCADE_512B",
+          "label": "Cas0→7[2]",
+          "start": 7513.72115732369,
+          "end": 9559.72115732369
+        },
+        {
+          "iter": 2,
+          "track": "CORE_BODY",
+          "label": "B1[2]",
+          "start": 7533.72115732369,
+          "end": 7819.72115732369
+        },
+        {
+          "iter": 2,
+          "track": "CORE_TAIL",
+          "label": "T[2]+SwiGLU",
+          "start": 9273.72115732369,
+          "end": 10014.72115732369
+        },
+        {
+          "iter": 2,
+          "track": "Y_DRAIN_WEST",
+          "label": "Y[2]",
+          "start": 10018.72115732369,
+          "end": 10109.72115732369
+        },
+        {
+          "iter": 3,
+          "track": "DDR_IF_55GBs",
+          "label": "W[3] DDR 8×4352B",
+          "start": 6672.72115732369,
+          "end": 7830.461482820978
+        },
+        {
+          "iter": 3,
+          "track": "SHIM_TO_MT",
+          "label": "Shim→MT W[3]",
+          "start": 6684.72115732369,
+          "end": 7837.461482820978
+        },
+        {
+          "iter": 3,
+          "track": "MT_W_MCAST",
+          "label": "W Multicast[3]",
+          "start": 7841.461482820978,
+          "end": 8404.461482820978
+        },
+        {
+          "iter": 3,
+          "track": "CORE_HEAD",
+          "label": "H[3]",
+          "start": 8408.461482820978,
+          "end": 8687.461482820978
+        },
+        {
+          "iter": 3,
+          "track": "CASCADE_512B",
+          "label": "Cas0→7[3]",
+          "start": 8671.461482820978,
+          "end": 10717.461482820978
+        },
+        {
+          "iter": 3,
+          "track": "CORE_BODY",
+          "label": "B1[3]",
+          "start": 8691.461482820978,
+          "end": 8977.461482820978
+        },
+        {
+          "iter": 3,
+          "track": "CORE_TAIL",
+          "label": "T[3]+SwiGLU",
+          "start": 10431.461482820978,
+          "end": 11172.461482820978
+        },
+        {
+          "iter": 3,
+          "track": "Y_DRAIN_WEST",
+          "label": "Y[3]",
+          "start": 11176.461482820978,
+          "end": 11267.461482820978
+        },
+        {
+          "iter": 4,
+          "track": "DDR_IF_55GBs",
+          "label": "W[4] DDR 8×4352B",
+          "start": 7830.461482820978,
+          "end": 8988.201808318265
+        },
+        {
+          "iter": 4,
+          "track": "SHIM_TO_MT",
+          "label": "Shim→MT W[4]",
+          "start": 7842.461482820978,
+          "end": 8995.201808318265
+        },
+        {
+          "iter": 4,
+          "track": "MT_W_MCAST",
+          "label": "W Multicast[4]",
+          "start": 8999.201808318265,
+          "end": 9562.201808318265
+        },
+        {
+          "iter": 4,
+          "track": "CORE_HEAD",
+          "label": "H[4]",
+          "start": 9566.201808318265,
+          "end": 9845.201808318265
+        },
+        {
+          "iter": 4,
+          "track": "CASCADE_512B",
+          "label": "Cas0→7[4]",
+          "start": 9829.201808318265,
+          "end": 11875.201808318265
+        },
+        {
+          "iter": 4,
+          "track": "CORE_BODY",
+          "label": "B1[4]",
+          "start": 9849.201808318265,
+          "end": 10135.201808318265
+        },
+        {
+          "iter": 4,
+          "track": "CORE_TAIL",
+          "label": "T[4]+SwiGLU",
+          "start": 11589.201808318265,
+          "end": 12330.201808318265
+        },
+        {
+          "iter": 4,
+          "track": "Y_DRAIN_WEST",
+          "label": "Y[4]",
+          "start": 12334.201808318265,
+          "end": 12425.201808318265
+        }
+      ]
+    },
+    "moe_dn_256": {
+      "op_name": "moe_dn_256",
+      "cfg": {
+        "NC": 256,
+        "NW": 32,
+        "KB": 16,
+        "CH": 4,
+        "YS": 1,
+        "FUSE_SWIGLU": 0,
+        "HW_PAD_HALF": 1
+      },
+      "routing_summary": {
+        "n_switchboxes": 48,
+        "n_circuit_edges_sb": 240,
+        "n_circuit_edges_shim_mux": 18,
+        "n_circuit_edges_total": 258,
+        "n_multicast_forks": 24,
+        "multicast_forks": [
+          {
+            "tile": [
+              0,
+              2
+            ],
+            "src": "South:1",
+            "dsts": [
+              "DMA:1",
+              "North:5"
+            ]
+          },
+          {
+            "tile": [
+              0,
+              3
+            ],
+            "src": "South:5",
+            "dsts": [
+              "DMA:1",
+              "North:0"
+            ]
+          },
+          {
+            "tile": [
+              0,
+              4
+            ],
+            "src": "South:0",
+            "dsts": [
+              "DMA:1",
+              "North:0"
+            ]
+          },
+          {
+            "tile": [
+              1,
+              2
+            ],
+            "src": "South:1",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              1,
+              3
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              1,
+              4
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:5"
+            ]
+          },
+          {
+            "tile": [
+              2,
+              2
+            ],
+            "src": "South:1",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              2,
+              3
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              2,
+              4
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:2"
+            ]
+          },
+          {
+            "tile": [
+              3,
+              2
+            ],
+            "src": "South:1",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              3,
+              3
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              3,
+              4
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:2"
+            ]
+          },
+          {
+            "tile": [
+              4,
+              2
+            ],
+            "src": "South:1",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              4,
+              3
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              4,
+              4
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:2"
+            ]
+          },
+          {
+            "tile": [
+              5,
+              2
+            ],
+            "src": "South:1",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              5,
+              3
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              5,
+              4
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:2"
+            ]
+          },
+          {
+            "tile": [
+              6,
+              2
+            ],
+            "src": "South:1",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              6,
+              3
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              6,
+              4
+            ],
+            "src": "South:3",
+            "dsts": [
+              "DMA:1",
+              "North:3"
+            ]
+          },
+          {
+            "tile": [
+              7,
+              2
+            ],
+            "src": "South:1",
+            "dsts": [
+              "DMA:1",
+              "North:4"
+            ]
+          },
+          {
+            "tile": [
+              7,
+              3
+            ],
+            "src": "South:4",
+            "dsts": [
+              "DMA:1",
+              "North:5"
+            ]
+          },
+          {
+            "tile": [
+              7,
+              4
+            ],
+            "src": "South:5",
+            "dsts": [
+              "DMA:1",
+              "North:4"
+            ]
+          }
+        ],
+        "n_cross_col_hops": 0,
+        "cross_col_hops": [],
+        "n_packet_rules_total": 8,
+        "n_data_plane_packet_rules": 0,
+        "n_ctrl_overlay_packet_rules": 8,
+        "packet_rules_sample": [
+          {
+            "tile": [
+              0,
+              0
+            ],
+            "slave_port": "TileControl:0",
+            "is_ctrl_pkt_overlay": true,
+            "rules": [
+              {
+                "mask": 31,
+                "pkt_id": 15,
+                "amsel": "%0"
+              }
+            ],
+            "amsels": [
+              {
+                "var": "%0",
+                "arbiter": 5,
+                "msel": 3
+              }
+            ],
+            "mastersets": [
+              {
+                "port": "South:0",
+                "amsel": "%0",
+                "keep_hdr": true
+              }
+            ]
+          },
+          {
+            "tile": [
+              1,
+              0
+            ],
+            "slave_port": "TileControl:0",
+            "is_ctrl_pkt_overlay": true,
+            "rules": [
+              {
+                "mask": 31,
+                "pkt_id": 15,
+                "amsel": "%0"
+              }
+            ],
+            "amsels": [
+              {
+                "var": "%0",
+                "arbiter": 5,
+                "msel": 3
+              }
+            ],
+            "mastersets": [
+              {
+                "port": "South:0",
+                "amsel": "%0",
+                "keep_hdr": true
+              }
+            ]
+          }
+        ],
+        "n_locks": 240,
+        "hw_pad_bds": 64,
+        "has_load_pdi": true,
+        "shim_bds": [
+          {
+            "col": 0,
+            "dir": "MM2S",
+            "sym": "a3_0_shim_alloc",
+            "len_bytes": 589824
+          },
+          {
+            "col": 0,
+            "dir": "MM2S",
+            "sym": "w3_0_shim_alloc",
+            "len_bytes": 17825792
+          },
+          {
+            "col": 1,
+            "dir": "MM2S",
+            "sym": "a3_1_shim_alloc",
+            "len_bytes": 589824
+          },
+          {
+            "col": 1,
+            "dir": "MM2S",
+            "sym": "w3_1_shim_alloc",
+            "len_bytes": 17825792
+          },
+          {
+            "col": 2,
+            "dir": "MM2S",
+            "sym": "a3_2_shim_alloc",
+            "len_bytes": 589824
+          },
+          {
+            "col": 2,
+            "dir": "MM2S",
+            "sym": "w3_2_shim_alloc",
+            "len_bytes": 17825792
+          },
+          {
+            "col": 3,
+            "dir": "MM2S",
+            "sym": "a3_3_shim_alloc",
+            "len_bytes": 589824
+          },
+          {
+            "col": 3,
+            "dir": "MM2S",
+            "sym": "w3_3_shim_alloc",
+            "len_bytes": 17825792
+          },
+          {
+            "col": 4,
+            "dir": "MM2S",
+            "sym": "a3_4_shim_alloc",
+            "len_bytes": 589824
+          },
+          {
+            "col": 4,
+            "dir": "MM2S",
+            "sym": "w3_4_shim_alloc",
+            "len_bytes": 17825792
+          },
+          {
+            "col": 5,
+            "dir": "MM2S",
+            "sym": "a3_5_shim_alloc",
+            "len_bytes": 589824
+          },
+          {
+            "col": 5,
+            "dir": "MM2S",
+            "sym": "w3_5_shim_alloc",
+            "len_bytes": 17825792
+          },
+          {
+            "col": 6,
+            "dir": "MM2S",
+            "sym": "a3_6_shim_alloc",
+            "len_bytes": 589824
+          },
+          {
+            "col": 6,
+            "dir": "MM2S",
+            "sym": "w3_6_shim_alloc",
+            "len_bytes": 17825792
+          },
+          {
+            "col": 7,
+            "dir": "MM2S",
+            "sym": "a3_7_shim_alloc",
+            "len_bytes": 589824
+          },
+          {
+            "col": 7,
+            "dir": "MM2S",
+            "sym": "w3_7_shim_alloc",
+            "len_bytes": 17825792
+          },
+          {
+            "col": 3,
+            "dir": "S2MM",
+            "sym": "y3_3_0_shim_alloc",
+            "len_bytes": 8388608
+          },
+          {
+            "col": 7,
+            "dir": "S2MM",
+            "sym": "y3_7_0_shim_alloc",
+            "len_bytes": 8388608
+          }
+        ]
+      },
+      "elf_summary": {
+        "HEAD": {
+          "tile": "0_2",
+          "fn": "moe_w4_mac_h",
+          "fn_self_cyc": 151,
+          "callee_cyc": 0,
+          "callees": [],
+          "fn_active_cyc": 151,
+          "wrapper_cyc": 8,
+          "total_core_cyc": 159,
+          "vmac_cyc": 64,
+          "load_cyc": 119,
+          "dual_load_cyc": 9,
+          "store_cyc": 0,
+          "nop_cyc": 2,
+          "zloop_trip": 3,
+          "zloop_ii": 30,
+          "zloop_vmac_per_iter": 16,
+          "zloop_nop_per_iter": 0,
+          "n_scd_ops": 0,
+          "n_mcd_ops": 16,
+          "n_sp_spill_ops": 0,
+          "l1_banks": {
+            "_sp_start_value_DM_stack": [
+              0
+            ],
+            "w1_0_0_cons_buff_0": [
+              0,
+              1
+            ],
+            "w1_0_0_cons_buff_1": [
+              2,
+              3
+            ],
+            "a1_0_0_cons_buff_0": [
+              4,
+              5
+            ],
+            "a1_0_0_cons_buff_1": [
+              6,
+              7
+            ]
+          },
+          "a_w_bank_conflict": false,
+          "w_pingpong_bank_conflict": false,
+          "w0_y0_bank_overlap": false
+        },
+        "BODY": {
+          "tile": "1_2",
+          "fn": "moe_w4_mac",
+          "fn_self_cyc": 158,
+          "callee_cyc": 0,
+          "callees": [],
+          "fn_active_cyc": 158,
+          "wrapper_cyc": 8,
+          "total_core_cyc": 166,
+          "vmac_cyc": 64,
+          "load_cyc": 115,
+          "dual_load_cyc": 9,
+          "store_cyc": 0,
+          "nop_cyc": 2,
+          "zloop_trip": 3,
+          "zloop_ii": 30,
+          "zloop_vmac_per_iter": 16,
+          "zloop_nop_per_iter": 0,
+          "n_scd_ops": 16,
+          "n_mcd_ops": 16,
+          "n_sp_spill_ops": 0,
+          "l1_banks": {
+            "_sp_start_value_DM_stack": [
+              0
+            ],
+            "w1_1_0_cons_buff_0": [
+              0,
+              1
+            ],
+            "w1_1_0_cons_buff_1": [
+              2,
+              3
+            ],
+            "a1_1_0_cons_buff_0": [
+              4,
+              5
+            ],
+            "a1_1_0_cons_buff_1": [
+              6,
+              7
+            ]
+          },
+          "a_w_bank_conflict": false,
+          "w_pingpong_bank_conflict": false,
+          "w0_y0_bank_overlap": false
+        },
+        "TAIL": {
+          "tile": "7_2",
+          "fn": "moe_w4_mac_t",
+          "fn_self_cyc": 148,
+          "callee_cyc": 0,
+          "callees": [],
+          "fn_active_cyc": 148,
+          "wrapper_cyc": 16,
+          "total_core_cyc": 164,
+          "vmac_cyc": 64,
+          "load_cyc": 115,
+          "dual_load_cyc": 9,
+          "store_cyc": 4,
+          "nop_cyc": 4,
+          "zloop_trip": 3,
+          "zloop_ii": 30,
+          "zloop_vmac_per_iter": 16,
+          "zloop_nop_per_iter": 0,
+          "n_scd_ops": 16,
+          "n_mcd_ops": 0,
+          "n_sp_spill_ops": 0,
+          "l1_banks": {
+            "_sp_start_value_DM_stack": [
+              0
+            ],
+            "w1_7_0_cons_buff_0": [
+              0
+            ],
+            "y1_7_0_0_buff_0": [
+              0,
+              1
+            ],
+            "w1_7_0_cons_buff_1": [
+              2
+            ],
+            "y1_7_0_0_buff_1": [
+              2,
+              3
+            ],
+            "a1_7_0_cons_buff_0": [
+              4,
+              5
+            ],
+            "a1_7_0_cons_buff_1": [
+              6,
+              7
+            ]
+          },
+          "a_w_bank_conflict": false,
+          "w_pingpong_bank_conflict": false,
+          "w0_y0_bank_overlap": true
+        }
+      },
+      "steady_state": {
+        "cyc_per_iter": 578.9,
+        "ddr_cyc_per_iter": 578.9,
+        "w_mcast_cyc_per_iter": 272.0,
+        "tail_core_active_cyc": 164,
+        "tail_core_active_pct": 28.3,
+        "tail_core_w_lock_stall_pct": 0.0,
+        "tail_core_cas_stall_pct": 71.7,
+        "head_core_active_pct": 27.5,
+        "head_core_w_lock_stall_pct": 72.5,
+        "fill_cyc": 3331.3,
+        "drain_cyc": 211.0,
+        "total_cycles_8192": 4745647.0,
+        "sim_array_ms": 2.666,
+        "ddr_read_mb": 147.32,
+        "ddr_write_mb": 16.78,
+        "ach_ddr_read_gbs": 55.26,
+        "real_ai_ops_per_byte": 52.3,
+        "hw_ridge_ops_per_byte": 1054.7,
+        "ridge_ratio": 20.1
+      },
+      "stages_per_iter": [
+        {
+          "stage": "1. Host DDR <-> IF 匯流排 (55.3 GB/s)",
+          "cycles": 578.9,
+          "bytes_per_iter": 17984,
+          "bw": "55.3 GB/s R / 64 GB/s RW"
+        },
+        {
+          "stage": "2. Core TAIL VLIW (+2×SwiGLU / Wrap)",
+          "cycles": 164.0,
+          "bytes_per_iter": 0,
+          "bw": "self=148+callee=0+w=16c"
+        },
+        {
+          "stage": "3. Shim -> MemTile Link (64b/col)",
+          "cycles": 272.0,
+          "bytes_per_iter": 2176,
+          "bw": "8 B/cyc/col (14.2 GB/s/col)"
+        },
+        {
+          "stage": "4. MemTile -> Core W 廣播樹 (64b/col)",
+          "cycles": 272.0,
+          "bytes_per_iter": 2176,
+          "bw": "8 B/cyc/col (Circuit Multicast)"
+        },
+        {
+          "stage": "5. Core HEAD/BODY VLIW + Lock Wrapper",
+          "cycles": 166.0,
+          "bytes_per_iter": 0,
+          "bw": "Peano II=30 (真實 ELF)"
+        },
+        {
+          "stage": "6. 理想硬體 MAC 引擎 (512 MAC/cyc)",
+          "cycles": 64.0,
+          "bytes_per_iter": 0,
+          "bw": "512 MAC/cyc/core (58.3 TOPS)"
+        },
+        {
+          "stage": "7. Y 回寫 + Col7→6 西轉 (64b)",
+          "cycles": 128.0,
+          "bytes_per_iter": 1024,
+          "bw": "8 B/cyc × 2 Shims"
+        },
+        {
+          "stage": "8. A 啟動資料 (MemTile HW Zero-Pad)",
+          "cycles": 4.5,
+          "bytes_per_iter": 36,
+          "bw": "4 條獨立北向 Circuit Link"
+        },
+        {
+          "stage": "9. 512b 水平 Cascade 累加匯流排",
+          "cycles": 16.0,
+          "bytes_per_iter": 1024,
+          "bw": "64 B/cyc (512-bit FIFO)"
+        },
+        {
+          "stage": "10. TileControl Packet Overlay (TCT)",
+          "cycles": 0.1,
+          "bytes_per_iter": 4,
+          "bw": "Packet ID=15 (僅結束回報)"
+        }
+      ],
+      "trace_spans": [
+        {
+          "iter": 0,
+          "track": "DDR_IF_55GBs",
+          "label": "W[0] DDR 8×2176B",
+          "start": 2643.290415913201,
+          "end": 3203.620253164557
+        },
+        {
+          "iter": 0,
+          "track": "SHIM_TO_MT",
+          "label": "Shim→MT W[0]",
+          "start": 2655.290415913201,
+          "end": 3210.620253164557
+        },
+        {
+          "iter": 0,
+          "track": "MT_W_MCAST",
+          "label": "W Multicast[0]",
+          "start": 3214.620253164557,
+          "end": 3505.620253164557
+        },
+        {
+          "iter": 0,
+          "track": "CORE_HEAD",
+          "label": "H[0]",
+          "start": 3509.620253164557,
+          "end": 3668.620253164557
+        },
+        {
+          "iter": 0,
+          "track": "CASCADE_512B",
+          "label": "Cas0→3[0]",
+          "start": 3652.620253164557,
+          "end": 4178.620253164558
+        },
+        {
+          "iter": 0,
+          "track": "CORE_BODY",
+          "label": "B1[0]",
+          "start": 3672.620253164557,
+          "end": 3838.620253164557
+        },
+        {
+          "iter": 0,
+          "track": "CORE_TAIL",
+          "label": "T[0]",
+          "start": 4012.620253164557,
+          "end": 4176.620253164558
+        },
+        {
+          "iter": 0,
+          "track": "Y_DRAIN_WEST",
+          "label": "Y[0]",
+          "start": 4180.620253164558,
+          "end": 4331.620253164558
+        },
+        {
+          "iter": 1,
+          "track": "DDR_IF_55GBs",
+          "label": "W[1] DDR 8×2176B",
+          "start": 3203.620253164557,
+          "end": 3782.490415913201
+        },
+        {
+          "iter": 1,
+          "track": "SHIM_TO_MT",
+          "label": "Shim→MT W[1]",
+          "start": 3215.620253164557,
+          "end": 3789.490415913201
+        },
+        {
+          "iter": 1,
+          "track": "MT_W_MCAST",
+          "label": "W Multicast[1]",
+          "start": 3793.490415913201,
+          "end": 4084.490415913201
+        },
+        {
+          "iter": 1,
+          "track": "CORE_HEAD",
+          "label": "H[1]",
+          "start": 4088.490415913201,
+          "end": 4247.490415913201
+        },
+        {
+          "iter": 1,
+          "track": "CASCADE_512B",
+          "label": "Cas0→3[1]",
+          "start": 4231.490415913201,
+          "end": 4757.490415913201
+        },
+        {
+          "iter": 1,
+          "track": "CORE_BODY",
+          "label": "B1[1]",
+          "start": 4251.490415913201,
+          "end": 4417.490415913201
+        },
+        {
+          "iter": 1,
+          "track": "CORE_TAIL",
+          "label": "T[1]",
+          "start": 4591.490415913201,
+          "end": 4755.490415913201
+        },
+        {
+          "iter": 1,
+          "track": "Y_DRAIN_WEST",
+          "label": "Y[1]",
+          "start": 4759.490415913201,
+          "end": 4910.490415913201
+        },
+        {
+          "iter": 2,
+          "track": "DDR_IF_55GBs",
+          "label": "W[2] DDR 8×2176B",
+          "start": 3782.490415913201,
+          "end": 4361.360578661845
+        },
+        {
+          "iter": 2,
+          "track": "SHIM_TO_MT",
+          "label": "Shim→MT W[2]",
+          "start": 3794.490415913201,
+          "end": 4368.360578661845
+        },
+        {
+          "iter": 2,
+          "track": "MT_W_MCAST",
+          "label": "W Multicast[2]",
+          "start": 4372.360578661845,
+          "end": 4663.360578661845
+        },
+        {
+          "iter": 2,
+          "track": "CORE_HEAD",
+          "label": "H[2]",
+          "start": 4667.360578661845,
+          "end": 4826.360578661845
+        },
+        {
+          "iter": 2,
+          "track": "CASCADE_512B",
+          "label": "Cas0→3[2]",
+          "start": 4810.360578661845,
+          "end": 5336.360578661845
+        },
+        {
+          "iter": 2,
+          "track": "CORE_BODY",
+          "label": "B1[2]",
+          "start": 4830.360578661845,
+          "end": 4996.360578661845
+        },
+        {
+          "iter": 2,
+          "track": "CORE_TAIL",
+          "label": "T[2]",
+          "start": 5170.360578661845,
+          "end": 5334.360578661845
+        },
+        {
+          "iter": 2,
+          "track": "Y_DRAIN_WEST",
+          "label": "Y[2]",
+          "start": 5338.360578661845,
+          "end": 5489.360578661845
+        },
+        {
+          "iter": 3,
+          "track": "DDR_IF_55GBs",
+          "label": "W[3] DDR 8×2176B",
+          "start": 4361.360578661845,
+          "end": 4940.230741410488
+        },
+        {
+          "iter": 3,
+          "track": "SHIM_TO_MT",
+          "label": "Shim→MT W[3]",
+          "start": 4373.360578661845,
+          "end": 4947.230741410488
+        },
+        {
+          "iter": 3,
+          "track": "MT_W_MCAST",
+          "label": "W Multicast[3]",
+          "start": 4951.230741410488,
+          "end": 5242.230741410488
+        },
+        {
+          "iter": 3,
+          "track": "CORE_HEAD",
+          "label": "H[3]",
+          "start": 5246.230741410488,
+          "end": 5405.230741410488
+        },
+        {
+          "iter": 3,
+          "track": "CASCADE_512B",
+          "label": "Cas0→3[3]",
+          "start": 5389.230741410488,
+          "end": 5915.230741410488
+        },
+        {
+          "iter": 3,
+          "track": "CORE_BODY",
+          "label": "B1[3]",
+          "start": 5409.230741410488,
+          "end": 5575.230741410488
+        },
+        {
+          "iter": 3,
+          "track": "CORE_TAIL",
+          "label": "T[3]",
+          "start": 5749.230741410488,
+          "end": 5913.230741410488
+        },
+        {
+          "iter": 3,
+          "track": "Y_DRAIN_WEST",
+          "label": "Y[3]",
+          "start": 5917.230741410488,
+          "end": 6068.230741410488
+        },
+        {
+          "iter": 4,
+          "track": "DDR_IF_55GBs",
+          "label": "W[4] DDR 8×2176B",
+          "start": 4940.230741410488,
+          "end": 5519.1009041591315
+        },
+        {
+          "iter": 4,
+          "track": "SHIM_TO_MT",
+          "label": "Shim→MT W[4]",
+          "start": 4952.230741410488,
+          "end": 5526.1009041591315
+        },
+        {
+          "iter": 4,
+          "track": "MT_W_MCAST",
+          "label": "W Multicast[4]",
+          "start": 5530.1009041591315,
+          "end": 5821.1009041591315
+        },
+        {
+          "iter": 4,
+          "track": "CORE_HEAD",
+          "label": "H[4]",
+          "start": 5825.1009041591315,
+          "end": 5984.1009041591315
+        },
+        {
+          "iter": 4,
+          "track": "CASCADE_512B",
+          "label": "Cas0→3[4]",
+          "start": 5968.1009041591315,
+          "end": 6494.1009041591315
+        },
+        {
+          "iter": 4,
+          "track": "CORE_BODY",
+          "label": "B1[4]",
+          "start": 5988.1009041591315,
+          "end": 6154.1009041591315
+        },
+        {
+          "iter": 4,
+          "track": "CORE_TAIL",
+          "label": "T[4]",
+          "start": 6328.1009041591315,
+          "end": 6492.1009041591315
+        },
+        {
+          "iter": 4,
+          "track": "Y_DRAIN_WEST",
+          "label": "Y[4]",
+          "start": 6496.1009041591315,
+          "end": 6647.1009041591315
+        }
+      ]
+    }
+  },
+  "pdi_control_plane": {
+    "total_calls": 200,
+    "xrt_dispatch_ms": 17.06,
+    "pdi_handshake_reset_ms": 21.4,
+    "pdi_cdo_elfs_pm_ms": 37.03,
+    "pdi_cdo_init_sb_dma_ms": 14.22,
+    "pdi_cdo_enable_ms": 0.21,
+    "total_pdi_ms": 72.86,
+    "total_tax_ms": 89.92,
+    "per_op": [
+      {
+        "op": "moe_gu_256",
+        "calls": 40,
+        "pdi_kb": 111.8,
+        "elfs_kb": 78.0,
+        "init_kb": 40.1,
+        "en_kb": 0.65,
+        "xrt_ms": 3.41,
+        "reset_ms": 4.28,
+        "cdo_elfs_ms": 4.94,
+        "cdo_init_ms": 2.54,
+        "cdo_en_ms": 0.04,
+        "total_tax_ms": 15.2
+      },
+      {
+        "op": "moe_dn_256",
+        "calls": 40,
+        "pdi_kb": 111.9,
+        "elfs_kb": 76.3,
+        "init_kb": 42.1,
+        "en_kb": 0.65,
+        "xrt_ms": 3.41,
+        "reset_ms": 4.28,
+        "cdo_elfs_ms": 4.82,
+        "cdo_init_ms": 2.66,
+        "cdo_en_ms": 0.04,
+        "total_tax_ms": 15.21
+      },
+      {
+        "op": "gdn_qkv",
+        "calls": 30,
+        "pdi_kb": 121.2,
+        "elfs_kb": 83.3,
+        "init_kb": 45.1,
+        "en_kb": 0.65,
+        "xrt_ms": 2.56,
+        "reset_ms": 3.21,
+        "cdo_elfs_ms": 3.95,
+        "cdo_init_ms": 2.13,
+        "cdo_en_ms": 0.03,
+        "total_tax_ms": 11.88
+      },
+      {
+        "op": "qsa_qkv",
+        "calls": 10,
+        "pdi_kb": 119.0,
+        "elfs_kb": 80.2,
+        "init_kb": 46.1,
+        "en_kb": 0.65,
+        "xrt_ms": 0.85,
+        "reset_ms": 1.07,
+        "cdo_elfs_ms": 1.26,
+        "cdo_init_ms": 0.73,
+        "cdo_en_ms": 0.01,
+        "total_tax_ms": 3.92
+      },
+      {
+        "op": "attn_ssm_out1",
+        "calls": 40,
+        "pdi_kb": 121.7,
+        "elfs_kb": 86.5,
+        "init_kb": 42.1,
+        "en_kb": 0.65,
+        "xrt_ms": 3.41,
+        "reset_ms": 4.28,
+        "cdo_elfs_ms": 5.47,
+        "cdo_init_ms": 2.67,
+        "cdo_en_ms": 0.04,
+        "total_tax_ms": 15.87
+      },
+      {
+        "op": "gdn_wy",
+        "calls": 30,
+        "pdi_kb": 340.5,
+        "elfs_kb": 293.5,
+        "init_kb": 54.8,
+        "en_kb": 0.65,
+        "xrt_ms": 2.56,
+        "reset_ms": 3.21,
+        "cdo_elfs_ms": 14.43,
+        "cdo_init_ms": 2.69,
+        "cdo_en_ms": 0.03,
+        "total_tax_ms": 22.93
+      },
+      {
+        "op": "qsa_fa",
+        "calls": 10,
+        "pdi_kb": 177.6,
+        "elfs_kb": 134.8,
+        "init_kb": 50.6,
+        "en_kb": 0.65,
+        "xrt_ms": 0.85,
+        "reset_ms": 1.07,
+        "cdo_elfs_ms": 2.16,
+        "cdo_init_ms": 0.81,
+        "cdo_en_ms": 0.01,
+        "total_tax_ms": 4.91
+      }
+    ]
+  },
+  "counterfactuals": [
+    {
+      "name": "0. 現況基準 V6 (L=512, 55.3 GB/s)",
+      "circled_ms": 404.4,
+      "e2e_ms": 553.8,
+      "delta_ms": 0.0,
+      "note": "DDR 55.3 GB/s 100% 滿載 + 200次 PDI 重載"
+    },
+    {
+      "name": "A. 單獨優化 Core VLIW / SwiGLU",
+      "circled_ms": 404.4,
+      "e2e_ms": 553.8,
+      "delta_ms": 0.0,
+      "note": "L=512 零收益！DDR 1,158c 仍遠慢於 TAIL 741c"
+    },
+    {
+      "name": "B. 改 Stream/Packet Routing 頻寬加倍",
+      "circled_ms": 404.4,
+      "e2e_ms": 553.8,
+      "delta_ms": 0.0,
+      "note": "零收益！資料面已是 0 封包純電路交換，鏈路僅用 47%"
+    },
+    {
+      "name": "C. 消除 200 次 PDI 重載 (Super-Kernel)",
+      "circled_ms": 331.6,
+      "e2e_ms": 480.9,
+      "delta_ms": -72.9,
+      "note": "L=512 唯一不靠 DDR 頻寬就能立省的 72.9 ms!"
+    },
+    {
+      "name": "D. 權重複用 2× (L=1024 或 W4→W2)",
+      "circled_ms": 276.5,
+      "e2e_ms": 425.8,
+      "delta_ms": -128.0,
+      "note": "moe_dn 砍半，但 moe_gu 撞上 TAIL 2×SwiGLU 牆 (741c)!"
+    },
+    {
+      "name": "E. 2.2× 複用 + SwiGLU32 + 消 PDI",
+      "circled_ms": 164.8,
+      "e2e_ms": 314.2,
+      "delta_ms": -239.6,
+      "note": "砍掉無效 32 列 SwiGLU 才觸及 R2 Stream 牆 (544c)!"
+    }
+  ]
+}

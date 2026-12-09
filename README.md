@@ -37,6 +37,19 @@ Directly ingests real compiled Peano Core ELFs (`core_0_2`, `core_1_2`, `core_7_
   - Silicon `EventTime` (1 pair): **`230,682` (V4) → `137,451` (V5) → `106,440` cycles (V6, `2.17×` fewer cycles)**.
   - Standalone xclbin: **`1.357 → 0.492 ms`** (`2.76×`, `98.1%` of causal MemTile DMA roof); Full-ELF: **`1.967 → 0.945 ms`** (`2.08×`).
 
+### 4. Internal Inter-Tile Routing, Packet-Overlay, Control-Plane PDI & 40L Event Time Breakdown
+- **Lowered Switchbox & Packet-Routing Extraction (`mlir_parser.py`, `sim_moe_internal_pipeline.py`)**:
+  - Directly parses all **48 lowered `aie.switchbox`** + `aie.shim_mux` blocks, circuit-switched `aie.connect` edges (`246` on `moe_gu_256`, `258` on `moe_dn_256`), hardware multicast forks (`24` W-broadcast forks across 8 cols), cross-column East/West hops (`4` West-Turn hops `Col 7→6` on `moe_gu_256`), MemTile `const_pad_after=36` HW zero-padding BDs (`64`), `aiex.npu.load_pdi` runtime sequences, and `aie.packet_rules` / `aie.amsel` / `aie.masterset`.
+  - Confirms **0 data-plane packet-switched rules** on MoE/Dense streams (100% deterministic circuit-switched + hardware multicast + 512-bit cascade); packet switching is used **exclusively** for the 8 Shim `TileControl:0 → South:0` (`ID=15, amsel<5>(3)`, `{aie.is_ctrl_pkt_overlay}`) completion token overlays.
+- **Exact Inclusive ELF Call-Graph & Per-Column Stall Attribution (`qwen4_real_emulator.py`, `sim_moe_internal_pipeline.py`)**:
+  - Extracts real `main()` lock-wrapper strides (`8 cyc` HEAD/BODY, `16 cyc` TAIL) and follows static `jl` callees (capturing `2 × _ZL14fused_swiglu64 = +396 cyc` on `moe_gu_256` `TAIL core_7_2`, raising true TAIL active cycles to **`741 cyc`** — making **`R4_TAIL_FUSED_SWIGLU` (`741c`) the #2 bottleneck ahead of `R2_STREAM` (`544c`)** behind `R1_DDR` (`1,158c`)!).
+  - Models per-column independent MemTile L2 + W Multicast feeding the 8-col cascade wavefront (`+1.96%` `moe_gu` / `+1.22%` `moe_dn` vs real silicon), showing how Host DDR starvation manifests as **`75.9% W LOCK_STALL` on Col 0 (HEAD)** and propagates East as **`75.3% / 36.0% CASCADE_STALL` on Col 1–7 (BODY/TAIL)**.
+- **Control-Plane PDI CDO Breakdown (`89.92 ms` across 200 Full-ELF launches)**:
+  - Decomposes real `cdo_elfs.bin` (**`37.03 ms`**, 32-core 16 KiB PM over `595 MB/s` config bus), uC column reset handshake (`21.40 ms`), Host XRT dispatch (`17.06 ms`), `cdo_init.bin` (`14.22 ms`, 48 switchboxes/DMAs/locks), and `cdo_enable.bin` (`0.21 ms`).
+
+![MoE 8x6 Tile Routing & Control-Plane PDI Architecture](results/time_breakdown/moe_tile_routing_and_pdi_architecture.png)
+![MoE Cycle-Accurate Internal Pipeline & Bottleneck Sensitivity](results/time_breakdown/moe_cycle_accurate_pipeline_gantt.png)
+
 ---
 
 ## Calibrated Strix Halo XDNA2 (`AIE2P`) Physical Spec (`spec_db.py`, `qwen4_real_emulator.py`)
@@ -74,8 +87,11 @@ xdna2-pipe-sim/
 ├── plot_codesign_summary.py        # Co-design trajectory plotter
 ├── plot_qwen4_emulation_report.py  # Qwen4 emulation parity & sequence-scaling report plotter
 ├── plot_qwen4_v6_roofline.py       # 4-panel V4 -> V5 -> V6 -> Hardware Roofline closure plotter
+├── sim_moe_internal_pipeline.py    # Cycle-accurate 48-tile routing, multicast, cascade & PDI CDO simulator
+├── plot_moe_internal_pipeline.py   # 8x6 tile routing topology, PDI CDO breakdown & cycle-level Gantt plotter
+├── plot_v6_micro_gantt.py          # Real-timestamp 40-layer & 2-layer hardware-track Gantt plotter
 ├── kernels/                        # AIE2P C++ calibration & co-design candidate microkernels (v1..v13)
-└── results/                        # Silicon calibration summaries, V4/V5/V6 A/B JSONs, EventTime metrics & PNG charts
+└── results/                        # Silicon calibration summaries, V4/V5/V6 A/B JSONs, EventTime metrics, time breakdowns & PNG charts
 ```
 
 ---

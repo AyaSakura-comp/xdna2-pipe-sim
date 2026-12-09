@@ -50,6 +50,36 @@ class ShimTransferInfo:
 
 
 @dataclasses.dataclass
+class PacketRuleInfo:
+    tile: Tuple[int, int]
+    slave_port: str
+    is_ctrl_pkt_overlay: bool
+    rules: List[dict]              # [{mask, pkt_id, amsel}]
+    amsels: List[dict]             # [{var, arbiter, msel}]
+    mastersets: List[dict]         # [{port, amsel, keep_hdr}]
+
+
+@dataclasses.dataclass
+class RoutingTopology:
+    n_switchboxes: int = 0
+    n_circuit_edges_sb: int = 0
+    n_circuit_edges_shim_mux: int = 0
+    n_multicast_forks: int = 0
+    multicast_forks: List[dict] = dataclasses.field(default_factory=list)
+    n_cross_col_hops: int = 0
+    cross_col_hops: List[dict] = dataclasses.field(default_factory=list)
+    packet_rules: List[PacketRuleInfo] = dataclasses.field(default_factory=list)
+    n_data_plane_packet_rules: int = 0
+    n_ctrl_overlay_packet_rules: int = 0
+    hw_pad_bds: int = 0
+    has_load_pdi: bool = False
+
+    @property
+    def n_circuit_edges_total(self) -> int:
+        return self.n_circuit_edges_sb + self.n_circuit_edges_shim_mux
+
+
+@dataclasses.dataclass
 class MlirDataflowGraph:
     tiles: List[Tuple[int, int]]
     shim_tiles: List[Tuple[int, int]]
@@ -60,6 +90,7 @@ class MlirDataflowGraph:
     dma_channels: List[DmaChannelInfo]
     flows: List[Tuple[Tuple[int, int], str, int, Tuple[int, int], str, int]]
     shim_transfers: List[ShimTransferInfo]
+    routing: RoutingTopology = dataclasses.field(default_factory=RoutingTopology)
 
     def tile_buffers(self, tile: Tuple[int, int]) -> List[BufferInfo]:
         return [b for b in self.buffers.values() if b.tile == tile]
@@ -182,23 +213,30 @@ def parse_mlir_dataflow(mlir_path: Path) -> MlirDataflowGraph:
             while cur and cur not in visited and cur in bbs:
                 visited.add(cur)
                 btxt = bbs[cur]
-                m_bd = re.search(r"aie\.dma_bd\((%[\w\.]+)\s*:\s*(memref<[^>]+>)(?:,\s*(\d+),\s*(\d+))?", btxt)
+                m_bd = re.search(r"aie\.dma_bd\((%[\w\.]+)\s*:\s*(memref<[^>]+>)(?:,\s*(\d+),\s*(\d+))?([^)]*)\)", btxt)
                 m_acq = re.search(r"aie\.use_lock\((%[\w\.]+),\s*AcquireGreaterEqual", btxt)
                 m_rel = re.search(r"aie\.use_lock\((%[\w\.]+),\s*Release", btxt)
                 if m_bd:
                     bvar = m_bd.group(1)
                     binfo = buffers.get(bvar)
-                    if m_bd.group(4):
-                        _, dt = _memref_bytes(m_bd.group(2))
+                    extra_bd = m_bd.group(5) or ""
+                    m_len_kw = re.search(r"\blen\s*=\s*(\d+)", extra_bd)
+                    _, dt = _memref_bytes(m_bd.group(2))
+                    if m_len_kw:
+                        nbytes = int(m_len_kw.group(1)) * _dtype_bytes(dt)
+                    elif m_bd.group(4):
                         nbytes = int(m_bd.group(4)) * _dtype_bytes(dt)
                     else:
                         nbytes = binfo.size_bytes if binfo else _memref_bytes(m_bd.group(2))[0]
+                    pad_after_vals = [int(x) for x in re.findall(r"const_pad_after\s*=\s*(\d+)", btxt)]
+                    pad_before_vals = [int(x) for x in re.findall(r"const_pad_before\s*=\s*(\d+)", btxt)]
                     bds.append({
                         "buf": binfo.sym_name if binfo else bvar,
                         "bank": binfo.mem_bank if binfo else -1,
                         "bytes": nbytes,
                         "acq_lock": locks[m_acq.group(1)].lock_id if (m_acq and m_acq.group(1) in locks) else None,
                         "rel_lock": locks[m_rel.group(1)].lock_id if (m_rel and m_rel.group(1) in locks) else None,
+                        "pad_bytes": (sum(pad_before_vals) + sum(pad_after_vals)) * _dtype_bytes(dt),
                     })
                 m_nxt = re.search(r"aie\.next_bd\s*\^(\w+)", btxt)
                 cur = m_nxt.group(1) if m_nxt else None
@@ -299,6 +337,79 @@ def parse_mlir_dataflow(mlir_path: Path) -> MlirDataflowGraph:
                 strides=strides,
             ))
 
+    # Parse lowered switchbox circuit-switched edges, hardware multicast forks,
+    # cross-column East/West hops, shim_mux connections, and packet-switched rules!
+    n_sb = 0
+    sb_edges = 0
+    multicast_forks: List[dict] = []
+    cross_col_hops: List[dict] = []
+    packet_rules: List[PacketRuleInfo] = []
+
+    for sbm in re.finditer(r"aie\.switchbox\((%[\w\.]+)\)\s*\{(.*?)^\s*\}\s*(?:loc\(.*?\))?$", text, re.M | re.S):
+        n_sb += 1
+        tvar = sbm.group(1)
+        coord = tile_var_to_coord.get(tvar, (-1, -1))
+        if coord == (-1, -1):
+            cm_xy = re.search(r"_(\d+)_(\d+)$", tvar)
+            if cm_xy:
+                coord = (int(cm_xy.group(1)), int(cm_xy.group(2)))
+        sbody = sbm.group(2)
+
+        src_fanout: Dict[Tuple[str, int], List[Tuple[str, int]]] = {}
+        for cm in re.finditer(r"aie\.connect<(\w+)\s*:\s*(\d+),\s*(\w+)\s*:\s*(\d+)>", sbody):
+            s_dir, s_ch, d_dir, d_ch = cm.group(1), int(cm.group(2)), cm.group(3), int(cm.group(4))
+            sb_edges += 1
+            src_fanout.setdefault((s_dir, s_ch), []).append((d_dir, d_ch))
+            if s_dir in ("East", "West") or d_dir in ("East", "West"):
+                cross_col_hops.append(dict(tile=coord, src=f"{s_dir}:{s_ch}", dst=f"{d_dir}:{d_ch}"))
+
+        for src, dsts in src_fanout.items():
+            if len(dsts) > 1:
+                multicast_forks.append(dict(
+                    tile=coord, src=f"{src[0]}:{src[1]}",
+                    dsts=[f"{d[0]}:{d[1]}" for d in dsts],
+                ))
+
+        for pm in re.finditer(
+            r"aie\.packet_rules\((\w+)\s*:\s*(\d+)\)\s*\{((?:[^{}]|\{[^}]*\})*)\}\s*(\{[^}]*\})?",
+            sbody, re.S,
+        ):
+            s_dir, s_ch, rbody, attrs = pm.group(1), int(pm.group(2)), pm.group(3), pm.group(4) or ""
+            is_ctrl = "is_ctrl_pkt_overlay" in attrs
+            rules = re.findall(r"aie\.rule\((\d+),\s*(\d+),\s*(%\d+)\)", rbody)
+            amsels = re.findall(r"(%\d+)\s*=\s*aie\.amsel<(\d+)>\s*\((\d+)\)", sbody)
+            msets = re.findall(r"aie\.masterset\((\w+)\s*:\s*(\d+),\s*(%\d+)\)\s*(\{[^}]*\})?", sbody)
+            packet_rules.append(PacketRuleInfo(
+                tile=coord,
+                slave_port=f"{s_dir}:{s_ch}",
+                is_ctrl_pkt_overlay=is_ctrl,
+                rules=[dict(mask=int(r[0]), pkt_id=int(r[1]), amsel=r[2]) for r in rules],
+                amsels=[dict(var=a[0], arbiter=int(a[1]), msel=int(a[2])) for a in amsels],
+                mastersets=[dict(port=f"{ms[0]}:{ms[1]}", amsel=ms[2], keep_hdr=("keep_pkt_header = true" in (ms[3] or ""))) for ms in msets],
+            ))
+
+    shim_mux_edges = sum(
+        len(re.findall(r"aie\.connect<", m.group(1)))
+        for m in re.finditer(r"aie\.shim_mux\([^\)]+\)\s*\{(.*?)\}", text, re.S)
+    )
+    hw_pad_bds = len(re.findall(r"const_pad_(?:before|after)\s*=\s*[1-9]\d*", text))
+    has_load_pdi = "aiex.npu.load_pdi" in text
+
+    routing = RoutingTopology(
+        n_switchboxes=n_sb,
+        n_circuit_edges_sb=sb_edges,
+        n_circuit_edges_shim_mux=shim_mux_edges,
+        n_multicast_forks=len(multicast_forks),
+        multicast_forks=multicast_forks,
+        n_cross_col_hops=len(cross_col_hops),
+        cross_col_hops=cross_col_hops,
+        packet_rules=packet_rules,
+        n_data_plane_packet_rules=sum(1 for p in packet_rules if not p.is_ctrl_pkt_overlay),
+        n_ctrl_overlay_packet_rules=sum(1 for p in packet_rules if p.is_ctrl_pkt_overlay),
+        hw_pad_bds=hw_pad_bds,
+        has_load_pdi=has_load_pdi,
+    )
+
     return MlirDataflowGraph(
         tiles=tiles,
         shim_tiles=[t for t in tiles if t[1] == 0],
@@ -309,6 +420,7 @@ def parse_mlir_dataflow(mlir_path: Path) -> MlirDataflowGraph:
         dma_channels=dma_channels,
         flows=flows,
         shim_transfers=shim_transfers,
+        routing=routing,
     )
 
 

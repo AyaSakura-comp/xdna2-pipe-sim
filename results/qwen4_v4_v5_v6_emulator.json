@@ -6,46 +6,98 @@
         "kind": "moe_w4",
         "pdi_kb": 111.8,
         "n_iters": 8192,
-        "total_cycles": 9595644,
-        "array_ms": 5.3309133634719705,
-        "xclbin_ms": 5.416213363471971,
-        "elf_ms": 5.711032113471971,
+        "total_cycles": 9597646,
+        "array_ms": 5.332025585694193,
+        "xclbin_ms": 5.4173255856941935,
+        "elf_ms": 5.712144335694194,
         "pdi_oh_ms": 0.29481874999999996,
         "ddr_read_mb": 294.649856,
         "ddr_write_mb": 4.194304,
-        "ach_ddr_gbs": 55.27192732468221,
-        "core_step_cyc": 747.0,
+        "ach_ddr_gbs": 55.26039799781617,
+        "core_step_cyc": 741.0,
+        "head_step_cyc": 279.0,
+        "body_step_cyc": 286.0,
+        "tail_step_cyc": 741.0,
+        "tail_callee_cyc": 396,
+        "head_active_pct": 23.8,
+        "head_w_lock_stall_pct": 76.2,
+        "tail_active_pct": 63.3,
+        "tail_cascade_stall_pct": 36.7,
+        "real_ai_ops_per_byte": 57.5,
+        "hw_ridge_ops_per_byte": 1066.6,
         "vmac_pct": 19.0,
         "roofs": {
           "R1_DDR": 9590773,
           "R2_STREAM": 4456448,
-          "R4_VLIW": 6119424,
+          "R4_VLIW": 6070272,
           "R5_MAC": 1048576
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "secondary_bottleneck": "R4_TAIL_FUSED_SWIGLU",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 246,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 4,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 64,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 78.02,
+          "init_kb": 40.09,
+          "enable_kb": 0.65
+        }
       },
       "moe_dn_256": {
         "name": "moe_dn_256",
         "kind": "moe_w4",
         "pdi_kb": 111.9,
         "n_iters": 8192,
-        "total_cycles": 4798931,
-        "array_ms": 2.6660727928470966,
-        "xclbin_ms": 2.751372792847097,
-        "elf_ms": 3.0462965428470965,
+        "total_cycles": 4799429,
+        "array_ms": 2.6663494595137633,
+        "xclbin_ms": 2.7516494595137635,
+        "elf_ms": 3.046573209513763,
         "pdi_oh_ms": 0.29492375,
         "ddr_read_mb": 147.324928,
         "ddr_write_mb": 16.777216,
-        "ach_ddr_gbs": 55.25915436190016,
-        "core_step_cyc": 180.0,
+        "ach_ddr_gbs": 55.253420542581935,
+        "core_step_cyc": 166.0,
+        "head_step_cyc": 159.0,
+        "body_step_cyc": 166.0,
+        "tail_step_cyc": 164.0,
+        "tail_callee_cyc": 0,
+        "head_active_pct": 27.2,
+        "head_w_lock_stall_pct": 72.8,
+        "tail_active_pct": 28.0,
+        "tail_cascade_stall_pct": 72.0,
+        "real_ai_ops_per_byte": 52.3,
+        "hw_ridge_ops_per_byte": 1066.6,
         "vmac_pct": 43.2,
         "roofs": {
           "R1_DDR": 4795386,
           "R2_STREAM": 2228224,
-          "R4_VLIW": 1474560,
+          "R4_VLIW": 1359872,
           "R5_MAC": 524288
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "secondary_bottleneck": "R2_AXI4_STREAM_LINK",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 258,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 0,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 64,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 76.27,
+          "init_kb": 42.09,
+          "enable_kb": 0.65
+        }
       },
       "gdn_qkv": {
         "name": "gdn_qkv",
@@ -60,7 +112,7 @@
         "ddr_read_mb": 41.693184,
         "ddr_write_mb": 12.77952,
         "ach_ddr_gbs": 41.73419715848344,
-        "core_step_cyc": 1992.0,
+        "core_step_cyc": 1976.0,
         "body_cyc": 1938,
         "wavefront_cascade": true,
         "a1_depth1_stall_cyc": 60892,
@@ -68,11 +120,26 @@
         "roofs": {
           "R1_DDR": 1763765,
           "R2_STREAM": 798720,
-          "R3_L1": 930670,
-          "R4_VLIW": 1599078,
+          "R3_L1": 930306,
+          "R4_VLIW": 1586234,
           "R5_MAC": 798720
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 246,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 4,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 86.95,
+          "init_kb": 40.09,
+          "enable_kb": 0.65
+        }
       },
       "qsa_qkv": {
         "name": "qsa_qkv",
@@ -87,7 +154,7 @@
         "ddr_read_mb": 33.792,
         "ddr_write_mb": 10.092544,
         "ach_ddr_gbs": 41.97837710313642,
-        "core_step_cyc": 1992.0,
+        "core_step_cyc": 1976.0,
         "body_cyc": 1938,
         "wavefront_cascade": true,
         "a1_depth1_stall_cyc": 51524,
@@ -95,11 +162,26 @@
         "roofs": {
           "R1_DDR": 1416709,
           "R2_STREAM": 630784,
-          "R3_L1": 740982,
-          "R4_VLIW": 1265418,
+          "R3_L1": 740674,
+          "R4_VLIW": 1255254,
           "R5_MAC": 630784
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 246,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 4,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 83.83,
+          "init_kb": 41.09,
+          "enable_kb": 0.65
+        }
       },
       "attn_ssm_out1": {
         "name": "attn_ssm_out1",
@@ -114,7 +196,7 @@
         "ddr_read_mb": 13.369344,
         "ddr_write_mb": 4.194304,
         "ach_ddr_gbs": 39.9414757129349,
-        "core_step_cyc": 1992.0,
+        "core_step_cyc": 1976.0,
         "body_cyc": 1938,
         "wavefront_cascade": true,
         "a1_depth1_stall_cyc": 18736,
@@ -122,11 +204,26 @@
         "roofs": {
           "R1_DDR": 570236,
           "R2_STREAM": 262144,
-          "R3_L1": 303272,
-          "R4_VLIW": 523896,
+          "R3_L1": 303160,
+          "R4_VLIW": 519688,
           "R5_MAC": 262144
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 246,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 4,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 90.08,
+          "init_kb": 42.09,
+          "enable_kb": 0.65
+        }
       },
       "hc_down": {
         "name": "hc_down",
@@ -141,7 +238,7 @@
         "ddr_read_mb": 7.151616,
         "ddr_write_mb": 1.179648,
         "ach_ddr_gbs": 45.23755005765367,
-        "core_step_cyc": 1992.0,
+        "core_step_cyc": 1976.0,
         "body_cyc": 1938,
         "wavefront_cascade": true,
         "a1_depth1_stall_cyc": 18736,
@@ -149,11 +246,26 @@
         "roofs": {
           "R1_DDR": 254496,
           "R2_STREAM": 73728,
-          "R3_L1": 108784,
-          "R4_VLIW": 157368,
+          "R3_L1": 108672,
+          "R4_VLIW": 156104,
           "R5_MAC": 73728
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 246,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 4,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 51.77,
+          "init_kb": 37.09,
+          "enable_kb": 0.65
+        }
       },
       "hc_up": {
         "name": "hc_up",
@@ -168,7 +280,7 @@
         "ddr_read_mb": 3.342336,
         "ddr_write_mb": 8.388608,
         "ach_ddr_gbs": 15.26621209271388,
-        "core_step_cyc": 978.0,
+        "core_step_cyc": 962.0,
         "body_cyc": 954,
         "wavefront_cascade": true,
         "a1_depth1_stall_cyc": 4912,
@@ -176,11 +288,26 @@
         "roofs": {
           "R1_DDR": 383643,
           "R2_STREAM": 262144,
-          "R3_L1": 139174,
-          "R4_VLIW": 253302,
+          "R3_L1": 139126,
+          "R4_VLIW": 249158,
           "R5_MAC": 65536
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 268,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 8,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 92.52,
+          "init_kb": 44.48,
+          "enable_kb": 0.65
+        }
       },
       "gdn_wy": {
         "name": "gdn_wy",
@@ -255,7 +382,22 @@
           "R4_VLIW": 1222648,
           "R5_MAC": 137920
         },
-        "bottleneck": "R4_CORE_VLIW_EXPOSED_RAW_BUBBLES"
+        "bottleneck": "R4_CORE_VLIW_EXPOSED_RAW_BUBBLES",
+        "routing": {
+          "n_switchboxes": 0,
+          "n_circuit_edges_total": 0,
+          "n_multicast_forks": 0,
+          "n_cross_col_hops": 0,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 0,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 302.02,
+          "init_kb": 53.25,
+          "enable_kb": 0.65
+        }
       },
       "qsa_fa": {
         "name": "qsa_fa",
@@ -284,14 +426,58 @@
           "R4_VLIW": 1085360,
           "R5_MAC": 269280
         },
-        "bottleneck": "R3_L1_SINGLE_BUF_KV_AND_FP32_MUL_II92"
+        "bottleneck": "R3_L1_SINGLE_BUF_KV_AND_FP32_MUL_II92",
+        "routing": {
+          "n_switchboxes": 0,
+          "n_circuit_edges_total": 0,
+          "n_multicast_forks": 0,
+          "n_cross_col_hops": 0,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 0,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 244.02,
+          "init_kb": 52.5,
+          "enable_kb": 0.65
+        }
       }
     },
-    "per_op_mape": 1.950222979021393,
-    "emu_npu40_elf_ms": 498.23600858576833,
-    "sil_npu40_elf_ms": 497.21907009370625,
-    "emu_npu40_arr_ms": 405.90890858576836,
-    "err40_pct": 0.20452523912054066
+    "e2e_npu_hc": {
+      "npu_buckets_ms": {
+        "moe_gu_swiglu": 228.48577342776775,
+        "moe_down": 121.86292838055053,
+        "dense_qkv": 53.763776909291565,
+        "dense_out": 29.5050834446102,
+        "dense_hc": 89.45656668284634,
+        "gdn_wy": 44.94245724080771,
+        "qsa_fa": 19.731544738296165
+      },
+      "npu_total_ms": 587.7481308241703,
+      "pdi_reload_tax_ms": 120.9135,
+      "host_total_ms": 0.0,
+      "total_ms": 587.7481308241703,
+      "tps": 871.1214432652429
+    },
+    "e2e_hetero": {
+      "npu_buckets_ms": {
+        "moe_gu_swiglu": 228.48577342776775,
+        "moe_down": 121.86292838055053,
+        "dense_qkv": 53.763776909291565,
+        "dense_out": 29.5050834446102,
+        "dense_hc": 0.0,
+        "gdn_wy": 44.94245724080771,
+        "qsa_fa": 19.731544738296165
+      },
+      "npu_total_ms": 498.29156414132393,
+      "pdi_reload_tax_ms": 75.2671,
+      "host_total_ms": 0.0,
+      "total_ms": 498.29156414132393,
+      "tps": 1027.510872840681
+    },
+    "mape_9op_pct": 1.95,
+    "err_40l_hetero_pct": 0.22
   },
   "v5": {
     "ops": {
@@ -300,46 +486,98 @@
         "kind": "moe_w4",
         "pdi_kb": 111.8,
         "n_iters": 8192,
-        "total_cycles": 9595644,
-        "array_ms": 5.3309133634719705,
-        "xclbin_ms": 5.416213363471971,
-        "elf_ms": 5.711032113471971,
+        "total_cycles": 9597646,
+        "array_ms": 5.332025585694193,
+        "xclbin_ms": 5.4173255856941935,
+        "elf_ms": 5.712144335694194,
         "pdi_oh_ms": 0.29481874999999996,
         "ddr_read_mb": 294.649856,
         "ddr_write_mb": 4.194304,
-        "ach_ddr_gbs": 55.27192732468221,
-        "core_step_cyc": 747.0,
+        "ach_ddr_gbs": 55.26039799781617,
+        "core_step_cyc": 741.0,
+        "head_step_cyc": 279.0,
+        "body_step_cyc": 286.0,
+        "tail_step_cyc": 741.0,
+        "tail_callee_cyc": 396,
+        "head_active_pct": 23.8,
+        "head_w_lock_stall_pct": 76.2,
+        "tail_active_pct": 63.3,
+        "tail_cascade_stall_pct": 36.7,
+        "real_ai_ops_per_byte": 57.5,
+        "hw_ridge_ops_per_byte": 1066.6,
         "vmac_pct": 19.0,
         "roofs": {
           "R1_DDR": 9590773,
           "R2_STREAM": 4456448,
-          "R4_VLIW": 6119424,
+          "R4_VLIW": 6070272,
           "R5_MAC": 1048576
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "secondary_bottleneck": "R4_TAIL_FUSED_SWIGLU",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 246,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 4,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 64,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 78.02,
+          "init_kb": 40.09,
+          "enable_kb": 0.65
+        }
       },
       "moe_dn_256": {
         "name": "moe_dn_256",
         "kind": "moe_w4",
         "pdi_kb": 111.9,
         "n_iters": 8192,
-        "total_cycles": 4798931,
-        "array_ms": 2.6660727928470966,
-        "xclbin_ms": 2.751372792847097,
-        "elf_ms": 3.0462965428470965,
+        "total_cycles": 4799429,
+        "array_ms": 2.6663494595137633,
+        "xclbin_ms": 2.7516494595137635,
+        "elf_ms": 3.046573209513763,
         "pdi_oh_ms": 0.29492375,
         "ddr_read_mb": 147.324928,
         "ddr_write_mb": 16.777216,
-        "ach_ddr_gbs": 55.25915436190016,
-        "core_step_cyc": 180.0,
+        "ach_ddr_gbs": 55.253420542581935,
+        "core_step_cyc": 166.0,
+        "head_step_cyc": 159.0,
+        "body_step_cyc": 166.0,
+        "tail_step_cyc": 164.0,
+        "tail_callee_cyc": 0,
+        "head_active_pct": 27.2,
+        "head_w_lock_stall_pct": 72.8,
+        "tail_active_pct": 28.0,
+        "tail_cascade_stall_pct": 72.0,
+        "real_ai_ops_per_byte": 52.3,
+        "hw_ridge_ops_per_byte": 1066.6,
         "vmac_pct": 43.2,
         "roofs": {
           "R1_DDR": 4795386,
           "R2_STREAM": 2228224,
-          "R4_VLIW": 1474560,
+          "R4_VLIW": 1359872,
           "R5_MAC": 524288
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "secondary_bottleneck": "R2_AXI4_STREAM_LINK",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 258,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 0,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 64,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 76.27,
+          "init_kb": 42.09,
+          "enable_kb": 0.65
+        }
       },
       "gdn_qkv": {
         "name": "gdn_qkv",
@@ -354,7 +592,7 @@
         "ddr_read_mb": 41.693184,
         "ddr_write_mb": 12.77952,
         "ach_ddr_gbs": 41.73419715848344,
-        "core_step_cyc": 1830.0,
+        "core_step_cyc": 1814.0,
         "body_cyc": 1736,
         "wavefront_cascade": false,
         "a1_depth1_stall_cyc": 60892,
@@ -363,10 +601,25 @@
           "R1_DDR": 1763765,
           "R2_STREAM": 798720,
           "R3_L1": 886080,
-          "R4_VLIW": 1428128,
+          "R4_VLIW": 1415648,
           "R5_MAC": 798720
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 246,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 4,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 83.33,
+          "init_kb": 40.09,
+          "enable_kb": 0.65
+        }
       },
       "qsa_qkv": {
         "name": "qsa_qkv",
@@ -381,7 +634,7 @@
         "ddr_read_mb": 33.792,
         "ddr_write_mb": 10.092544,
         "ach_ddr_gbs": 41.97837710313642,
-        "core_step_cyc": 1830.0,
+        "core_step_cyc": 1814.0,
         "body_cyc": 1736,
         "wavefront_cascade": false,
         "a1_depth1_stall_cyc": 51524,
@@ -390,10 +643,25 @@
           "R1_DDR": 1416709,
           "R2_STREAM": 630784,
           "R3_L1": 703252,
-          "R4_VLIW": 1127896,
+          "R4_VLIW": 1118040,
           "R5_MAC": 630784
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 246,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 4,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 80.2,
+          "init_kb": 41.09,
+          "enable_kb": 0.65
+        }
       },
       "attn_ssm_out1": {
         "name": "attn_ssm_out1",
@@ -408,7 +676,7 @@
         "ddr_read_mb": 13.369344,
         "ddr_write_mb": 4.194304,
         "ach_ddr_gbs": 39.9414757129349,
-        "core_step_cyc": 1830.0,
+        "core_step_cyc": 1814.0,
         "body_cyc": 1736,
         "wavefront_cascade": false,
         "a1_depth1_stall_cyc": 18736,
@@ -417,10 +685,25 @@
           "R1_DDR": 570236,
           "R2_STREAM": 262144,
           "R3_L1": 289552,
-          "R4_VLIW": 468704,
+          "R4_VLIW": 464608,
           "R5_MAC": 262144
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 246,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 4,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 86.45,
+          "init_kb": 42.09,
+          "enable_kb": 0.65
+        }
       },
       "hc_down": {
         "name": "hc_down",
@@ -435,7 +718,7 @@
         "ddr_read_mb": 7.151616,
         "ddr_write_mb": 1.179648,
         "ach_ddr_gbs": 45.23755005765367,
-        "core_step_cyc": 1830.0,
+        "core_step_cyc": 1814.0,
         "body_cyc": 1736,
         "wavefront_cascade": false,
         "a1_depth1_stall_cyc": 18736,
@@ -444,10 +727,25 @@
           "R1_DDR": 254496,
           "R2_STREAM": 73728,
           "R3_L1": 95064,
-          "R4_VLIW": 131984,
+          "R4_VLIW": 130832,
           "R5_MAC": 73728
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 246,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 4,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 48.14,
+          "init_kb": 37.09,
+          "enable_kb": 0.65
+        }
       },
       "hc_up": {
         "name": "hc_up",
@@ -462,7 +760,7 @@
         "ddr_read_mb": 3.342336,
         "ddr_write_mb": 8.388608,
         "ach_ddr_gbs": 15.26621209271388,
-        "core_step_cyc": 848.0,
+        "core_step_cyc": 832.0,
         "body_cyc": 824,
         "wavefront_cascade": false,
         "a1_depth1_stall_cyc": 4912,
@@ -471,10 +769,25 @@
           "R1_DDR": 383643,
           "R2_STREAM": 262144,
           "R3_L1": 136336,
-          "R4_VLIW": 217184,
+          "R4_VLIW": 213088,
           "R5_MAC": 65536
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 268,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 8,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 87.89,
+          "init_kb": 44.48,
+          "enable_kb": 0.65
+        }
       },
       "gdn_wy": {
         "name": "gdn_wy",
@@ -555,7 +868,22 @@
           "R4_VLIW": 808632,
           "R5_MAC": 137536
         },
-        "bottleneck": "R4_CORE_VLIW_EXPOSED_RAW_BUBBLES"
+        "bottleneck": "R4_CORE_VLIW_EXPOSED_RAW_BUBBLES",
+        "routing": {
+          "n_switchboxes": 0,
+          "n_circuit_edges_total": 0,
+          "n_multicast_forks": 0,
+          "n_cross_col_hops": 0,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 0,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 305.52,
+          "init_kb": 53.25,
+          "enable_kb": 0.65
+        }
       },
       "qsa_fa": {
         "name": "qsa_fa",
@@ -584,14 +912,58 @@
           "R4_VLIW": 637920,
           "R5_MAC": 103488
         },
-        "bottleneck": "R4_CORE_VLIW_SCHEDULE"
+        "bottleneck": "R4_CORE_VLIW_SCHEDULE",
+        "routing": {
+          "n_switchboxes": 0,
+          "n_circuit_edges_total": 0,
+          "n_multicast_forks": 0,
+          "n_cross_col_hops": 0,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 0,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 222.02,
+          "init_kb": 54.0,
+          "enable_kb": 0.65
+        }
       }
     },
-    "per_op_mape": 3.3743900925143677,
-    "emu_npu40_elf_ms": 484.96494053021274,
-    "sil_npu40_elf_ms": 479.0372147690505,
-    "emu_npu40_arr_ms": 393.2922530302128,
-    "err40_pct": 1.2374248969404373
+    "e2e_npu_hc": {
+      "npu_buckets_ms": {
+        "moe_gu_swiglu": 228.48577342776775,
+        "moe_down": 121.86292838055053,
+        "dense_qkv": 53.520176909291564,
+        "dense_out": 29.261483444610196,
+        "dense_hc": 88.34776668284636,
+        "gdn_wy": 38.21937807414105,
+        "qsa_fa": 13.670755849407271
+      },
+      "npu_total_ms": 573.3682627686147,
+      "pdi_reload_tax_ms": 119.15028749999999,
+      "host_total_ms": 0.0,
+      "total_ms": 573.3682627686147,
+      "tps": 892.9688530852986
+    },
+    "e2e_hetero": {
+      "npu_buckets_ms": {
+        "moe_gu_swiglu": 228.48577342776775,
+        "moe_down": 121.86292838055053,
+        "dense_qkv": 53.520176909291564,
+        "dense_out": 29.261483444610196,
+        "dense_hc": 0.0,
+        "gdn_wy": 38.21937807414105,
+        "qsa_fa": 13.670755849407271
+      },
+      "npu_total_ms": 485.02049608576834,
+      "pdi_reload_tax_ms": 74.61268749999999,
+      "host_total_ms": 0.0,
+      "total_ms": 485.02049608576834,
+      "tps": 1055.625492390451
+    },
+    "mape_9op_pct": 3.38,
+    "err_40l_hetero_pct": 1.25
   },
   "v6": {
     "ops": {
@@ -600,61 +972,113 @@
         "kind": "moe_w4",
         "pdi_kb": 111.8,
         "n_iters": 8192,
-        "total_cycles": 9595644,
-        "array_ms": 5.3309133634719705,
-        "xclbin_ms": 5.416213363471971,
-        "elf_ms": 5.711032113471971,
+        "total_cycles": 9597646,
+        "array_ms": 5.332025585694193,
+        "xclbin_ms": 5.4173255856941935,
+        "elf_ms": 5.712144335694194,
         "pdi_oh_ms": 0.29481874999999996,
         "ddr_read_mb": 294.649856,
         "ddr_write_mb": 4.194304,
-        "ach_ddr_gbs": 55.27192732468221,
-        "core_step_cyc": 747.0,
+        "ach_ddr_gbs": 55.26039799781617,
+        "core_step_cyc": 741.0,
+        "head_step_cyc": 279.0,
+        "body_step_cyc": 286.0,
+        "tail_step_cyc": 741.0,
+        "tail_callee_cyc": 396,
+        "head_active_pct": 23.8,
+        "head_w_lock_stall_pct": 76.2,
+        "tail_active_pct": 63.3,
+        "tail_cascade_stall_pct": 36.7,
+        "real_ai_ops_per_byte": 57.5,
+        "hw_ridge_ops_per_byte": 1066.6,
         "vmac_pct": 19.0,
         "roofs": {
           "R1_DDR": 9590773,
           "R2_STREAM": 4456448,
-          "R4_VLIW": 6119424,
+          "R4_VLIW": 6070272,
           "R5_MAC": 1048576
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "secondary_bottleneck": "R4_TAIL_FUSED_SWIGLU",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 246,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 4,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 64,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 78.02,
+          "init_kb": 40.09,
+          "enable_kb": 0.65
+        }
       },
       "moe_dn_256": {
         "name": "moe_dn_256",
         "kind": "moe_w4",
         "pdi_kb": 111.9,
         "n_iters": 8192,
-        "total_cycles": 4798931,
-        "array_ms": 2.6660727928470966,
-        "xclbin_ms": 2.751372792847097,
-        "elf_ms": 3.0462965428470965,
+        "total_cycles": 4799429,
+        "array_ms": 2.6663494595137633,
+        "xclbin_ms": 2.7516494595137635,
+        "elf_ms": 3.046573209513763,
         "pdi_oh_ms": 0.29492375,
         "ddr_read_mb": 147.324928,
         "ddr_write_mb": 16.777216,
-        "ach_ddr_gbs": 55.25915436190016,
-        "core_step_cyc": 180.0,
+        "ach_ddr_gbs": 55.253420542581935,
+        "core_step_cyc": 166.0,
+        "head_step_cyc": 159.0,
+        "body_step_cyc": 166.0,
+        "tail_step_cyc": 164.0,
+        "tail_callee_cyc": 0,
+        "head_active_pct": 27.2,
+        "head_w_lock_stall_pct": 72.8,
+        "tail_active_pct": 28.0,
+        "tail_cascade_stall_pct": 72.0,
+        "real_ai_ops_per_byte": 52.3,
+        "hw_ridge_ops_per_byte": 1066.6,
         "vmac_pct": 43.2,
         "roofs": {
           "R1_DDR": 4795386,
           "R2_STREAM": 2228224,
-          "R4_VLIW": 1474560,
+          "R4_VLIW": 1359872,
           "R5_MAC": 524288
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "secondary_bottleneck": "R2_AXI4_STREAM_LINK",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 258,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 0,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 64,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 76.27,
+          "init_kb": 42.09,
+          "enable_kb": 0.65
+        }
       },
       "gdn_qkv": {
         "name": "gdn_qkv",
         "kind": "dense_w8",
         "pdi_kb": 121.2,
         "n_iters": 780,
-        "total_cycles": 1542684,
-        "array_ms": 0.8570469037572835,
-        "xclbin_ms": 0.9423469037572836,
-        "elf_ms": 1.2530206537572837,
+        "total_cycles": 1530204,
+        "array_ms": 0.8501135704239502,
+        "xclbin_ms": 0.9354135704239502,
+        "elf_ms": 1.2460873204239502,
         "pdi_oh_ms": 0.31067374999999997,
         "ddr_read_mb": 27.537408,
         "ddr_write_mb": 12.77952,
-        "ach_ddr_gbs": 32.13057287678927,
-        "core_step_cyc": 1830.0,
+        "ach_ddr_gbs": 32.39262253661842,
+        "core_step_cyc": 1814.0,
         "body_cyc": 1736,
         "wavefront_cascade": false,
         "a1_depth1_stall_cyc": 60892,
@@ -663,25 +1087,40 @@
           "R1_DDR": 1318504,
           "R2_STREAM": 798720,
           "R3_L1": 886080,
-          "R4_VLIW": 1428128,
+          "R4_VLIW": 1415648,
           "R5_MAC": 798720
         },
-        "bottleneck": "R4_BODY_VLIW_AND_CASCADE_WAVEFRONT"
+        "bottleneck": "R4_BODY_VLIW_AND_CASCADE_WAVEFRONT",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 246,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 4,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 83.33,
+          "init_kb": 45.09,
+          "enable_kb": 0.65
+        }
       },
       "qsa_qkv": {
         "name": "qsa_qkv",
         "kind": "dense_w8",
         "pdi_kb": 119.0,
         "n_iters": 616,
-        "total_cycles": 1230885,
-        "array_ms": 0.683824769941732,
-        "xclbin_ms": 0.7691247699417321,
-        "elf_ms": 1.076123519941732,
+        "total_cycles": 1221029,
+        "array_ms": 0.6783492143861765,
+        "xclbin_ms": 0.7636492143861765,
+        "elf_ms": 1.0706479643861764,
         "pdi_oh_ms": 0.30699875000000004,
         "ddr_read_mb": 21.99552,
         "ddr_write_mb": 10.092544,
-        "ach_ddr_gbs": 32.16543326132251,
-        "core_step_cyc": 1830.0,
+        "ach_ddr_gbs": 32.42506887828163,
+        "core_step_cyc": 1814.0,
         "body_cyc": 1736,
         "wavefront_cascade": false,
         "a1_depth1_stall_cyc": 51524,
@@ -690,10 +1129,25 @@
           "R1_DDR": 1049392,
           "R2_STREAM": 630784,
           "R3_L1": 703252,
-          "R4_VLIW": 1127896,
+          "R4_VLIW": 1118040,
           "R5_MAC": 630784
         },
-        "bottleneck": "R4_BODY_VLIW_AND_CASCADE_WAVEFRONT"
+        "bottleneck": "R4_BODY_VLIW_AND_CASCADE_WAVEFRONT",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 246,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 4,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 80.2,
+          "init_kb": 46.09,
+          "enable_kb": 0.65
+        }
       },
       "attn_ssm_out1": {
         "name": "attn_ssm_out1",
@@ -708,7 +1162,7 @@
         "ddr_read_mb": 13.369344,
         "ddr_write_mb": 4.194304,
         "ach_ddr_gbs": 39.9414757129349,
-        "core_step_cyc": 1830.0,
+        "core_step_cyc": 1814.0,
         "body_cyc": 1736,
         "wavefront_cascade": false,
         "a1_depth1_stall_cyc": 18736,
@@ -717,10 +1171,25 @@
           "R1_DDR": 570236,
           "R2_STREAM": 262144,
           "R3_L1": 289552,
-          "R4_VLIW": 468704,
+          "R4_VLIW": 464608,
           "R5_MAC": 262144
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 246,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 4,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 86.45,
+          "init_kb": 42.09,
+          "enable_kb": 0.65
+        }
       },
       "hc_down": {
         "name": "hc_down",
@@ -735,7 +1204,7 @@
         "ddr_read_mb": 7.151616,
         "ddr_write_mb": 1.179648,
         "ach_ddr_gbs": 45.23755005765367,
-        "core_step_cyc": 1830.0,
+        "core_step_cyc": 1814.0,
         "body_cyc": 1736,
         "wavefront_cascade": false,
         "a1_depth1_stall_cyc": 18736,
@@ -744,10 +1213,25 @@
           "R1_DDR": 254496,
           "R2_STREAM": 73728,
           "R3_L1": 95064,
-          "R4_VLIW": 131984,
+          "R4_VLIW": 130832,
           "R5_MAC": 73728
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 246,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 4,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 48.14,
+          "init_kb": 37.09,
+          "enable_kb": 0.65
+        }
       },
       "hc_up": {
         "name": "hc_up",
@@ -762,7 +1246,7 @@
         "ddr_read_mb": 2.4576,
         "ddr_write_mb": 8.388608,
         "ach_ddr_gbs": 11.957443655146154,
-        "core_step_cyc": 848.0,
+        "core_step_cyc": 832.0,
         "body_cyc": 824,
         "wavefront_cascade": false,
         "a1_depth1_stall_cyc": 4912,
@@ -771,10 +1255,25 @@
           "R1_DDR": 354709,
           "R2_STREAM": 262144,
           "R3_L1": 136336,
-          "R4_VLIW": 217184,
+          "R4_VLIW": 213088,
           "R5_MAC": 65536
         },
-        "bottleneck": "R1_DDR_SHIM_AGGREGATE"
+        "bottleneck": "R1_DDR_SHIM_AGGREGATE",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 268,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 8,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 87.89,
+          "init_kb": 49.48,
+          "enable_kb": 0.65
+        }
       },
       "gdn_wy": {
         "name": "gdn_wy",
@@ -855,7 +1354,22 @@
           "R4_VLIW": 494967,
           "R5_MAC": 161503
         },
-        "bottleneck": "R4_CORE_VLIW_EXPOSED_RAW_BUBBLES"
+        "bottleneck": "R4_CORE_VLIW_EXPOSED_RAW_BUBBLES",
+        "routing": {
+          "n_switchboxes": 0,
+          "n_circuit_edges_total": 0,
+          "n_multicast_forks": 0,
+          "n_cross_col_hops": 0,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 0,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 293.52,
+          "init_kb": 54.75,
+          "enable_kb": 0.65
+        }
       },
       "qsa_fa": {
         "name": "qsa_fa",
@@ -884,13 +1398,57 @@
           "R4_VLIW": 619104,
           "R5_MAC": 103488
         },
-        "bottleneck": "R4_CORE_VLIW_SCHEDULE"
+        "bottleneck": "R4_CORE_VLIW_SCHEDULE",
+        "routing": {
+          "n_switchboxes": 48,
+          "n_circuit_edges_total": 360,
+          "n_multicast_forks": 24,
+          "n_cross_col_hops": 0,
+          "n_data_plane_packet_rules": 0,
+          "n_ctrl_overlay_packet_rules": 8,
+          "hw_pad_bds": 0,
+          "has_load_pdi": true
+        },
+        "pdi_cdo_kb": {
+          "elfs_kb": 134.77,
+          "init_kb": 50.62,
+          "enable_kb": 0.65
+        }
       }
     },
-    "per_op_mape": 2.558951266906201,
-    "emu_npu40_elf_ms": 468.4691344886126,
-    "sil_npu40_elf_ms": 470.01027152873576,
-    "emu_npu40_arr_ms": 378.54653448861256,
-    "err40_pct": -0.3278943319920453
+    "e2e_npu_hc": {
+      "npu_buckets_ms": {
+        "moe_gu_swiglu": 228.48577342776775,
+        "moe_down": 121.86292838055053,
+        "dense_qkv": 48.08909925658027,
+        "dense_out": 29.261483444610196,
+        "dense_hc": 87.87993109682506,
+        "gdn_wy": 31.34653857414105,
+        "qsa_fa": 9.216111404962831
+      },
+      "npu_total_ms": 556.1418655854377,
+      "pdi_reload_tax_ms": 118.005,
+      "host_total_ms": 0.0,
+      "total_ms": 556.1418655854377,
+      "tps": 920.628407395709
+    },
+    "e2e_hetero": {
+      "npu_buckets_ms": {
+        "moe_gu_swiglu": 228.48577342776775,
+        "moe_down": 121.86292838055053,
+        "dense_qkv": 48.08909925658027,
+        "dense_out": 29.261483444610196,
+        "dense_hc": 0.0,
+        "gdn_wy": 31.34653857414105,
+        "qsa_fa": 9.216111404962831
+      },
+      "npu_total_ms": 468.2619344886126,
+      "pdi_reload_tax_ms": 72.8626,
+      "host_total_ms": 0.0,
+      "total_ms": 468.2619344886126,
+      "tps": 1093.4051271093679
+    },
+    "mape_9op_pct": 2.67,
+    "err_40l_hetero_pct": -0.37
   }
 }

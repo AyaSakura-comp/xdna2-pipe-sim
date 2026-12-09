@@ -1,0 +1,15 @@
+{"phase": "1. NPU MoE GateUp+SwiGLU 陣列 (40x)", "category": "open", "rel_start": 0.0, "duration_sec": 0.209133}
+{"phase": "2. NPU MoE Down 陣列 (40x)", "category": "open", "rel_start": 0.209133, "duration_sec": 0.105359}
+{"phase": "3. NPU PDI 重載稅 595MB/s (200x)", "category": "settle", "rel_start": 0.314492, "duration_sec": 0.072863}
+{"phase": "4. NPU XRT 派發稅 (200x)", "category": "settle", "rel_start": 0.387355, "duration_sec": 0.01706}
+{"phase": "5. NPU Dense QKV 陣列 (30 GDN+10 QSA)", "category": "ground", "rel_start": 0.404415, "duration_sec": 0.035001}
+{"phase": "6. NPU Dense Out 陣列 (40x)", "category": "ground", "rel_start": 0.439416, "duration_sec": 0.0134}
+{"phase": "7. NPU GDN WY 陣列 (30x)", "category": "submit", "rel_start": 0.452816, "duration_sec": 0.008928}
+{"phase": "8. NPU QSA FA 陣列 (10x)", "category": "submit", "rel_start": 0.461744, "duration_sec": 0.00448}
+{"phase": "9. CPU 融合 RMS+HC_down (80x)", "category": "plan", "rel_start": 0.466224, "duration_sec": 0.028013}
+{"phase": "10. CPU 融合 HC_up+Resid (80x)", "category": "plan", "rel_start": 0.494237, "duration_sec": 0.027448}
+{"phase": "11. CPU MoE Gather+Scatter (80x)", "category": "fill", "rel_start": 0.521685, "duration_sec": 0.011431}
+{"phase": "12. CPU Conv1d + Router (70x)", "category": "fill", "rel_start": 0.533117, "duration_sec": 0.00794}
+{"phase": "13. DMA bo.sync() H2D+D2H (80x)", "category": "io", "rel_start": 0.541057, "duration_sec": 0.011667}
+{"phase": "14. Python 調度空檔 (40L)", "category": "default", "rel_start": 0.552724, "duration_sec": 0.001058}
+{"phase": "[平行重疊] CPU Shared Expert (40x)", "category": "render", "rel_start": 0.0, "duration_sec": 0.015891}
