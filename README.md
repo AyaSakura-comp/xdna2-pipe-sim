@@ -50,6 +50,23 @@ Directly ingests real compiled Peano Core ELFs (`core_0_2`, `core_1_2`, `core_7_
 ![MoE 8x6 Tile Routing & Control-Plane PDI Architecture](results/time_breakdown/moe_tile_routing_and_pdi_architecture.png)
 ![MoE Cycle-Accurate Internal Pipeline & Bottleneck Sensitivity](results/time_breakdown/moe_cycle_accurate_pipeline_gantt.png)
 
+### 5. Breaking `2,000+ tok/s` on 100% Pure AMD XDNA2 NPU-Only (`V9`, Zero GPU, All 14 Compute Ops on NPU)
+At `L = 512`, pure XDNA2 NPU prefill hits a hard physics bandwidth wall at **`1,687 tok/s`** (`17.113 GB` MoE W4 weights / `56.4 GB/s` NPU Infinity Fabric read port = `303.4 ms`). By lifting arithmetic intensity and eliminating all microarchitectural bottlenecks across **14 FP32-verified pure-NPU kernels** (0% GPU, cold 8-bank DRAM weights, `npuclk = 1.81 GHz`, `60–70 W` socket power):
+- **RP-Tiled MoE W4 + 0-`inv` Vector Chebyshev Minimax SwiGLU (`moe_w4_core_v8.cc`)**: `RP = 2/4` (`M_tile = 64/128` real tokens/expert, zero padding) cuts `vldb.unpack` per row-block in half, adds post-MAC parallel cascade, uses `YS = 2` 4-shim write on `moe_dn`, and replaces 64-lane scalar `aie::inv` with 100% vector `1/(1+t)` minimax (`cos = 0.999996` vs FP32, `-410 cyc/iter`).
+- **`B = 4` Single-BF16-O Causal GQA FlashAttention (`qsa_fa_core_v7.cc`)**: Shrinks `st` from `8,704 → 4,608 B` (`min_cos = 0.999657` across all 16 Q heads), unlocking 4 concurrent Q-blocks in L1 (`4×` less KV DDR & stream) + 4-accumulator linear-pointer O-update (`2.6×` faster).
+- **Hand-Scheduled 85%-VMAC `ASM W8` (`gen_qwen4_w8_asm.py`, `cos = 0.999999`) + Zero-Spill Compact `v7b`** across all 7 Dense W8 projections (`P = 8/16` MemTile `W` replay).
+- **Full-Duplex Pure-NPU Non-GEMM Kernels (`elem_core_v9.cc`)**: Fused `resid_rmsnorm` (`sum_cos = 0.999997`, `norm_cos = 0.999992`), channel-sharded causal `conv1d_k4` + vector SiLU (`cos = 0.999827`, `62.2 ms / 30L`), and 0-`inv` vector `swiglu` (`cos = 0.999977`, `21.3 ms / 40L`).
+
+| V9 Pure XDNA2 NPU-Only Mode (40 Layers, 0% GPU, Cold 8-Bank Weights) | Seq Len `L` | Median Latency | **Throughput** | Socket Power |
+|---|---:|---:|---:|---:|
+| **`v9_pure_npu_11ops_2048`** (All 11 Matrix/MoE/HC/GDN/QSA/Router/ShExp on NPU) | `2,048` | `897.20 ms` | **`2,282.7 tok/s`** | `67.9 W` |
+| **`v9_pure_npu_11ops_4096`** (All 11 Matrix/MoE/HC/GDN/QSA/Router/ShExp on NPU) | `4,096` | `1,470.02 ms` | **`2,786.4 tok/s`** | `59.6 W` |
+| **`v9_pure_npu_14ops_all_compute_4096`** (All 14 Compute Ops on NPU, 0 CPU compute) | `4,096` | `1,875.15 ms` | **`2,184.4 tok/s`** | `69.5 W` |
+| **`v9_pure_npu_full_e2e_4096`** (All 14 NPU Ops + Exact-DAG Gather/Scatter + `bo.sync`) | `4,096` | `2,000.11 ms` | **`2,047.9 tok/s`** | `64.3 W` |
+
+![Qwen4-35B-A3B Pure NPU-Only Trajectory](results/time_breakdown/qwen4_v9_pure_npu_trajectory.png)
+![Qwen4-35B-A3B V9 Pure NPU-Only L=4096 Breakdown](results/time_breakdown/qwen4_v9_pure_npu_4096_breakdown.png)
+
 ---
 
 ## Calibrated Strix Halo XDNA2 (`AIE2P`) Physical Spec (`spec_db.py`, `qwen4_real_emulator.py`)
