@@ -1,0 +1,33 @@
+{
+  "label": "v16_full_p3_prof",
+  "ops": "",
+  "ubatch": 512,
+  "profile": true,
+  "extra_env": {
+    "LLAMA_XDNA_FULL_PREFILL": "1",
+    "LLAMA_XDNA_FULL_PROFILE": "1"
+  },
+  "pp1_n": 21158,
+  "pp1_ms": 19724.6,
+  "pp1_tps": 1072.7,
+  "tg_n": 256,
+  "tg_tps": 87.27,
+  "draft_acc": 163,
+  "draft_n": 275,
+  "smu_pp1": {
+    "npuclk_med": 1779.0,
+    "npuclk_max": 1805.0,
+    "gfxclk_med": 2879.0,
+    "socket_w_med": 86.2,
+    "gfx_act_med": 1.0
+  },
+  "smu_dec": {
+    "npuclk_med": 1791.0,
+    "npuclk_max": 1804.0,
+    "gfxclk_med": 2885.5,
+    "socket_w_med": 123.2,
+    "gfx_act_med": 1.0
+  },
+  "sample": "This excerpt contains six unrelated biographical and encyclopedic articles, most of them drawn from Wikipedia-style entries (with the characteristic \"@-@\" artifacts from text proce",
+  "profile_text": "[XDNA-FULL-PREFILL PROFILE] calls=1 tokens=21154 total=12716.8 ms (1663.5 tok/s) | w_load=6008.4 ms\n  emb+ple=1426.0 | hc=3035.2 (prep=1436.3 dn=481.9 mid=48.3 up=442.8 post=625.7)\n  gdn(qkv=791.7 prep=249.6 wy=355.8 out=462.7)\n  qsa(kvi+q+idx=925.2 fa=1778.2 [pack=207.7 npu=1570.6 unp=48.8] out=92.5)\n  ffn(shexp+rtr=702.5 moe_gu=1458.2 [wait=864.7] moe_dn=977.1 [wait=686.8] comb=44.4) | head=25.8\n  moe_buckets(b8p8=250 b16p4=108 b64p2=9 b32p2=31 b64p1=40 b64rp4=13 b16rp4=13 b64rp2=29)"
+}

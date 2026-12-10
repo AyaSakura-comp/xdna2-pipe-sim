@@ -1,0 +1,43 @@
+{
+  "label": "v16_full_p3_prod",
+  "ops": "",
+  "ubatch": 512,
+  "profile": false,
+  "extra_env": {
+    "LLAMA_XDNA_FULL_PREFILL": "1",
+    "LLAMA_XDNA_FULL_PROFILE": "0"
+  },
+  "pp4k_n": 3833,
+  "pp4k_ms": 2697.6,
+  "pp4k_tps": 1420.9,
+  "tg4k_tps": 80.29,
+  "smu_4k": {
+    "npuclk_med": 1796.0,
+    "npuclk_max": 1804.0,
+    "gfxclk_med": 2898.0,
+    "socket_w_med": 97.6,
+    "gfx_act_med": 1.0
+  },
+  "pp21k_n": 21162,
+  "pp21k_ms": 13373.7,
+  "pp21k_tps": 1582.4,
+  "smu_21k": {
+    "npuclk_med": 1792.0,
+    "npuclk_max": 1809.0,
+    "gfxclk_med": 2870.0,
+    "socket_w_med": 99.1,
+    "gfx_act_med": 1.0
+  },
+  "tg21k_n": 256,
+  "tg21k_tps": 109.62,
+  "draft_acc": 173,
+  "draft_n": 246,
+  "smu_dec": {
+    "npuclk_med": 1788.0,
+    "npuclk_max": 1803.0,
+    "gfxclk_med": 2886.0,
+    "socket_w_med": 122.7,
+    "gfx_act_med": 1.0
+  },
+  "sample": "This excerpt contains five distinct biographical and historical articles, each focusing on a different subject.  **1. Robert Boulter (Actor)** This section details the career of En"
+}

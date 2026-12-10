@@ -106,6 +106,29 @@ Continuing the closed-loop `/xdna-opt` cycle across **all 4 remaining compute-bo
 ![Qwen4-35B-A3B V15 Continuous 20K 3900+ TPS Trajectory & Waterfall](results/qwen4_v15_3900tps_trajectory.png)
 ![Qwen4-35B-A3B V15 Breakdown & Calibrated Real-ELF Simulator Parity](results/qwen4_v15_breakdown_and_sim_parity.png)
 
+### 8. Live Production `llama-server` Full-Trunk 100% Pure-NPU Prefill (`V16 Pass 4D`, `2,107.7 tok/s` Live HTTP E2E / `2,255.6 tok/s` Trunk, `0% GPU` Prefill + `109.5 tok/s` GPU MTP-3 Decode, `-0.17%` Err / `0.95%` MAPE!)
+Bringing the full V15 pure-NPU kernel stack directly into live `llama.cpp` (`llama.cpp-qwen4-npu-gpu`, `LLAMA_XDNA_FULL_PREFILL=1`, **60 multi-length pure-NPU kernels merged in `qwen4_llama_prefill_v16.elf`**) with **0% GPU prefill** (`gfx_act_med = 1.0%`, `npuclk = 1,786–1,806 MHz`, `socket_w = 105 W`) and **100% untouched RDNA 3.5 GPU MTP-3 Decode** (`109.5 tok/s`, `acc 170/252 = 67.5%`):
+
+- **V14.1 Full-FP32 Post-`vexp2` Bitwise-Masked QSA FlashAttention ASM (`qsa_fa_h224`, `-343 ms` NPU)**: Compacts `fa_hex_noncausal_masked_asm` to `1,508c / KV-tile` (`16,000 B <= 16,384 B`) using `vsel.16` post-`vexp2` bit-masking (`z_x6` avoiding AIE2P `x0..x3`/`ex0..ex3` aliasing — `100.00%` bit-identical to V12, `DENSE_CAUSAL = 0.999695`, `QSA_4POOL_SPARSE = 0.999753`, `0 NaN` across 6 huge-logit torture tests), cutting 10L QSA NPU from `1,570.2 → 1,226.9 ms`.
+- **Stage C 10-Tier Dynamic Capacity-Bucketed MoE W4 + Architecture Z Lossless BF16 (`moe_gu/dn`, `-591 ms` vs Pass 2)**: 20 dynamic MoE ELFs (`b8p8..b64rp2`, `417` dispatches/40L) overlapped asynchronously with 16T Zen 5 `gather_moe_gu_nc` and **Architecture Z lossless native AVX-512 BF16** (`_mm512_cvtne2ps_pbh`, exact BFP16EBS8 exponent+mantissa match, zero atomic scatter, pure-NT `_mm512_stream_si512` with ZERO `clflushopt` on CPU-only `moe_y_flat`).
+- **FP16 `res_hc` + Layer-39 Direct FP32 Flush + Split-NT / Pipelined `clflushopt` Coherence (`hc`, `-545 ms`)**: Halves 80× Hyper-Connection DRAM traffic (`346 MB` FP16 vs `693 MB` FP32) while flushing Layer 39 directly in FP32 to `ple_normed`, smashing **both** WikiText2 accuracy gates (**`8×512 PPL = 7.5120 <= 7.55`**, **`1×8192 PPL = 7.8646 <= 7.90`** — best PPL of the entire project!). Separating `_mm512_stream_si512` and `_mm_clflushopt` into two loops eliminates Zen 5 WC-buffer serialization while honoring Strix Halo's mandatory `amdxdna` `host_only` BO coherence law (`-147 ms` trunk!).
+- **8T Parallel `madvise` PLE Prefetch (`emb+ple`, `1,565 → 96.3 ms`, `16.3×`) + Run-Coalesced SDMA KV Write + AVX-512 FP16 QSA Indexer (`qsa_idx`, `996 → 386 ms`, `2.58×`)**.
+- **V16 Real-ELF Live-Server Simulator (`qwen4_v16_llama_emulator.py`, `1.5 s`, 30 Active ELFs / 60 Merged)**: Inherits V15 Laws #1–#5 and adds V16 Stateful `gdn_wy_step` wrapper cycles, V14.1 sparse mask broadcast sync skew (`k_eff = 1.80`), Zen 5 `clflushopt` 198 MB W→R turnaround on `w8_hc_down_p84`, `16T` `invalidate_from_device`, and the live `llama-server` MTP-3 drafter envelope — achieving **`0.95%` 14-subsystem MAPE**, **`-0.18%` internal trunk error**, and **`-0.17%` live HTTP E2E error**!
+
+| Live `llama-server` Qwen4-35B-A3B (`L = 21,154`, `0% GPU` Prefill) | Internal Trunk (`prof`) | **Live HTTP E2E (`prod`)** | 4K HTTP (`prod`) | 21K GPU MTP-3 Dec | WikiText2 PPL (`8×512 / 1×8192`) |
+|---|---:|---:|---:|---:|---|
+| **V15 Single-Op Baseline** (`ub=4096, ops=moe,dense`) | — | `18,049 ms` (**`1,172.5 tok/s`**) | `1,184.0 tok/s` | `101.8 tok/s` | — |
+| **V16 Iter 0** (First Full-Trunk Pure-NPU) | `42,174.9 ms` (`501.6 tok/s`) | — | — | `98.1 tok/s` | — |
+| **V16 Pass 2** (Stage B+C, QSA V13, 8-Tier MoE) | `13,697.2 ms` (`1,544.4 tok/s`) | — | — | `103.5 tok/s` | — |
+| **V16 Pass 3** (Async MoE-DN + AVX-512 HC + SDMA KV) | `12,716.8 ms` (`1,663.5 tok/s`) | `13,373.7 ms` (`1,582.4 tok/s`) | `1,420.9 tok/s` | `109.6 tok/s` | `7.547 / 7.868` |
+| **V16 Pass 4B** (8T `madvise` PLE + QSA Idx SIMD) | `11,471.3 ms` (`1,844.1 tok/s`) | `11,982.1 ms` (`1,766.1 tok/s`) | `1,575.8 tok/s` | `103.5 tok/s` | `7.552 / 7.859` |
+| **V16 Pass 4C** (V14.1 QSA ASM + Arch-Z BF16 + 10-Tier MoE) | `9,525.6 ms` (`2,220.7 tok/s`) | `10,161.8 ms` (`2,082.5 tok/s`) | **`1,688.4 tok/s`** | `106.2 tok/s` | **`7.512 / 7.865`** |
+| **V16 Pass 4D Final** (+ Split-NT/`clflushopt` + L1D `hc_prep`) | **`9,378.2 ms` (`2,255.6 tok/s`)** | **`10,040.3 ms` (`2,107.7 tok/s`, `1.80×`)** | `1,639.6 tok/s` | **`109.5 tok/s`** | **`7.512 / 7.865` (PASS!)** |
+| **V16 Real-ELF Simulator** (`qwen4_v16_llama_emulator.py`) | **`9,361.6 ms` (`-0.18%`, `0.95%` MAPE)** | **`10,023.6 ms` (`2,111.2 tok/s`, `-0.17%`)** | — | — | 30 Active ELFs / 60 Merged |
+
+![Qwen4-35B-A3B V16 Live llama-server Progression & Waterfall](results/qwen4_v16_llama_progression_waterfall.png)
+![Qwen4-35B-A3B V16 Live llama-server X-Ray Breakdown & Real-ELF Parity](results/qwen4_v16_llama_breakdown_and_sim_parity.png)
+
 ---
 
 ## Calibrated Strix Halo XDNA2 (`AIE2P`) Physical Spec (`spec_db.py`, `qwen4_real_emulator.py`)
@@ -141,6 +164,10 @@ xdna2-pipe-sim/
 ├── qwen4_v9_emulator.py            # Calibrated V9 14-op Pure-NPU emulator (L=4,096 & L=20,480)
 ├── qwen4_v14_emulator.py           # Calibrated V14 17-ELF Pure-NPU 20K emulator (-0.13% / +0.87% err, 1.08% E2E MAPE)
 ├── plot_qwen4_v14_report.py        # V9->V14 3,567 tok/s trajectory, waterfall & calibrated parity chart plotter
+├── qwen4_v15_emulator.py           # Calibrated V15 17-ELF Pure-NPU 20K emulator (-0.40% err, 0.87% E2E MAPE, 3,811 tok/s)
+├── plot_qwen4_v15_report.py        # V9->V15 3,927/3,811 tok/s trajectory, waterfall & parity chart plotter
+├── qwen4_v16_llama_emulator.py     # Calibrated V16 60-kernel Live `llama-server` 21K emulator (-0.17% err, 0.95% MAPE, 2,108 tok/s E2E)
+├── plot_qwen4_v16_report.py        # V16 Live `llama-server` Pass 2->4D progression, waterfall & Real-ELF parity plotter
 ├── qwen4_hw_trace.py               # Real production Qwen4 kernel EventTime + EventPC silicon tracer
 ├── bench_qwen4_isolated.py         # Isolated per-op Full-ELF vs xclbin PDI-tax benchmark harness
 ├── plot_codesign_summary.py        # Co-design trajectory plotter

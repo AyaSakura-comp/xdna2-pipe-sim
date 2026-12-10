@@ -1,0 +1,43 @@
+{
+  "label": "v16_full_p4d_prod2",
+  "ops": "",
+  "ubatch": 512,
+  "profile": false,
+  "extra_env": {
+    "LLAMA_XDNA_FULL_PREFILL": "1",
+    "LLAMA_XDNA_FULL_PROFILE": "0"
+  },
+  "pp4k_n": 3833,
+  "pp4k_ms": 2337.7,
+  "pp4k_tps": 1639.6,
+  "tg4k_tps": 88.86,
+  "smu_4k": {
+    "npuclk_med": 1785.0,
+    "npuclk_max": 1801.0,
+    "gfxclk_med": 2899.0,
+    "socket_w_med": 102.3,
+    "gfx_act_med": 1.0
+  },
+  "pp21k_n": 21162,
+  "pp21k_ms": 10040.3,
+  "pp21k_tps": 2107.7,
+  "smu_21k": {
+    "npuclk_med": 1786.0,
+    "npuclk_max": 1805.0,
+    "gfxclk_med": 2868.0,
+    "socket_w_med": 105.0,
+    "gfx_act_med": 1.0
+  },
+  "tg21k_n": 256,
+  "tg21k_tps": 109.48,
+  "draft_acc": 170,
+  "draft_n": 252,
+  "smu_dec": {
+    "npuclk_med": 1788.0,
+    "npuclk_max": 1797.0,
+    "gfxclk_med": 2890.0,
+    "socket_w_med": 128.7,
+    "gfx_act_med": 1.0
+  },
+  "sample": "This excerpt contains several distinct biographical and historical articles, likely sourced from a database like Wikipedia. Here is a summary of the main topics covered in the text"
+}

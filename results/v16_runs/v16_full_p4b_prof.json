@@ -1,0 +1,33 @@
+{
+  "label": "v16_full_p4b_prof",
+  "ops": "",
+  "ubatch": 512,
+  "profile": true,
+  "extra_env": {
+    "LLAMA_XDNA_FULL_PREFILL": "1",
+    "LLAMA_XDNA_FULL_PROFILE": "1"
+  },
+  "pp1_n": 21158,
+  "pp1_ms": 19054.4,
+  "pp1_tps": 1110.4,
+  "tg_n": 256,
+  "tg_tps": 99.38,
+  "draft_acc": 169,
+  "draft_n": 257,
+  "smu_pp1": {
+    "npuclk_med": 1777.0,
+    "npuclk_max": 1807.0,
+    "gfxclk_med": 2866.0,
+    "socket_w_med": 94.9,
+    "gfx_act_med": 1.0
+  },
+  "smu_dec": {
+    "npuclk_med": 1787.0,
+    "npuclk_max": 1797.0,
+    "gfxclk_med": 2886.0,
+    "socket_w_med": 129.8,
+    "gfx_act_med": 1.0
+  },
+  "sample": "This excerpt contains six separate biographical and encyclopedic articles, most of them drawn from Wikipedia-style entries. Here's a summary of each:  **Robert Boulter** \u2014 An Engli",
+  "profile_text": "[XDNA-FULL-PREFILL PROFILE] calls=1 tokens=21154 total=11471.3 ms (1844.1 tok/s) | w_load=6497.9 ms\n  emb+ple=532.1 (emb=10.2 gath=23.9 npu=22.4 post=44.8) | hc=2595.4 (prep=811.7 dn=496.7 mid=51.7 up=433.3 post=801.8)\n  gdn(qkv=788.0 prep=280.6 wy=353.8 out=488.2)\n  qsa(kvi+q+idx=829.1 [unp=513.2 kvp=24.6 idx=232.0 top=43.5] fa=1733.0 [pack=162.8 npu=1570.2 unp=57.8] out=91.1)\n  qsa_masks(flg0=298829 flg1=20211 flg2=1152820 | p1=223317 p2=235059 p3=694444)\n  ffn(shexp+rtr=535.7 moe_gu=1491.6 [wait=853.1] moe_dn=1538.3 [wait=151.0] comb=11.1) | head=36.5\n  moe_buckets(b8p8=251 b16p4=109 b64p2=9 b32p2=31 b64p1=40 b64rp4=11 b16rp4=10 b64rp2=28)"
+}

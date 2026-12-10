@@ -1,0 +1,33 @@
+{
+  "label": "v16_full_p4c_prof",
+  "ops": "",
+  "ubatch": 512,
+  "profile": true,
+  "extra_env": {
+    "LLAMA_XDNA_FULL_PREFILL": "1",
+    "LLAMA_XDNA_PROFILE": "1"
+  },
+  "pp1_n": 21158,
+  "pp1_ms": 17157.3,
+  "pp1_tps": 1233.2,
+  "tg_n": 256,
+  "tg_tps": 97.93,
+  "draft_acc": 169,
+  "draft_n": 256,
+  "smu_pp1": {
+    "npuclk_med": 1755.0,
+    "npuclk_max": 1805.0,
+    "gfxclk_med": 2877.5,
+    "socket_w_med": 96.0,
+    "gfx_act_med": 1.0
+  },
+  "smu_dec": {
+    "npuclk_med": 1794.5,
+    "npuclk_max": 1806.0,
+    "gfxclk_med": 2890.5,
+    "socket_w_med": 117.8,
+    "gfx_act_med": 1.0
+  },
+  "sample": "This excerpt contains four separate biographical/encyclopedic articles, each with its own subject matter:  **1. Robert Boulter \u2014 English actor** A film, television and theatre acto",
+  "profile_text": "[XDNA-FULL-PREFILL PROFILE] calls=1 tokens=21154 total=9525.6 ms (2220.7 tok/s) | w_load=6530.6 ms\n  emb+ple=105.5 (emb=9.0 gath=23.4 npu=22.4 post=50.5) | hc=2583.9 (prep=945.9 dn=500.3 mid=47.8 up=441.1 post=648.8)\n  gdn(qkv=795.0 prep=266.6 wy=363.3 out=482.5)\n  qsa(kvi+q+idx=389.0 [unp=77.3 kvp=22.3 idx=230.0 top=42.4] fa=1393.6 [pack=162.1 npu=1231.4 unp=54.5] out=92.8)\n  qsa_masks(flg0=298931 flg1=20107 flg2=1152822 | p1=222851 p2=234484 p3=695487)\n  ffn(shexp+rtr=496.5 moe_gu=1331.3 [wait=828.7] moe_dn=999.5 [wait=210.2] comb=28.5) | head=26.7\n  moe_buckets(b8p8=150 b16p6=58 b16p4=37 b32p3=41 b64p2=1 b32p2=35 b64p1=40 b64rp4=16 b16rp4=14 b64rp2=25)"
+}
