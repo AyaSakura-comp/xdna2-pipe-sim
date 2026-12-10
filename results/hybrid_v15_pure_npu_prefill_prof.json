@@ -1,0 +1,30 @@
+{
+  "label": "v15_npu_pure_prof",
+  "ops": "moe,dense",
+  "ubatch": 4096,
+  "profile": true,
+  "extra_env": {},
+  "pp1_n": 21158,
+  "pp1_ms": 24852.0,
+  "pp1_tps": 851.4,
+  "tg_n": 256,
+  "tg_tps": 95.49,
+  "draft_acc": 162,
+  "draft_n": 276,
+  "smu_pp1": {
+    "npuclk_med": 1792.0,
+    "npuclk_max": 1808.0,
+    "gfxclk_med": 2896.0,
+    "socket_w_med": 90.1,
+    "gfx_act_med": 1.0
+  },
+  "smu_dec": {
+    "npuclk_med": 1801.0,
+    "npuclk_max": 1806.0,
+    "gfxclk_med": 2897.0,
+    "socket_w_med": 118.0,
+    "gfx_act_med": 1.0
+  },
+  "sample": "This excerpt contains six unrelated biographical/encyclopedic articles, most of them drawn from Wikipedia-style entries (with characteristic \"@-@\" hyphenation artifacts). The main ",
+  "profile_text": "[XDNA-PREFILL PROFILE]\n  Weight cache: hits=200 misses=0 load=6875.7 ms total_w=17.27 GiB\n  MoE  calls=240 total=7831.6 ms (gpu_prev=484.7 d2h+h2d=207.2 part=106.4 quant=120.7 gath0=300.6 | main=4030.8 [gu0=1203.0 gu1=1187.6 dn0=822.1 dn1=818.0] sc1=187.5 | ov=2311.2 [plan=82.0 gu=1299.0 dn=930.2 jobs=8355 batches=440])\n       pairs=6769280 overflow=2572326 (38.000%) max_exp_load=3942\n       exp_load_hist: [0]=12872(0.0%p) [1..32]=21216(3.5%p) [33..64]=6783(4.7%p) [65..128]=6918(9.5%p) [129..256]=6543(17.7%p) [257..512]=4286(22.4%p) [513..1024]=1842(19.2%p) [1025..2048]=817(16.8%p) [2049+]=163(6.1%p)\n       ov_tiers: hot16_p4=172 hot32_p2=68 ov32_rp8=134 ov16_rp8=38 ov16_rp4=28\n  Dense calls=960 total=8288.4 ms (gpu_prev=2188.6 pack+d2h=1838.8 nt_cp=0.0 npu_run=2043.1 bo_sync=0.0 cp_y=0.0 h2d+unpk=2203.5)\n    gdn_qkv      calls= 180 lnch= 210 tot= 2699.1 (prev= 472.0 pack=192.8 nt=  0.0 npu= 864.5 sync=  0.0 cpy=  0.0 unpk=1160.8)\n    out          calls= 240 lnch= 280 tot= 3732.4 (prev=1518.4 pack=1315.9 nt=  0.0 npu= 531.4 sync=  0.0 cpy=  0.0 unpk=361.6)\n    qsa_q        calls=  60 lnch=  70 tot=  665.3 (prev= 150.3 pack= 54.4 nt=  0.0 npu= 205.0 sync=  0.0 cpy=  0.0 unpk=255.6)\n    shexp_dn     calls= 240 lnch= 280 tot=  511.4 (prev=   0.5 pack= 53.7 nt=  0.0 npu= 199.9 sync=  0.0 cpy=  0.0 unpk=257.2)\n    shexp_gu     calls= 240 lnch= 280 tot=  680.2 (prev=  47.5 pack=222.0 nt=  0.0 npu= 242.3 sync=  0.0 cpy=  0.0 unpk=168.3)\n  Between-hook host/CPU gaps (total=1314.9 ms):\n    gdn_qkv->out             n= 180 tot=   40.4 ms (avg=0.22 ms)\n    moe->shexp_gu            n= 240 tot=    8.3 ms (avg=0.03 ms)\n    out->moe                 n= 240 tot=   40.2 ms (avg=0.17 ms)\n    qsa_q->out               n=  60 tot=   14.3 ms (avg=0.24 ms)\n    shexp_dn->gdn_qkv        n= 179 tot= 1192.1 ms (avg=6.66 ms)\n    shexp_dn->qsa_q          n=  60 tot=   16.1 ms (avg=0.27 ms)"
+}

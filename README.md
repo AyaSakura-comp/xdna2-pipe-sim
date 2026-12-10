@@ -2,7 +2,7 @@
 
 A silicon-calibrated **DMA → MemTile → AXI4-Stream → L1 SRAM Bank → 7-Slot VLIW Core → Cascade → DMA** discrete-event pipeline simulator, per-PC Peano ELF instruction analyzer, `EventTime` + `EventPC` hardware trace aligner, and 32-thread parallel full-model emulator for **AMD XDNA2 (`AIE2P` / Ryzen AI MAX+ 395 Strix Halo, 8×4 array)**.
 
-Companion to [`rdna35-roofline-estimator`](https://github.com/AyaSakura-comp/rdna35-roofline-estimator) and [`xdna2-llm-wiki`](https://github.com/AyaSakura-comp/xdna2-llm-wiki).
+Companion to [`qwen4-npu-prefill`](https://github.com/AyaSakura-comp/qwen4-npu-prefill), [`rdna35-roofline-estimator`](https://github.com/AyaSakura-comp/rdna35-roofline-estimator), and [`xdna2-llm-wiki`](https://github.com/AyaSakura-comp/xdna2-llm-wiki).
 
 ![Qwen4-35B-A3B V4 -> V5 -> V6 Roofline Closure](results/qwen4_v6_roofline_closure.png)
 
@@ -86,6 +86,25 @@ Through closed-loop `/xdna-opt` profiling, Peano ISA/VLIW redesign, IRON dataflo
 
 ![Qwen4-35B-A3B V14 Continuous 20K 3500+ TPS Trajectory & Waterfall](results/qwen4_v14_3500tps_trajectory.png)
 ![Qwen4-35B-A3B V14 Breakdown & Calibrated Real-ELF Simulator Parity](results/qwen4_v14_breakdown_and_sim_parity.png)
+
+### 7. Pushing Toward `4,000 tok/s` Continuous `L = 20,480` Pure AMD XDNA2 NPU-Only (`V15`, Zero GPU, `-0.40%` Err / `0.87%` MAPE!)
+Continuing the closed-loop `/xdna-opt` cycle across **all 4 remaining compute-bound subsystems** (0% GPU, `gfx_act_pct = 1.0%`, cold 8-bank DRAM weights, `qwen4_20480_v15.elf` 17-kernel merged ELF):
+
+- **QSA FlashAttention V12 (`fa_hex_noncausal_asm`, `-238.8 ms`)**: Stackless 3-pair register-resident ASM fast path (`99.1%` of KV tiles) eliminates `s_buf`/`pa_a`/`pa_b` L1 traffic with direct FP32 `dm0..dm3` softmax + overlapped `II=6` PV & `dm4` `l_update` (`1,397.7 → 1,158.9 ms / 10L`, `min_head_cos = 0.999705, nan = 0`).
+- **MoE W4 V15b (`II=20` 4-Stage Rotating SwiGLU + `fill@4`, `-74.2 ms` `moe_gu`, `-14.8 ms` `moe_dn`)**: Moving constants to `lfl0/lfh0/lfl1/lfh1` + permanent `dm4=c0_f32` achieves `LDA ∩ LDB = ∅` (0 dual-load conflicts inside SwiGLU, `zloop=(80, 4)`), shrinking `moe_gu` `846.6 → 772.4 ms` (`min_cos >= 0.999981, nan = 0`).
+- **Dense W8 V15 (`fill@4, fill_dist=8, fill_ov=0, ov=5`, `-36 ms` across 5 projections)**: Zero-FIFO-stall inner loop (`-13 cyc/pair`) across `gdn_qkv`, `qsa_qkv`, `attn_ssm_out1`, `shexp_rtr_gu`, `shexp_down` (`cos >= 0.999981`).
+- **GDN WY V15 Fully-Fused Pure-ASM (`98.54%` of `R1_DDR` Ceiling)**: Fused `matmul_state_sub_trans_bfp_asm` + `matmul_state_out_asm` (compact 16-cycle ZOL `lc=3`, `r24/r25: 0→64→0`) + `gemm_16_mat_bfp16_asm` + `gemm_16_mat_f32_8_asm` + pre-folded `SCALE_F` reaches `7.750 ms/L` vs `SKIP_MAC` `R1_DDR` hardware floor `7.637 ms/L` (`68.65 GB/s`, `min_cos = 0.999595`, `text = 16,320 B <= 16,384 B`, `SPILL = 0`).
+- **V15 Real-ELF Simulator (`qwen4_v15_emulator.py`, `692 ms` runtime, ZERO fudge factors)**: Adds zero-free-parameter **LPDDR5X asymmetric R/W convex hull** (`alpha_rw = 0.418, alpha_wr = 0.180`, matching `gdn_wy` `SKIP_MAC` floor to `1.0%`), **ELF symbol-table L1 `4 × 16 KiB` bank collision extraction** (`nm -n`), and **exact `jnz` trampoline-loop CFG evaluation** — achieving **`-0.33%` err / `1.25%` MAPE** on All-Compute and **`-0.40%` err / `0.87%` MAPE** on Full-E2E!
+
+| Continuous `L = 20,480` Pure XDNA2 NPU-Only (40L, 0% GPU) | Real Silicon Wall | **Silicon TPS** | Real-ELF Sim (`qwen4_v15_emulator.py`) | Total Err | Bucket MAPE | SMU (`npuclk / socket_w / gfx%`) |
+|---|---:|---:|---:|---:|---:|---|
+| **V14 All-Compute** (13 Ops, Single-ELF) | `5,579.3 ms` | `3,670.7 tok/s` | `5,571.9 ms` *(v14)* | `-0.13%` | `2.60%` | `1810 MHz / 54.6–61.0 W / 1.0%` |
+| **V14 Full-E2E** (17 ELFs + 2-Half Overlap) | `5,742.1 ms` | `3,566.7 tok/s` | `5,792.3 ms` *(v14)* | `+0.87%` | `1.08%` | `1810 MHz / 66.9–70.1 W / 1.0%` |
+| **V15 All-Compute** (13 Ops, Single-ELF) | **`5,215.0 ms`** | **`3,927.1 tok/s`** (`2.31×` vs V9) | **`5,198.0 ms`** | **`-0.33%`** | **`1.25%`** | `1788–1810 MHz / 64.5 W / 1.0%` |
+| **V15 Full-E2E** (17 ELFs + 2-Half Overlap) | **`5,373.7 ms`** | **`3,811.2 tok/s`** (`2.36×` vs V9) | **`5,351.9 ms`** | **`-0.40%`** | **`0.87%`** | `1810 MHz / 76.0 W / 1.0%` |
+
+![Qwen4-35B-A3B V15 Continuous 20K 3900+ TPS Trajectory & Waterfall](results/qwen4_v15_3900tps_trajectory.png)
+![Qwen4-35B-A3B V15 Breakdown & Calibrated Real-ELF Simulator Parity](results/qwen4_v15_breakdown_and_sim_parity.png)
 
 ---
 

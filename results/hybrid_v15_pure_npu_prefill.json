@@ -1,0 +1,40 @@
+{
+  "label": "v15_npu_pure_ub4k",
+  "ops": "moe,dense",
+  "ubatch": 4096,
+  "profile": false,
+  "extra_env": {},
+  "pp4k_n": 3833,
+  "pp4k_ms": 3237.5,
+  "pp4k_tps": 1184.0,
+  "tg4k_tps": 99.22,
+  "smu_4k": {
+    "npuclk_med": 1803.0,
+    "npuclk_max": 1807.0,
+    "gfxclk_med": 2897.0,
+    "socket_w_med": 95.3,
+    "gfx_act_med": 1.0
+  },
+  "pp21k_n": 21162,
+  "pp21k_ms": 18048.8,
+  "pp21k_tps": 1172.5,
+  "smu_21k": {
+    "npuclk_med": 1796.0,
+    "npuclk_max": 1807.0,
+    "gfxclk_med": 2894.0,
+    "socket_w_med": 97.2,
+    "gfx_act_med": 1.0
+  },
+  "tg21k_n": 256,
+  "tg21k_tps": 101.82,
+  "draft_acc": 167,
+  "draft_n": 264,
+  "smu_dec": {
+    "npuclk_med": 1803.0,
+    "npuclk_max": 1808.0,
+    "gfxclk_med": 2897.0,
+    "socket_w_med": 118.6,
+    "gfx_act_med": 1.0
+  },
+  "sample": "This excerpt contains six distinct biographical and historical articles, each covering a different subject:  **1. Robert Boulter** \u2014 A British actor whose career spanned theatre, t"
+}
