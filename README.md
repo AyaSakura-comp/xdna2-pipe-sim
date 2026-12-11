@@ -329,6 +329,73 @@ NPU extra `+0.15 / +0.33 ms` per 84 passes over the standalone array law, scaled
 
 ![HC with post on the NPU, measured vs simulated](results/qwen4_hc_upgm_ab.png)
 
+### 13. V18a: accurate sigmoid in hand-scheduled ASM, HC post on the NPU by default (live 21K `-248 ms`)
+
+The post core now computes `sigmoid` from a lookup table (512 segments of `1/32` over `[-8, 8)`, slope + offset pairs)
+in a modulo-scheduled ASM loop (`gen_hc_gm_asm.py`: 8 steps per call, II = 29, cascade read, LUT gather, BFP16 `xn`
+decode and the fp32 sum in one schedule; the `s = 3` variant pushes the BFP16 output). P = 84 standalone: `5.80 ms`,
+cos `0.99998`, gain `1.00002` (native-tanh core `5.34 ms`, gain `1.0023`).
+
+Silicon laws found on the way:
+
+- **LUT bank law**: the two tables must sit in different 16 KiB quarters of the core data memory (`alignas(16384)`).
+  In the same quarter every `vldb.4x64` gather costs one extra cycle: `7.03 -> 5.81 ms` at P = 84. With the tables
+  apart, a run with plain loads instead of the gathers (wrong values) takes the same time, so aligned gathers are free
+  on random data.
+- **The gathers are data dependent**: P = 84 takes `5.87 ms` with gates `~N(0, 1.15)` or all equal, `7.43 ms` with
+  gates `~N(0, 0.26)`, `8.46 ms` with gates `~N(0, 3.8)`; the native-tanh core is `5.34 ms` for all. Live gates cost
+  `~6.8 ms` per P = 84 run (mode 2 `up` = `541 ms` / 80). Open item: give each gather lane its own table copy in its
+  own bank.
+- `vshuffle` into an `x` register forwards through the MV bypass: the slope shuffle must not issue before the offset
+  shuffle has read the source (a one-cycle swap broke the `s = 3` variant: cos `0.9925`).
+- The 4 cascade reads of a step in 4 consecutive cycles are not faster than spread reads (`5.84` vs `5.81 ms`).
+
+Cascade coupling model (`hc_post_cascade_model.py`): GEMM core = C compute cycles + 16 pushes per block, FIFO depth D,
+post core = static bundle stream with a refill penalty after an empty-FIFO stall. One fit (C = 193, D = 11, 6 cycles)
+covers drain-only `5.19`, native `5.39`, LUT `5.81`, LUT clustered `5.84 ms` within `-2.3 .. +1.9%`.
+
+Live (V18a ELF, lean test server, interleaved 21K runs, 12-12):
+
+| Window | Arm | HTTP prefill | trunk | HC | prep | dn | mid | up | post |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| w3 (4 + 4) | mode 1 (post on CPU) | `9,112 ms` | `8,517` | `1,924` | `919` | `38` | `52` | `136` | `766` |
+| w3 | **mode 3 (post on NPU)** | **`8,865 ms`** (`2,387 tok/s`) | **`8,292`** | **`1,724`** | `1,023` | `88` | `47` | `348` | `187` |
+| w4 (3 + 3) | mode 2 (sequential) | noisy | | `2,079` | `910` | `350`* | `57` | `541` | `178` |
+| w4 | mode 3 | noisy | | `1,737` | `1,031` | `84` | `50` | `352` | `194` |
+
+\* median (one run had the `+132 ms` hc_down stall). Mode 3 vs mode 1: HTTP `-248 ms` mean (`-233` median). The gain
+is smaller than the native-tanh window (`-616 ms`): in this window the CPU post was `~200 ms` faster, and the LUT core
+is slower live (above). WikiText2 at 12K x 3: `6.3771` (CPU post) -> `6.3802` (native tanh: `6.3976`); 8x512 `7.512`
+and 1x8192 `7.8646` do not change (the NPU post runs on P = 84 calls only). Mode 3 + V18a ELF are the default since
+llama.cpp-xdna-npu `d56ce0a`.
+
+Calibration (`qwen4_hc_upgm_model.py check_v18a`): fitted on mode 2 of w4, the live extra per P = 84 run is `+0.20 ms`
+(dn) and `+1.00 ms` (up; native core `+0.33`). Mode 3 out of sample: `1,717 ms` vs `1,737` (w4, `-1.2%`) and
+`1,724` (w3, `-0.4%`).
+
+### 14. Plan: every prefill op on the NPU (`qwen4_all_npu_plan.py`)
+
+Steps in work order, each moving one group from its live time to its live-roofline T2 time (section 10):
+
+| Step | What moves to the NPU | Saving | 21K after |
+|---|---|---:|---:|
+| now | live V18 (HC post on the CPU) | | `9,112 ms` |
+| A | HC post (done, measured) | `248` | `8,865` |
+| C | router + shared-expert gate as extra columns of `w8_shexp_gu`, SwiGLU, top-8 | `276` | `8,589` |
+| F | MTP drafter (blk.40) prefill with the trunk kernels instead of the GPU | `322` | `8,266` |
+| E | QSA indexer + top-512 + RoPE + Q/mask pack + output unpack | `394` | `7,872` |
+| D | GDN conv1d + SiLU + L2 norm and gated RMSNorm as GEMM epilogues; `gdn_wy` at V15 speed | `455` | `7,417` |
+| B | HC prep + mid inside a single-pass HC kernel | `663` | `6,755` |
+| G | MoE kernels that skip padding, larger buckets, GU + DN in one launch | `726` | `6,028` |
+| H | PLE post, LM head, per-layer glue | `182` | `5,846` |
+
+T2 = `6,023 ms` (`3,513 tok/s`). **Bandwidth caveat**: alone, the NPU moves at most `78 GB/s` (R + W), while CPU + NPU
+together reach `109 GB/s`. Memory-bound glue that only moves from the CPU to a separate NPU kernel gets slower: HC
+prep as its own NPU pass (R `res_hc` + combine, W `res_hc` + `xn`) is `~16-21 ms` per HC by the DDR law, `~1.2 s` per
+21K prefill of NPU time, about what the CPU spends on it today in parallel with the NPU. Steps B and D only pay off
+as single-pass kernels that keep `xn` / the conv output on chip (B's T2 uses the V15 `hc_fused` speed: `R res_hc`
++ op output, `W res_hc` + next input, `~10.4 ms` per HC).
+
 ---
 
 ## Calibrated Strix Halo XDNA2 (`AIE2P`) Physical Spec (`spec_db.py`, `qwen4_real_emulator.py`)

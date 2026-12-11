@@ -217,6 +217,32 @@ def hc_mode2_raw() -> dict:
     return per_prefill(hc_mode2)
 
 
+# ---- V18a (12-12 windows w3/w4): hc_upgm with the hand-scheduled LUT sigmoid (gen_hc_gm_asm.py) ----
+# Standalone silicon: P = 84 5.804 ms, P = 28 chunks 2.169 / 2.154 / 2.391 ms (native core: 5.337 / 2.021).
+# The LUT core is data dependent (vldb.4x64 gather bank conflicts): P = 84 takes 5.87 ms with gates ~N(0, 1.15) or all
+# equal, 7.43 ms with gates ~N(0, 0.26), 8.46 ms with gates ~N(0, 3.8); the live gates land at ~6.8 ms per P = 84 run.
+# Calibrated on mode 2 of window w4 (per-pass live extra), mode 3 is the out-of-sample check.
+UPGM_ACC_PTS = ((28, 2.238), (84, 5.804))
+MEAS_W4 = {
+    "2 1": dict(prep=909.7, dn=350.0, mid=56.9, up=541.2, post=177.6),            # dn = median of 3 (one +132 ms stall)
+    "3 1": dict(prep=1030.7, dn=83.9, mid=49.6, up=352.3, post=193.6, total=1737.3),
+}
+MEAS_W3_MODE3_TOTAL = 1723.5                    # window w3, 4 runs (same ELF, other A/B arm = CPU post)
+
+
+def check_v18a() -> dict:
+    global FIXED_LIVE
+    NPU["up"]["pp"] = slope(UPGM_ACC_PTS)
+    FIXED_LIVE = dict(dn=0.0, up=0.0)          # calibrate() measures the extra over the bare standalone law
+    cal = calibrate(MEAS_W4["2 1"])
+    FIXED_LIVE = cal["extra"]
+    p3 = per_prefill(hc_mode3, cpu=cal["cpu"], derive_gbs=cal["derive_gbs"])
+    NPU["up"]["pp"] = slope(UPGM_PTS)
+    FIXED_LIVE = dict(dn=0.0, up=0.0)
+    return dict(extra=cal["extra"], mode3=p3, err_w4=p3["total"] / MEAS_W4["3 1"]["total"] - 1,
+                err_w3=p3["total"] / MEAS_W3_MODE3_TOTAL - 1)
+
+
 def main():
     global FIXED_LIVE
     print("NPU laws:", {k: dict(pp=round(v["pp"], 4), fixed=FIXED_MS, mb_pp=round(v["mb_pp"], 2)) for k, v in NPU.items()})
@@ -253,6 +279,10 @@ def main():
         print(f"    mode 3 n_sub={n_sub:2d}:", per_prefill(hc_mode3, cpu=cal["cpu"], derive_gbs=cal["derive_gbs"], n_sub=n_sub)["total"])
     for pc in (14, 21, 28):
         print(f"    mode 3 chunk={pc:2d} passes:", per_prefill(hc_mode3, cpu=cal["cpu"], derive_gbs=cal["derive_gbs"], pc=pc)["total"])
+    v = check_v18a()
+    print(f"V18a (LUT sigmoid): live extra per P = 84 run dn {v['extra']['dn']:.3f} up {v['extra']['up']:.3f} ms; mode 3 "
+          f"{v['mode3']['total']:.0f} ms vs w4 {MEAS_W4['3 1']['total']:.0f} ({100 * v['err_w4']:+.1f}%), "
+          f"w3 {MEAS_W3_MODE3_TOTAL:.0f} ({100 * v['err_w3']:+.1f}%)")
 
 
 if __name__ == "__main__":

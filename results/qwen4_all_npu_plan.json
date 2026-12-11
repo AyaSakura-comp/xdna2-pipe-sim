@@ -1,0 +1,87 @@
+{
+ "tokens": 21162,
+ "t2_ms": 6023.3,
+ "t2_tps": 3513.4,
+ "live_now_ms": 8864.8,
+ "steps": [
+  {
+   "step": "now",
+   "ms": 9112.4,
+   "tps": 2322.3,
+   "note": "live V18 (HC post on the CPU)"
+  },
+  {
+   "step": "A",
+   "group": "HC",
+   "what": "HC post (gated mean, accurate LUT sigmoid) fused behind w8_hc_up",
+   "status": "measured",
+   "saving_ms": 247.6,
+   "ms": 8864.8,
+   "tps": 2387.2
+  },
+  {
+   "step": "C",
+   "group": "Shared expert + router",
+   "what": "router + shared-expert gate as extra columns of w8_shexp_gu, SwiGLU and top-8 on the NPU",
+   "status": "estimate",
+   "saving_ms": 276.0,
+   "ms": 8588.8,
+   "tps": 2463.9
+  },
+  {
+   "step": "F",
+   "group": "MTP drafter",
+   "what": "blk.40 (MTP drafter) prefill on the NPU with the trunk kernels instead of the GPU",
+   "status": "estimate",
+   "saving_ms": 322.3,
+   "ms": 8266.5,
+   "tps": 2560.0
+  },
+  {
+   "step": "E",
+   "group": "QSA attention",
+   "what": "indexer GEMM + top-512 + RoPE + Q/mask pack + output unpack on the NPU",
+   "status": "estimate",
+   "saving_ms": 394.2,
+   "ms": 7872.3,
+   "tps": 2688.2
+  },
+  {
+   "step": "D",
+   "group": "GDN",
+   "what": "conv1d + SiLU + L2 norm and gated RMSNorm as GEMM epilogues; gdn_wy back to the V15 speed",
+   "status": "estimate",
+   "saving_ms": 455.0,
+   "ms": 7417.3,
+   "tps": 2853.1
+  },
+  {
+   "step": "B",
+   "group": "HC",
+   "what": "residual update + RMSNorm + quant (prep) and split-K sum + SiLU (mid) inside the HC down kernel (one stream per row core, norm applied after the GEMM)",
+   "status": "estimate",
+   "saving_ms": 662.6,
+   "ms": 6754.7,
+   "tps": 3132.9
+  },
+  {
+   "step": "G",
+   "group": "MoE",
+   "what": "bucket kernels that skip padding, larger buckets, GU+DN in one launch, zero-copy weights",
+   "status": "estimate",
+   "saving_ms": 726.5,
+   "ms": 6028.2,
+   "tps": 3510.5
+  },
+  {
+   "step": "H",
+   "group": "Embedding + PLE,Head,Per-layer host glue",
+   "what": "PLE post, LM head and the per-layer host glue on the NPU",
+   "status": "estimate",
+   "saving_ms": 182.0,
+   "ms": 5846.2,
+   "tps": 3619.8
+  }
+ ],
+ "note": "steps after A move a group from its live time to its T2 time (qwen4_live_roofline.py); the end point differs from T2 by the other groups' model-vs-live residual"
+}
