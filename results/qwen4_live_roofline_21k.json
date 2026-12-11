@@ -1,23 +1,26 @@
 {
  "summary": {
   "tokens": 21162,
-  "t0_floor_ms": 3849.2,
-  "t1_ms": 4487.1,
-  "t2_ms": 6023.3,
-  "t3_model_ms": 9241.9,
-  "t3_measured_prompt_ms": 9223.8,
-  "t3_measured_trunk_ms": 8654.6,
+  "t0_floor_ms": 3719.3,
+  "t1_ms": 4343.5,
+  "t2_ms": 5813.5,
+  "t3_model_ms": 8222.4,
+  "t3_measured_prompt_ms": 8922.3,
+  "t3_measured_trunk_ms": 8778.0,
+  "t3_page_fault_excess_ms": 620.3,
+  "t3_server_other_ms": 79.6,
   "t3_sim_trunk_ms": 8672.7,
   "old_roofline_v15_scaled_ms": 5552.6,
-  "t0_floor_tps": 5497.8,
-  "t1_tps": 4716.2,
-  "t2_tps": 3513.4,
-  "t3_measured_prompt_tps": 2294.3,
+  "t0_floor_tps": 5689.8,
+  "t1_tps": 4872.1,
+  "t2_tps": 3640.1,
+  "t3_measured_prompt_tps": 2371.8,
   "old_roofline_v15_scaled_tps": 3811.2,
-  "unavoidable_t1_ms": 637.9,
-  "unavoidable_t2_ms": 578.0,
-  "kernel_headroom_t2_minus_t1_ms": 1536.2,
-  "avoidable_t3_minus_t2_ms": 3200.5
+  "unavoidable_t1_ms": 624.2,
+  "unavoidable_t2_ms": 566.0,
+  "kernel_headroom_t2_minus_t1_ms": 1470.0,
+  "avoidable_t3_minus_t2_ms": 3108.8,
+  "avoidable_ex_env_ms": 2408.9
  },
  "groups": [
   {
@@ -28,8 +31,8 @@
    "t2_demo_kernels": 917.0,
    "unavoidable_at_t2": 77.4,
    "t2_total": 994.4,
-   "t3_current": 1857.0,
-   "avoidable_gap": 862.6,
+   "t3_current": 1558.2,
+   "avoidable_gap": 563.8,
    "unavoidable_split_t2": {
     "runs": 77.4,
     "padding": 0.0,
@@ -38,7 +41,7 @@
     "split": 0.0,
     "host": 0.0
    },
-   "why_gap": "host RMSNorm/quant/clflush (hc_prep), mixing (hc_mid) and residual update (hc_post) on 16 Zen 5 threads; two separate NPU passes (w8_hc_down, w8_hc_up) with 198 MB intermediates instead of the fused V15 kernel"
+   "why_gap": "hc_prep (pending combine + FP16 residual update + RMSNorm + BFP16 quant) on 16 Zen 5 threads, DDR-bound at ~84 GB/s, plus hc_mid on the CPU; the NPU runs w8_hc_down2 + hc_upgm (post) in a 3-chunk pipeline"
   },
   {
    "group": "MoE",
@@ -48,8 +51,8 @@
    "t2_demo_kernels": 1249.7,
    "unavoidable_at_t2": 284.0,
    "t2_total": 1533.7,
-   "t3_current": 2260.2,
-   "avoidable_gap": 726.5,
+   "t3_current": 2274.2,
+   "avoidable_gap": 740.5,
    "unavoidable_split_t2": {
     "runs": 45.0,
     "padding": 18.5,
@@ -68,8 +71,8 @@
    "t2_demo_kernels": 1499.4,
    "unavoidable_at_t2": 28.0,
    "t2_total": 1527.4,
-   "t3_current": 1921.6,
-   "avoidable_gap": 394.2,
+   "t3_current": 1797.7,
+   "avoidable_gap": 270.3,
    "unavoidable_split_t2": {
     "runs": 28.0,
     "padding": 0.0,
@@ -78,7 +81,7 @@
     "split": 0.0,
     "host": 0.0
    },
-   "why_gap": "indexer GEMM + top-k + RoPE/unpack on the CPU, Q+mask pack and FA output unpack on the CPU"
+   "why_gap": "indexer GEMM + top-512 on the CPU (mostly hidden behind w8_qsa_q), kvi unpack + KV pack, Q prep fused into the FA pack, FA output unpack on the CPU"
   },
   {
    "group": "GDN",
@@ -88,8 +91,8 @@
    "t2_demo_kernels": 1341.0,
    "unavoidable_at_t2": 84.5,
    "t2_total": 1425.5,
-   "t3_current": 1880.5,
-   "avoidable_gap": 454.9,
+   "t3_current": 1967.4,
+   "avoidable_gap": 541.9,
    "unavoidable_split_t2": {
     "runs": 84.5,
     "padding": 0.0,
@@ -98,7 +101,7 @@
     "split": 0.0,
     "host": 0.0
    },
-   "why_gap": "conv1d+SiLU+L2norm and gated RMSNorm on the CPU; stateful gdn_wy_c1344 (10.7 ms) vs V15 gdn_wy (8.0 ms)"
+   "why_gap": "conv1d+SiLU+L2norm and gated RMSNorm on the CPU; stateful gdn_wy_c1344 (11.9 ms) vs V15 gdn_wy (8.0 ms)"
   },
   {
    "group": "Shared expert + router",
@@ -108,8 +111,8 @@
    "t2_demo_kernels": 165.5,
    "unavoidable_at_t2": 57.4,
    "t2_total": 222.8,
-   "t3_current": 498.8,
-   "avoidable_gap": 275.9,
+   "t3_current": 344.6,
+   "avoidable_gap": 121.8,
    "unavoidable_split_t2": {
     "runs": 57.4,
     "padding": 0.0,
@@ -118,7 +121,7 @@
     "split": 0.0,
     "host": 0.0
    },
-   "why_gap": "router GEMM + softmax/top-8 + SwiGLU on the CPU"
+   "why_gap": "softmax/top-8, routing plan and SwiGLU on the CPU (router GEMM on the NPU)"
   },
   {
    "group": "Embedding + PLE",
@@ -129,7 +132,7 @@
    "unavoidable_at_t2": 30.3,
    "t2_total": 59.8,
    "t3_current": 97.2,
-   "avoidable_gap": 37.3,
+   "avoidable_gap": 37.4,
    "unavoidable_split_t2": {
     "runs": 1.1,
     "padding": 0.0,
@@ -148,8 +151,8 @@
    "t2_demo_kernels": 10.3,
    "unavoidable_at_t2": 2.5,
    "t2_total": 12.8,
-   "t3_current": 47.4,
-   "avoidable_gap": 34.6,
+   "t3_current": 48.7,
+   "avoidable_gap": 35.9,
    "unavoidable_split_t2": {
     "runs": 0.5,
     "padding": 0.0,
@@ -168,8 +171,8 @@
    "t2_demo_kernels": 0.0,
    "unavoidable_at_t2": 0.0,
    "t2_total": 0.0,
-   "t3_current": 110.0,
-   "avoidable_gap": 110.0,
+   "t3_current": 69.7,
+   "avoidable_gap": 69.7,
    "unavoidable_split_t2": {
     "runs": 0.0,
     "padding": 0.0,
@@ -182,23 +185,23 @@
   },
   {
    "group": "MTP drafter",
-   "t0_floor": 156.7,
-   "t1_physics_plus_unavoidable": 172.3,
-   "unavoidable_at_t0": 15.5,
-   "t2_demo_kernels": 233.0,
-   "unavoidable_at_t2": 13.9,
-   "t2_total": 246.9,
-   "t3_current": 569.2,
-   "avoidable_gap": 322.3,
+   "t0_floor": 26.8,
+   "t1_physics_plus_unavoidable": 28.7,
+   "unavoidable_at_t0": 1.9,
+   "t2_demo_kernels": 35.3,
+   "unavoidable_at_t2": 1.9,
+   "t2_total": 37.1,
+   "t3_current": 64.7,
+   "avoidable_gap": 27.6,
    "unavoidable_split_t2": {
-    "runs": 8.2,
-    "padding": 0.6,
-    "gather": 0.9,
-    "combine": 0.1,
-    "split": 4.0,
+    "runs": 1.9,
+    "padding": 0.0,
+    "gather": 0.0,
+    "combine": 0.0,
+    "split": 0.0,
     "host": 0.0
    },
-   "why_gap": "blk.40 catch-up over the whole prompt runs on the GPU (~0.55 s; GPU-only MTP on/off costs 3 % of a 20K prefill, 12-04) instead of one more NPU layer"
+   "why_gap": "NPU catch-up today (eh_proj 32 ms incl. packing, one HC mix 18 ms, K/V/indexer-K 11 ms); blk.40 catch-up over the whole prompt: only its K/V/indexer caches are used later, so the target is eh_proj + one HC mix + the K/V/indexer-K projection (KV dump GPU vs NPU: cos >= 0.9991 per row)"
   }
  ],
  "moe_layers_demo": [
@@ -839,25 +842,6 @@
    "gather": 0.0,
    "combine": 3.004,
    "split": 2.51,
-   "gather_cpu": 3.744,
-   "combine_cpu": 8.155
-  },
-  {
-   "P": 169261,
-   "nexp": 256,
-   "pad_rows": 3699.0,
-   "gu": 19.745,
-   "dn": 10.436,
-   "design": "B",
-   "k": 2,
-   "k_c": null,
-   "fracs": [
-    0.5,
-    0.5
-   ],
-   "gather": 0.934,
-   "combine": 0.133,
-   "split": 4.034,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
   }
@@ -1502,22 +1486,6 @@
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
-  },
-  {
-   "P": 169261,
-   "nexp": 256,
-   "pad_rows": 3699.0,
-   "gu": 12.364,
-   "dn": 8.663,
-   "design": "A",
-   "k": 3,
-   "k_c": 3,
-   "fracs": null,
-   "gather": 0.0,
-   "combine": 3.886,
-   "split": 3.086,
-   "gather_cpu": 3.744,
-   "combine_cpu": 8.155
   }
  ],
  "kernels": [
@@ -1542,7 +1510,7 @@
   {
    "group": "MTP drafter",
    "name": "hc_fused",
-   "runs": 2,
+   "runs": 1,
    "floor_ms": 10.140396307692308,
    "demo_ms": 10.359118633203954,
    "pdi_kb": 212.3,
@@ -1551,7 +1519,7 @@
   {
    "group": "MTP drafter",
    "name": "hc_down_red",
-   "runs": 2,
+   "runs": 1,
    "floor_ms": 0.0,
    "demo_ms": 1.1035269944106278,
    "pdi_kb": 75.2,
@@ -1594,6 +1562,15 @@
    "demo_src": "V15 attn_ssm_out1"
   },
   {
+   "group": "MTP drafter",
+   "name": "qsa_kvi",
+   "runs": 1,
+   "floor_ms": 1.6836066298342542,
+   "demo_ms": 4.007238839285714,
+   "pdi_kb": 75.2,
+   "demo_src": "live w8_qsa_kvi_p84"
+  },
+  {
    "group": "QSA attention",
    "name": "qsa_qkv",
    "runs": 10,
@@ -1630,42 +1607,6 @@
    "demo_src": "V15 attn_ssm_out1"
   },
   {
-   "group": "MTP drafter",
-   "name": "qsa_qkv",
-   "runs": 1,
-   "floor_ms": 14.96539226519337,
-   "demo_ms": 19.063240814992934,
-   "pdi_kb": 173.8,
-   "demo_src": "V15 qsa_qkv"
-  },
-  {
-   "group": "MTP drafter",
-   "name": "qsa_idx_topk",
-   "runs": 1,
-   "floor_ms": 0.2416211174896409,
-   "demo_ms": 1.5,
-   "pdi_kb": 180.0,
-   "demo_src": "no kernel yet: estimate IDX_TOPK_MS"
-  },
-  {
-   "group": "MTP drafter",
-   "name": "qsa_fa",
-   "runs": 1,
-   "floor_ms": 69.95244454949419,
-   "demo_ms": 121.44591093882956,
-   "pdi_kb": 559.3,
-   "demo_src": "live qsa_fa_h224 (real masks)"
-  },
-  {
-   "group": "MTP drafter",
-   "name": "out2k_gated",
-   "runs": 1,
-   "floor_ms": 5.986156906077348,
-   "demo_ms": 7.931774086369401,
-   "pdi_kb": 178.3,
-   "demo_src": "V15 attn_ssm_out1"
-  },
-  {
    "group": "Shared expert + router",
    "name": "shexp_rtr_gu",
    "runs": 40,
@@ -1687,33 +1628,6 @@
    "group": "Shared expert + router",
    "name": "shexp_dn",
    "runs": 40,
-   "floor_ms": 1.0599401739130434,
-   "demo_ms": 1.1748797273337401,
-   "pdi_kb": 190.0,
-   "demo_src": "V15 shexp_down"
-  },
-  {
-   "group": "MTP drafter",
-   "name": "shexp_rtr_gu",
-   "runs": 1,
-   "floor_ms": 1.8706740331491714,
-   "demo_ms": 2.4916807129773995,
-   "pdi_kb": 148.0,
-   "demo_src": "V15 shexp_rtr_gu"
-  },
-  {
-   "group": "MTP drafter",
-   "name": "swiglu",
-   "runs": 1,
-   "floor_ms": 0.4688196923076923,
-   "demo_ms": 0.4700585114763732,
-   "pdi_kb": 83.6,
-   "demo_src": "V15 swiglu_bfp"
-  },
-  {
-   "group": "MTP drafter",
-   "name": "shexp_dn",
-   "runs": 1,
    "floor_ms": 1.0599401739130434,
    "demo_ms": 1.1748797273337401,
    "pdi_kb": 190.0,
@@ -1754,15 +1668,6 @@
    "demo_ms": 19.795492414276946,
    "pdi_kb": 180.0,
    "demo_src": "no kernel yet: MAC / best MAC eff"
-  },
-  {
-   "group": "MTP drafter",
-   "name": "hc_head",
-   "runs": 1,
-   "floor_ms": 6.269768679927668,
-   "demo_ms": 6.5997565051870195,
-   "pdi_kb": 75.2,
-   "demo_src": "no kernel yet: floor / best DDR eff"
   }
  ],
  "current_buckets": {

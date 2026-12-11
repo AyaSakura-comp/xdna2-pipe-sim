@@ -1,0 +1,145 @@
+{
+ "window": "w14 (12-12), 3 x 21K per arm, interleaved",
+ "groups": [
+  {
+   "group": "HC",
+   "sim": 1545.1,
+   "meas": 1558.2,
+   "err_pct": -0.84
+  },
+  {
+   "group": "MoE",
+   "sim": 2260.2,
+   "meas": 2274.2,
+   "err_pct": -0.62
+  },
+  {
+   "group": "QSA attention",
+   "sim": 1821.2,
+   "meas": 1797.7,
+   "err_pct": 1.31
+  },
+  {
+   "group": "GDN",
+   "sim": 1880.5,
+   "meas": 1967.4,
+   "err_pct": -4.42
+  },
+  {
+   "group": "Shared expert + router",
+   "sim": 338.6,
+   "meas": 344.6,
+   "err_pct": -1.74
+  },
+  {
+   "group": "Embedding + PLE",
+   "sim": 97.2,
+   "meas": 717.5,
+   "err_pct": -86.45
+  },
+  {
+   "group": "Head",
+   "sim": 47.4,
+   "meas": 26.7,
+   "err_pct": 77.68
+  }
+ ],
+ "stages": [
+  {
+   "stage": "gdn_qkv",
+   "sim": 791.6,
+   "meas": 787.5,
+   "err_pct": 0.52
+  },
+  {
+   "stage": "gdn_prep",
+   "sim": 243.7,
+   "meas": 313.9,
+   "err_pct": -22.36
+  },
+  {
+   "stage": "gdn_wy",
+   "sim": 370.0,
+   "meas": 357.7,
+   "err_pct": 3.44
+  },
+  {
+   "stage": "gdn_out",
+   "sim": 475.1,
+   "meas": 508.2,
+   "err_pct": -6.51
+  },
+  {
+   "stage": "qsa_fa (arm 0, unfused)",
+   "sim": 1392.1,
+   "meas": 1397.8,
+   "err_pct": -0.41
+  },
+  {
+   "stage": "qsa_out",
+   "sim": 91.4,
+   "meas": 91.9,
+   "err_pct": -0.57
+  },
+  {
+   "stage": "hc_prep",
+   "sim": 1086.3,
+   "meas": 1102.9,
+   "err_pct": -1.51
+  },
+  {
+   "stage": "hc_up",
+   "sim": 272.1,
+   "meas": 310.3,
+   "err_pct": -12.31
+  },
+  {
+   "stage": "hc_post",
+   "sim": 214.4,
+   "meas": 158.9,
+   "err_pct": 34.93
+  }
+ ],
+ "features": {
+  "fused_q": {
+   "pred_ms": -100.4,
+   "meas_ms": -104.5,
+   "meas_fa_ms": -103.2,
+   "law": "CPU bytes removed from the critical path / 96 GB/s, no fitted constant"
+  },
+  "router_npu": {
+   "pred_shx": 338.6,
+   "meas_shx": 344.6
+  },
+  "mtp_npu": {
+   "meas_ms": 64.7,
+   "gpu_before_ms": 600.0,
+   "roofline_t2_ms": 37.1
+  },
+  "kpool_mask": {
+   "meas_mtp_h_before": 50.0,
+   "meas_mtp_h_after": 1.6,
+   "law": "224 MB F16 fill (one thread) + 224 MB vector copy, once per trunk call and once per MTP call"
+  }
+ },
+ "groups_ex_emb": {
+  "sim": 7893.0,
+  "meas": 7968.8,
+  "err_pct": -0.95
+ },
+ "mape_ex_emb": 14.44,
+ "emb_page_faults": {
+  "meas_mean": 717.5,
+  "meas_range": [
+   109.2,
+   1679.6
+  ],
+  "cached_model": 97.2,
+  "cause": "per_layer_token_embd is 10.7 GiB (IQ4_NL, 160M rows); 21K tokens touch ~338K rows in ~338K pages; MemAvailable 8.5-10.7 GB during w14, so the rows fall out of the page cache between calls"
+ },
+ "http_minus_trunk": {
+  "arm1": 144.3,
+  "mtp": 64.7,
+  "other": 79.6
+ }
+}

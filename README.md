@@ -396,6 +396,48 @@ prep as its own NPU pass (R `res_hc` + combine, W `res_hc` + `xn`) is `~16-21 ms
 as single-pass kernels that keep `xn` / the conv output on chip (B's T2 uses the V15 `hc_fused` speed: `R res_hc`
 + op output, `W res_hc` + next input, `~10.4 ms` per HC).
 
+### 15. Steps C, F done; fused Q pack; calibration on window w14 (`qwen4_live_w14_calib.py`)
+
+Measured on the live test server (21K, interleaved A/B, bit-exact trunk hash unless noted):
+
+| Change | Before | After | Check |
+|---|---:|---:|---|
+| C: router GEMM as 10 extra output objects of `w8_shexp_gu` | shx `464 ms` | `340 ms` | PPL 512x32 `6.4152 -> 6.4119` |
+| F: MTP drafter catch-up on the NPU (KV-only, host `h` rows) | GPU `~600 ms` | `64.7 ms` | KV cos median `0.9998`, MTP-3 acceptance `85/125` vs `85/124` |
+| unused F16 pool mask (`224 MB`) no longer filled on the NPU path | MTP `h` phase `50 ms` | `1.6 ms` | same function runs once per trunk call |
+| Q decode + `attn_q_norm` + RoPE fused into the FA hex pack, gate unpack behind the FA | QSA `1,902 ms` | `1,798 ms` | model `-100.4 ms` vs measured `-104.5 ms`, zero fitted constants (CPU bytes off the critical path / `96 GB/s`) |
+
+Calibration of the per-feature models against w14 (current default):
+
+| Group | Model | Measured | Error |
+|---|---:|---:|---:|
+| HC (mode 3, V18a) | `1,545` | `1,558` | `-0.8 %` |
+| MoE (V17 trace model, combine booked here) | `2,260` | `2,274` | `-0.6 %` |
+| QSA (+ fused Q law) | `1,821` | `1,798` | `+1.3 %` |
+| Shared expert + router (router on the NPU) | `339` | `345` | `-1.7 %` |
+| GDN | `1,881` | `1,967` | `-4.4 %` |
+
+GDN misses the 3 % gate: `gdn_prep` runs `22 %` slower than in the 12-10 V16 window with unchanged code (`314` vs
+`244 ms`), `gdn_out` `6.5 %` slower. Not isolated yet; during w14 `MemAvailable` was only `8.5-10.7 GB`.
+
+**PLE page faults.** `per_layer_token_embd` is a `10.7 GiB` IQ4_NL hash table (`160 M` rows of 128). A 21K prompt
+touches `~338 K` rows, one 4 KiB page each. With `8.5-10.7 GB` available the rows fall out of the page cache between
+calls: `emb+ple` measured `109-1,680 ms` (mean `718`) instead of `~97 ms` page-cached. The roofline books the
+page-cached value and reports the excess (`620 ms` in w14) separately; it is a memory-capacity effect, not NPU work.
+
+**Glue placement physics.** A standalone NPU glue kernel moves the same bytes at the NPU DDR hull
+(`55.3 R / 46 W / 78 RW GB/s`) plus `~0.5 ms` per launch; the CPU streams at `~96 GB/s`. Per 21K prefill:
+
+| CPU glue step | CPU now | NPU standalone | NPU fused (fewer bytes) |
+|---|---:|---:|---:|
+| HC prep (residual + norm + quant) | `1,103` | `1,226` (slower) | needs a single-pass HC kernel |
+| GDN prep (conv1d + SiLU + L2 -> BF16) | `314` | `241` | `165` (BFP16 hand-off to `gdn_wy`) |
+| GDN out gated RMSNorm | `241` | `203` | `162` (Z read from the q GEMM Y) |
+| Shared expert SwiGLU | `50` | `39` | `0` (GEMM epilogue) |
+
+Forward plan from w14 (`8,922 ms` measured, `8,302 ms` without the page faults): C2 `-122`, F2 `-28`, E `-270`,
+D `-542`, B `-564`, G `-740`, H `-143` -> `5,893 ms` (`3,591 tok/s`); T2 = `5,814 ms` (`3,640 tok/s`).
+
 ---
 
 ## Calibrated Strix Halo XDNA2 (`AIE2P`) Physical Spec (`spec_db.py`, `qwen4_real_emulator.py`)

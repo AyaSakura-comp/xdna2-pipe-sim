@@ -1,7 +1,7 @@
 {
  "tokens": 21162,
- "t2_ms": 6023.3,
- "t2_tps": 3513.4,
+ "t2_ms": 5813.5,
+ "t2_tps": 3640.1,
  "live_now_ms": 8864.8,
  "steps": [
   {
@@ -23,64 +23,172 @@
    "step": "C",
    "group": "Shared expert + router",
    "what": "router + shared-expert gate as extra columns of w8_shexp_gu, SwiGLU and top-8 on the NPU",
-   "status": "estimate",
-   "saving_ms": 276.0,
-   "ms": 8588.8,
-   "tps": 2463.9
+   "status": "measured",
+   "saving_ms": 124.7,
+   "ms": 8743.0,
+   "tps": 2420.5,
+   "note": "shx 464 -> 340 ms (windows w6-w8); PPL 512x32 6.4152 -> 6.4119"
   },
   {
    "step": "F",
    "group": "MTP drafter",
    "what": "blk.40 (MTP drafter) prefill on the NPU with the trunk kernels instead of the GPU",
-   "status": "estimate",
-   "saving_ms": 322.3,
-   "ms": 8266.5,
-   "tps": 2560.0
+   "status": "measured",
+   "saving_ms": 535.3,
+   "ms": 8715.4,
+   "tps": 2428.1,
+   "note": "MTP catch-up GPU ~600 ms -> NPU 64.7 ms (w12-w14; includes the kpool mask fix)"
   },
   {
    "step": "E",
    "group": "QSA attention",
    "what": "indexer GEMM + top-512 + RoPE + Q/mask pack + output unpack on the NPU",
    "status": "estimate",
-   "saving_ms": 394.2,
-   "ms": 7872.3,
-   "tps": 2688.2
+   "saving_ms": 270.3,
+   "ms": 8445.1,
+   "tps": 2505.8
   },
   {
    "step": "D",
    "group": "GDN",
    "what": "conv1d + SiLU + L2 norm and gated RMSNorm as GEMM epilogues; gdn_wy back to the V15 speed",
    "status": "estimate",
-   "saving_ms": 455.0,
-   "ms": 7417.3,
-   "tps": 2853.1
+   "saving_ms": 541.9,
+   "ms": 7903.2,
+   "tps": 2677.6
   },
   {
    "step": "B",
    "group": "HC",
    "what": "residual update + RMSNorm + quant (prep) and split-K sum + SiLU (mid) inside the HC down kernel (one stream per row core, norm applied after the GEMM)",
    "status": "estimate",
-   "saving_ms": 662.6,
-   "ms": 6754.7,
-   "tps": 3132.9
+   "saving_ms": 363.8,
+   "ms": 7539.4,
+   "tps": 2806.9
   },
   {
    "step": "G",
    "group": "MoE",
    "what": "bucket kernels that skip padding, larger buckets, GU+DN in one launch, zero-copy weights",
    "status": "estimate",
-   "saving_ms": 726.5,
-   "ms": 6028.2,
-   "tps": 3510.5
+   "saving_ms": 740.5,
+   "ms": 6798.9,
+   "tps": 3112.6
   },
   {
    "step": "H",
    "group": "Embedding + PLE,Head,Per-layer host glue",
    "what": "PLE post, LM head and the per-layer host glue on the NPU",
    "status": "estimate",
-   "saving_ms": 182.0,
-   "ms": 5846.2,
-   "tps": 3619.8
+   "saving_ms": 143.0,
+   "ms": 6655.9,
+   "tps": 3179.4
+  }
+ ],
+ "measured_after_a": {
+  "C": {
+   "saving_ms": 124.65000000000009,
+   "note": "shx 464 -> 340 ms (windows w6-w8); PPL 512x32 6.4152 -> 6.4119"
+  },
+  "F": {
+   "saving_ms": 535.3,
+   "note": "MTP catch-up GPU ~600 ms -> NPU 64.7 ms (w12-w14; includes the kpool mask fix)"
+  },
+  "E1h": {
+   "saving_ms": 104.5,
+   "note": "Q prep fused into the FA pack on the CPU (w14, bit-exact); NPU kernels of E still to do"
+  }
+ },
+ "now_w14_ms": 8922.3,
+ "now_w14_ex_page_faults_ms": 8302.0,
+ "forward_from_w14": [
+  {
+   "step": "C2",
+   "group": "Shared expert + router",
+   "what": "SwiGLU as a w8_shexp_gu epilogue, top-8 + routing plan behind w8_shexp_dn",
+   "saving_ms": 121.8,
+   "ms": 8180.2,
+   "tps": 2587.0
+  },
+  {
+   "step": "F2",
+   "group": "MTP drafter",
+   "what": "eh_proj packing and the drafter HC mix fused on the NPU",
+   "saving_ms": 27.6,
+   "ms": 8152.6,
+   "tps": 2595.7
+  },
+  {
+   "step": "E",
+   "group": "QSA attention",
+   "what": "indexer GEMM + top-512 + RoPE + Q/mask pack + output unpack on the NPU",
+   "saving_ms": 270.3,
+   "ms": 7882.3,
+   "tps": 2684.7
+  },
+  {
+   "step": "D",
+   "group": "GDN",
+   "what": "conv1d + SiLU + L2 norm and gated RMSNorm as GEMM epilogues; gdn_wy back to the V15 speed",
+   "saving_ms": 541.9,
+   "ms": 7340.4,
+   "tps": 2882.9
+  },
+  {
+   "step": "B",
+   "group": "HC",
+   "what": "residual update + RMSNorm + quant (prep) and split-K sum + SiLU (mid) inside the HC down kernel (one stream per row core, norm applied after the GEMM)",
+   "saving_ms": 563.8,
+   "ms": 6776.6,
+   "tps": 3122.8
+  },
+  {
+   "step": "G",
+   "group": "MoE",
+   "what": "bucket kernels that skip padding, larger buckets, GU+DN in one launch, zero-copy weights",
+   "saving_ms": 740.5,
+   "ms": 6036.1,
+   "tps": 3505.9
+  },
+  {
+   "step": "H",
+   "group": "Embedding + PLE,Head,Per-layer host glue",
+   "what": "PLE post, LM head and the per-layer host glue on the NPU",
+   "saving_ms": 143.0,
+   "ms": 5893.1,
+   "tps": 3591.0
+  }
+ ],
+ "glue_physics": [
+  {
+   "step": "HC prep (residual + norm + quant)",
+   "cpu_ms": 1102.9,
+   "npu_standalone_ms": 1225.9,
+   "standalone_saving_ms": -123.0
+  },
+  {
+   "step": "GDN prep (conv1d + SiLU + L2 -> BF16)",
+   "cpu_ms": 313.9,
+   "npu_standalone_ms": 241.1,
+   "standalone_saving_ms": 72.8,
+   "npu_fused_ms": 165.0,
+   "fused_saving_ms": 148.9
+  },
+  {
+   "step": "GDN out gated RMSNorm (CPU part)",
+   "cpu_ms": 241.0,
+   "npu_standalone_ms": 203.1,
+   "standalone_saving_ms": 37.9,
+   "npu_fused_ms": 161.5,
+   "fused_saving_ms": 79.5
+  },
+  {
+   "step": "Shared expert SwiGLU",
+   "cpu_ms": 49.8,
+   "npu_standalone_ms": 38.5,
+   "standalone_saving_ms": 11.3,
+   "npu_fused_ms": 0.0,
+   "fused_saving_ms": 49.8
   }
  ],
  "note": "steps after A move a group from its live time to its T2 time (qwen4_live_roofline.py); the end point differs from T2 by the other groups' model-vs-live residual"

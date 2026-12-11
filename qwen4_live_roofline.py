@@ -60,6 +60,7 @@ IDX_TOPK_MS = 1.5      # QSA indexer scores + top-k per layer on the NPU: estima
 D, HC, HC_DIM, HC_LR = 2048, 4, 8192, 512
 N_EXP, TOPK, F_EXP = 256, 8, 512
 GDN_QKV_N, QSA_QKV_N = 12288, 10240               # q,k,v,z (GDN) / q+gate, k, v, indexer (QSA) projection widths
+KVI_N = 512 + 512 + 128                           # K, V, indexer K (the drafter catch-up needs only these)
 BFP = 1.125                                       # bytes per value, BFP16EBS8 activations
 W4 = 0.53125                                      # bytes per value, mx4-g32 expert weights
 FP16 = 2.0
@@ -75,7 +76,16 @@ V16_ELF = Path("/home/chihmin/.cache/qwen4-npu-prefill/qwen4_llama_prefill_v16_e
 MEAS_V17 = dict(trunk_ms=(8921.3 + 9310.0 + 9381.7) / 3, prompt_ms=(9483.992 + 9886.474 + 9954.682) / 3)
 # measured live V18 = V17 + HC 3-chunk pipeline + BFP16 staged MoE rows (12-11 window w4, arm "1 1", 5 x 21K)
 MEAS_V18 = dict(trunk_ms=(8619 + 8736 + 8510 + 8655 + 8753) / 5, prompt_ms=(9186 + 9306 + 9080 + 9228 + 9319) / 5)
-MEAS_CUR = MEAS_V18
+# measured live 12-12 window w14, arm "3 1 1 1 1" (current default: HC mode 3 V18a, router + MTP drafter on the NPU,
+# fused Q pack), 3 x 21K interleaved with the unfused-Q arm. Groups book the routed 8-slot combine (172.2 ms, inside
+# hc_prep) under MoE. emb+ple is the page-cached value; the measured mean was 717.5 ms because the 10.7 GiB PLE table
+# did not stay in the page cache (MemAvailable 8.5-10.7 GB). Head includes the layer-39 combine (~22 ms) and the host
+# glue is the rest of the trunk. qwen4_live_w14_calib.py checks the models against these numbers.
+MEAS_W14 = dict(trunk_ms=8778.0, prompt_ms=8922.3, emb_meas_ms=717.5, server_other_ms=79.6,
+                groups={"HC": 1558.2, "MoE": 2274.2, "QSA attention": 1797.7, "GDN": 1967.4,
+                        "Shared expert + router": 344.6, "Embedding + PLE": 97.2, "Head": 48.7,
+                        "Per-layer host glue": 69.7, "MTP drafter": 64.7})
+MEAS_CUR = MEAS_W14
 # measured V16 P4D profile (host gathers before layer 0)
 EMB_GATHER_MS, PLE_GATHER_MS = 8.3, 20.9
 TAIL_MS = 2.0          # first-token sampling + final sync (estimate, below the noise of any measurement here)
@@ -124,7 +134,8 @@ def kernel_table(L: int) -> list:
     out2k_flop = 2.0 * L * 4096 * D
     t = []
     # hyper-connections: 2 per layer (attention side, FFN side); fused combine(prev) + mix(next) per run
-    for grp, n in (("HC", 2 * (N_GDN + N_QSA)), ("MTP drafter", 2)):
+    # drafter: only its attention-side HC (the catch-up needs only the K/V/indexer caches of blk.40)
+    for grp, n in (("HC", 2 * (N_GDN + N_QSA)), ("MTP drafter", 1)):
         t.append(k(grp, "hc_fused", n, hc_floor, v15["hc_fused"]["array_ms"] * r15, v15["hc_fused"]["pdi_kb"], "V15 hc_fused"))
         t.append(k(grp, "hc_down_red", n, 0.0, v15["hc_down_red"]["array_ms"] * r15, v15["hc_down_red"]["pdi_kb"], "V15 hc_down_red"))
     # GDN layers
@@ -136,9 +147,11 @@ def kernel_table(L: int) -> list:
                v15["gdn_wy"]["array_ms"] * r15, v15["gdn_wy"]["pdi_kb"], "V15 gdn_wy"))
     t.append(k("GDN", "out2k_gated", N_GDN, roof_ms(out2k_flop, 2 * L * 4096 * BFP + 8.65e6, a_in),
                v15["attn_ssm_out1"]["array_ms"] * r15, v15["attn_ssm_out1"]["pdi_kb"], "V15 attn_ssm_out1"))
-    # QSA layers (+ the drafter's one QSA layer)
+    # QSA layers; the drafter needs only the K / V / indexer-K projection (KVI_N columns) and the cache writes
     idx_flop = 0.5 * L * (L / 16.0) * 4 * 128 * 2.0
-    for grp, n in (("QSA attention", N_QSA), ("MTP drafter", 1)):
+    t.append(k("MTP drafter", "qsa_kvi", 1, roof_ms(2.0 * L * D * KVI_N, a_in + 2.4e6, L * KVI_N * BFP),
+               4.072 * rp, 75.2, "live w8_qsa_kvi_p84"))
+    for grp, n in (("QSA attention", N_QSA),):
         t.append(k(grp, "qsa_qkv", n, roof_ms(2.0 * L * D * QSA_QKV_N, a_in + 21.6e6, L * QSA_QKV_N * BFP),
                    v15["qsa_qkv"]["array_ms"] * r15, v15["qsa_qkv"]["pdi_kb"], "V15 qsa_qkv"))
         t.append(k(grp, "qsa_idx_topk", n, mac_ms(idx_flop), max(mac_ms(idx_flop) / BEST_MAC_EFF, IDX_TOPK_MS), 180.0,
@@ -146,8 +159,8 @@ def kernel_table(L: int) -> list:
         t.append(k(grp, "qsa_fa", n, 69.926 * L / 21154, 121.4 * L / 21154, 559.3, "live qsa_fa_h224 (real masks)"))
         t.append(k(grp, "out2k_gated", n, roof_ms(out2k_flop, 2 * L * 4096 * BFP + 8.65e6, a_in),
                    v15["attn_ssm_out1"]["array_ms"] * r15, v15["attn_ssm_out1"]["pdi_kb"], "V15 attn_ssm_out1"))
-    # shared expert (router fused into gate/up, SwiGLU, down) for 40 trunk layers + drafter
-    for grp, n in (("Shared expert + router", N_GDN + N_QSA), ("MTP drafter", 1)):
+    # shared expert (router fused into gate/up, SwiGLU, down) for the 40 trunk layers
+    for grp, n in (("Shared expert + router", N_GDN + N_QSA),):
         t.append(k(grp, "shexp_rtr_gu", n, roof_ms(2.0 * L * D * (2 * F_EXP + N_EXP), a_in + 2.7e6, L * (2 * F_EXP * BFP + N_EXP * 4)),
                    v15["shexp_rtr_gu"]["array_ms"] * r15, v15["shexp_rtr_gu"]["pdi_kb"], "V15 shexp_rtr_gu"))
         t.append(k(grp, "swiglu", n, ddr_ms(L * 2 * F_EXP * BFP, L * F_EXP * BFP),
@@ -163,12 +176,10 @@ def kernel_table(L: int) -> list:
     # head: final norm (fused) + lm_head for the last token: one read of output.weight
     t.append(k("Head", "lm_head", 1, ddr_ms(LM_HEAD_BYTES, 0), ddr_ms(LM_HEAD_BYTES, 0) / BEST_DDR_EFF, 180.0,
                "no kernel yet: floor / best DDR eff"))
-    # MTP drafter extras: eh_proj (e @ W_e once + h_s @ W_h for 4 streams) and the hc head mix
+    # MTP drafter: eh_proj (e @ W_e once + h_s @ W_h for 4 streams)
     eh_flop = 2.0 * L * D * D + 2.0 * (HC * L) * D * D
     t.append(k("MTP drafter", "eh_proj", 1, roof_ms(eh_flop, a_in + HC * a_in + 5.8e6, L * HC_DIM * FP16),
                mac_ms(eh_flop) / BEST_MAC_EFF, 180.0, "no kernel yet: MAC / best MAC eff"))
-    t.append(k("MTP drafter", "hc_head", 1, ddr_ms(L * HC_DIM * FP16, a_in),
-               ddr_ms(L * HC_DIM * FP16, a_in) / BEST_DDR_EFF, 75.2, "no kernel yet: floor / best DDR eff"))
     return t
 
 
@@ -346,7 +357,7 @@ def tiers(L: int = L_PROMPT) -> dict:
             return m["gu_demo"], m["dn_demo"], dict(gu=m["gu_bytes"], dn=m["dn_bytes"])
 
         detail = []
-        for cnt in layers + [None]:          # 40 trunk layers + the drafter layer
+        for cnt in layers:                   # 40 trunk layers (the drafter catch-up has no FFN work)
             grp = "MoE"
             if cnt is None:                  # drafter: same token count, the mean trunk routing pattern (layer-average)
                 grp = "MTP drafter"
@@ -376,8 +387,8 @@ def tiers(L: int = L_PROMPT) -> dict:
 
 
 def current_groups() -> dict:
-    """Live V18 per group: calibrated emulator buckets (V17 MoE trace model, HC pipeline, BFP16 staged rows)
-    + measured MTP/tail."""
+    """Live per group: the measured w14 groups (MEAS_W14); the calibrated emulator buckets of the V18 config are kept
+    for reference (qwen4_live_w14_calib.py adds the per-feature models and checks them against w14)."""
     import qwen4_v16_llama_emulator as emu
     _, s = emu.emulate_v16_live_21k(V16_ELF, emu.Qwen4HwSpecV16(), moe_trace=MOE_TRACE, moe_sched=1, moe_plan=3,
                                     hc_pipe=1, moe_flat_bfp=1)
@@ -398,22 +409,26 @@ def current_groups() -> dict:
         "MTP drafter": MEAS_CUR["prompt_ms"] - MEAS_CUR["trunk_ms"],
     }
     trunk_sim = sum(b.values())
+    if "groups" in MEAS_CUR:
+        cur = dict(MEAS_CUR["groups"])
     return dict(groups=cur, trunk_sim_ms=trunk_sim, buckets=b, comb_in_hc_ms=comb_in_hc)
 
 
 WHY = {  # what the measured-vs-T2 gap is made of (from the calibrated emulator breakdowns)
-    "HC": "host RMSNorm/quant/clflush (hc_prep), mixing (hc_mid) and residual update (hc_post) on 16 Zen 5 threads; "
-          "two separate NPU passes (w8_hc_down, w8_hc_up) with 198 MB intermediates instead of the fused V15 kernel",
+    "HC": "hc_prep (pending combine + FP16 residual update + RMSNorm + BFP16 quant) on 16 Zen 5 threads, DDR-bound "
+          "at ~84 GB/s, plus hc_mid on the CPU; the NPU runs w8_hc_down2 + hc_upgm (post) in a 3-chunk pipeline",
     "MoE": "293 GU+DN launches (bucket ladder), bucket padding, CPU weight copies, GU->DN repack, BF16 8-slot staging, "
            "invalidates of padded slots",
-    "QSA attention": "indexer GEMM + top-k + RoPE/unpack on the CPU, Q+mask pack and FA output unpack on the CPU",
-    "GDN": "conv1d+SiLU+L2norm and gated RMSNorm on the CPU; stateful gdn_wy_c1344 (10.7 ms) vs V15 gdn_wy (8.0 ms)",
-    "Shared expert + router": "router GEMM + softmax/top-8 + SwiGLU on the CPU",
+    "QSA attention": "indexer GEMM + top-512 on the CPU (mostly hidden behind w8_qsa_q), kvi unpack + KV pack, "
+                     "Q prep fused into the FA pack, FA output unpack on the CPU",
+    "GDN": "conv1d+SiLU+L2norm and gated RMSNorm on the CPU; stateful gdn_wy_c1344 (11.9 ms) vs V15 gdn_wy (8.0 ms)",
+    "Shared expert + router": "softmax/top-8, routing plan and SwiGLU on the CPU (router GEMM on the NPU)",
     "Embedding + PLE": "PLE post (gating, norms, conv1d over 8,192 channels) on the CPU",
     "Head": "h_nextn copy to the GPU for the drafter + layer-39 combine on the CPU",
     "Per-layer host glue": "per-layer BO dispatch and OpenMP barriers",
-    "MTP drafter": "blk.40 catch-up over the whole prompt runs on the GPU (~0.55 s; GPU-only MTP on/off costs 3 % of a "
-                   "20K prefill, 12-04) instead of one more NPU layer",
+    "MTP drafter": "NPU catch-up today (eh_proj 32 ms incl. packing, one HC mix 18 ms, K/V/indexer-K 11 ms); "
+                   "blk.40 catch-up over the whole prompt: only its K/V/indexer caches are used later, so the target "
+                   "is eh_proj + one HC mix + the K/V/indexer-K projection (KV dump GPU vs NPU: cos >= 0.9991 per row)",
 }
 
 
@@ -445,6 +460,8 @@ def build() -> dict:
         t3_model_ms=round(tot("t3_current"), 1),
         t3_measured_prompt_ms=round(MEAS_CUR["prompt_ms"], 1),
         t3_measured_trunk_ms=round(MEAS_CUR["trunk_ms"], 1),
+        t3_page_fault_excess_ms=round(MEAS_CUR.get("emb_meas_ms", 0.0) - MEAS_CUR.get("groups", {}).get("Embedding + PLE", 0.0), 1) if "groups" in MEAS_CUR else 0.0,
+        t3_server_other_ms=MEAS_CUR.get("server_other_ms", 0.0),
         t3_sim_trunk_ms=round(cur["trunk_sim_ms"], 1),
         old_roofline_v15_scaled_ms=round(v15_scaled, 1),
     )
@@ -454,6 +471,8 @@ def build() -> dict:
     summary["unavoidable_t2_ms"] = round(tot("unavoidable_at_t2"), 1)
     summary["kernel_headroom_t2_minus_t1_ms"] = round(summary["t2_ms"] - summary["t1_ms"], 1)
     summary["avoidable_t3_minus_t2_ms"] = round(summary["t3_measured_prompt_ms"] - summary["t2_ms"], 1)
+    summary["avoidable_ex_env_ms"] = round(summary["avoidable_t3_minus_t2_ms"] - summary["t3_page_fault_excess_ms"]
+                                           - summary["t3_server_other_ms"], 1)
     return dict(summary=summary, groups=rows, moe_layers_demo=t["demo"]["moe_layers"],
                 moe_layers_physics=t["physics"]["moe_layers"], kernels=kernel_table(L),
                 current_buckets=cur["buckets"], comb_in_hc_ms=round(cur["comb_in_hc_ms"], 1),
