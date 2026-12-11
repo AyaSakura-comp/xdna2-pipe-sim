@@ -176,10 +176,11 @@ layer included) and splits it into tiers:
 | Tier | Assumes | 21K prefill | tok/s |
 |---|---|---:|---:|
 | T0 physics floor | every kernel at max(MAC peak, LPDDR5X roof) on its essential bytes | `3,849 ms` | `5,498` |
-| T1 + unavoidable | T0 + the overheads below, at T0 kernel speed | `4,490 ms` | `4,713` |
-| **T2 demonstrated** | kernels at the best speed measured on this silicon (V15 kernels, live kernels, fitted MoE law) + unavoidable | **`6,026 ms`** | **`3,512`** |
+| T1 + unavoidable | T0 + the overheads below, at T0 kernel speed | `4,487 ms` | `4,716` |
+| **T2 demonstrated** | kernels at the best speed measured on this silicon (V15 kernels, live kernels, fitted MoE law) + unavoidable | **`6,023 ms`** | **`3,513`** |
 | old roofline | V15 standalone E2E, scaled to 21,162 tokens | `5,553 ms` | `3,811` |
 | T3 measured | live V17, 3 passes | `9,775 ms` | `2,165` |
+| T3 measured (V18, section 11) | live V18, 5 passes | `9,224 ms` | `2,294` |
 
 Unavoidable means only the host can do it, or the array needs it:
 - **U1 runs** (`302 ms` at T2): one run per kernel per layer, `55 us` XRT + `107 us` + `1.68 us/KB` PDI + `80 us` completion.
@@ -195,7 +196,7 @@ Unavoidable means only the host can do it, or the array needs it:
 
 The total is `581 ms` at T2 and `641 ms` at T1, because faster kernels hide less host work. For each layer, the MoE boundary
 model picks the better of expert-chunked GU (A) and token-chunked MoE (B, the V15 two-half schedule). While they overlap,
-CPU and NPU share `108 GB/s`. With V15's own schedule and uniform routing, the model gives `140 ms` against `158.6 ms`
+CPU and NPU share `109 GB/s` (measured in section 11; it was a `108 GB/s` estimate). With V15's own schedule and uniform routing, the model gives `140 ms` against `158.6 ms`
 measured in the V15 E2E run (`-11.8%`).
 
 Kernel headroom (T2 - T1 = `1,536 ms`), avoidable with better kernels:
@@ -204,7 +205,8 @@ Kernel headroom (T2 - T1 = `1,536 ms`), avoidable with better kernels:
 - GDN `359 ms` (`gdn_wy` reads bf16 plus one extra input, about twice the essential bytes);
 - HC `106 ms`.
 
-Integration gap (T3 - T2 = `3,749 ms`), avoidable with today's kernels:
+Integration gap (T3 - T2 = `3,749 ms` at V17; `3,200 ms` at V18 after section 11: HC `863 ms`, MoE `726 ms`), avoidable
+without better kernels (but most of it needs new or fused NPU kernels, not only host changes):
 
 | Subsystem | Gap | What is causing it |
 |---|---:|---|
@@ -227,7 +229,7 @@ T2 is `474 ms` slower than the old roofline, all from work the live server must 
 
 Estimated inputs and how much they move T2:
 - routing per layer: `1.5 ms`; at 0.5 ms → `-1 ms`, at 3.0 ms → `+55 ms`;
-- shared DDR bandwidth: `108 GB/s`; at 95 → `+47 ms`, at 120 → `-10 ms`;
+- shared DDR bandwidth: measured `109 GB/s` (section 11, `114` in a second window); at 104 → `+15 ms`, at 119 → `-7 ms`;
 - completion cost per run: `80 us`; at 0 → `-49 ms`, at 160 → `+49 ms`;
 - NPU indexer + top-k: `1.5 ms` per layer; there is no kernel yet.
 
@@ -240,6 +242,48 @@ The MTP drafter catch-up (blk.40 over the whole prompt, `common/speculative.cpp`
 of the 21K prompt time. "0% GPU" holds for the 40-layer trunk only.
 
 ![Qwen4-35B-A3B live 21K roofline tiers and per-subsystem split](results/qwen4_live_roofline_21k.png)
+
+---
+
+### 11. V18: HC in 3 token chunks + BFP16 staged MoE rows (host-only, live 21K `-630 ms`, bit-exact)
+
+Two host-side changes in `src/xdna-full-prefill-qwen4.cpp` (llama.cpp-xdna-npu), on by default:
+
+- **HC pipeline** (`LLAMA_XDNA_HC_PIPE`): the five HC steps (CPU prep -> NPU `w8_hc_down` -> CPU mid -> NPU `w8_hc_up` ->
+  CPU post) ran in series over all tokens, so the NPU idled during the CPU steps and the CPU idled during the NPU runs.
+  The tokens are now cut into 3 chunks of 32 passes on the existing P = 32 kernels, and the CPU steps of one chunk run
+  while the NPU runs another chunk (one NPU run in flight). Per-token math is unchanged.
+- **BFP16 staged rows** (`LLAMA_XDNA_MOE_FLAT_BFP`): the MoE DN rows waiting for the combine stay in the NPU's BFP16 blocks
+  (2,304 B per row) instead of BF16 (4,096 B). BFP16 -> BF16 is exact, so the combine sees the same values.
+
+A/B on one live server (control file switches the mode per request, interleaved, quiet machine gate, 12-11):
+
+| Arm (21K, 5 runs each, w4) | HTTP prefill | trunk | HC | MoE |
+|---|---:|---:|---:|---:|
+| sequential (V17) | `9,854 ms` (`2,148 tok/s`) | `9,284` | `2,660` | `2,096` |
+| BFP16 rows | `9,701` | `9,135` | `2,557` | `2,080` |
+| HC pipeline | `9,283` | `8,714` | `2,116` | `2,095` |
+| **both (V18 default)** | **`9,224 ms` (`2,294 tok/s`)** | **`8,655`** | **`2,085`** | **`2,078`** |
+
+The trunk output hash (all rows of the final hidden state) is the same in every run of every arm, at 21K and at 4K.
+A first window (w3) gave `-650 ms` for both changes. About 1 run in 5 has a `+125..145 ms` stall in either mode
+(sequential: inside the `hc_down` wait; pipeline: outside the timed steps); it is not modeled yet.
+
+Calibration (`qwen4_hc_pipeline_model.py`, `qwen4_v16_llama_emulator.py`, `qwen4_moe_live_model.py`):
+- **Shared DDR**: the pipeline model shares DRAM between a CPU step and an NPU run up to `max(S, faster solo demand)`.
+  Fitted on the pipeline arm: `S = 109 GB/s` (w4), `114 GB/s` (w3). The pipeline + BFP16 arm, out of sample: `+0.9%`.
+  Per step the split is off (prep `+10%`, post `-9%`): post slows more than its bandwidth share says.
+- **HC host steps**: fixed + per-token law per step from the V17 profile (two sizes). The old V16 P4D laws put the
+  res_hc read-modify-write in post (it is in prep) and were `7%` low on the V17 HC total. The `+1.55 ms` W->R
+  turnaround of `hc_down` (V16 law #6) is gone in the no-stall runs.
+- **MoE combine read** (`results/v18_runs/comb_mb.cpp`, 16 threads, rows from DRAM): BF16 rows `106.3 GB/s` (DDR bound),
+  BFP16 rows `88.3 GB/s` (decode-limited). So BFP16 saves `2.1 ms` per combine instead of the `2.9 ms` the bytes suggest.
+- **MoE unpack**: only `11%` of the per-row unpack cost grows with the row size (the rest reads the DN output);
+  measured MoE `-17.6 ms`, model `-17.7 ms`.
+- Emulator vs the no-stall runs of all four arms: trunk `+0.4%`, `+0.9%`, `+0.7%`, `+0.9%`; HC `-0.3..+0.8%`;
+  MoE `+0.5%`.
+
+![HC steps per arm, measured vs simulated](results/qwen4_hc_pipe_ab.png)
 
 ---
 

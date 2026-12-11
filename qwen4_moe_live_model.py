@@ -39,6 +39,10 @@ CPU = dict(gath_s=5.108e-6, gath_u=3.750e-5, gath_c=0.1223, wgu=0.01809, wgu_c=-
            unp_u=6.5415e-5, unp_s=5.393e-6, unp_c=-0.0254,
            ginv_s=4.753e-6, ginv_c=0.0135, dinv_s=1.0389e-5, dinv_c=0.0387)
 OVL = dict(cpu=1.04, dn=1.03, gu=1.00)
+UNP_WRITE_FRAC = 0.11  # share of the per-useful-row unpack cost that grows with the staged row size (4,096 B BF16).
+                       # The rest is reading the DN output blocks, which does not change. Fitted on the BF16 vs
+                       # BFP16-row A/B (12-11 w4: MoE -16.5 / -17.5 / -18.9 ms in three arm pairs, model -17.7 ms;
+                       # scaling the whole term with the row size would give -90 ms)
 PREP0_T = 1.675  # ms that hides prep_gu(0) = live time of w8_shexp_dn_p84 in the calibrated V16 emulator
                  # (check: plan 2 vs V16 shexp phase +20..+65 ms measured in two windows, +59 ms modeled)
 
@@ -48,7 +52,9 @@ def npu_launch(p: dict, NC: int, cap: int) -> float:
     return p["fixed"] + NC * max(c + p["exp"], p["w"] + p["a"] * c)
 
 
-def bucket_costs(NC: int, cap: int, nj: int, useful: float) -> dict:
+def bucket_costs(NC: int, cap: int, nj: int, useful: float, flat_row_b: float = 4096.0) -> dict:
+    """flat_row_b = bytes of one staged DN row in moe_y_flat (4,096 B BF16, 2,304 B when the rows stay BFP16):
+    the per-useful-row unpack term is the row write, so it scales with the row size."""
     s = NC * cap
     return dict(
         gu=npu_launch(GU, NC, cap), dn=npu_launch(DN, NC, cap),
@@ -56,7 +62,8 @@ def bucket_costs(NC: int, cap: int, nj: int, useful: float) -> dict:
         wgu=max(0.0, CPU["wgu"] * nj + CPU["wgu_c"]),
         rep=CPU["rep_s"] * s + CPU["rep_u"] * useful + CPU["rep_c"],
         wdn=CPU["wdn"] * nj + CPU["wdn_c"],
-        unp=max(0.0, CPU["unp_u"] * useful + CPU["unp_s"] * s + CPU["unp_c"]),
+        unp=max(0.0, CPU["unp_u"] * useful * (1.0 - UNP_WRITE_FRAC + UNP_WRITE_FRAC * flat_row_b / 4096.0)
+                + CPU["unp_s"] * s + CPU["unp_c"]),
         ginv=CPU["ginv_s"] * s + CPU["ginv_c"], dinv=CPU["dinv_s"] * s + CPU["dinv_c"])
 
 
@@ -183,13 +190,13 @@ def trace_layers(path, min_m: int = 10000, sched=None, plan=None) -> list:
 
 
 def simulate_layers(rows: list, sched: int = 0, serial: bool = False, replan: bool = False,
-                    order: str | None = None, with_prep0: bool = False) -> tuple:
+                    order: str | None = None, with_prep0: bool = False, flat_row_b: float = 4096.0) -> tuple:
     """Sum of (gu_phase, dn_phase) over trace rows; with_prep0 also returns the exposed prep_gu(0) (shexp phase).
     replan=True plans each layer from its expert histogram instead of using the traced buckets."""
     gu = dn = p0 = 0.0
     for r in rows:
         bl = plan_v17(r["cnt"], order=order) if replan else r["buckets"]
-        costs = [bucket_costs(b["NC"], b["cap"], b["nj"], b["useful"]) for b in bl]
+        costs = [bucket_costs(b["NC"], b["cap"], b["nj"], b["useful"], flat_row_b) for b in bl]
         g, d = layer_time(costs, sched, serial)
         gu += g
         dn += d

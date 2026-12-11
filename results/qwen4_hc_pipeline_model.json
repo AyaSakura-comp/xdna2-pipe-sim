@@ -1,0 +1,70 @@
+{
+ "calibration": {
+  "shared_gbs": 109.0,
+  "arms": {
+   "1 0": {
+    "base": "0 0",
+    "meas": {
+     "prep": 1018.8,
+     "dn": 29.2,
+     "mid": 54.2,
+     "up": 118.2,
+     "post": 882.5
+    },
+    "sim": {
+     "prep": 1121.7,
+     "dn": 25.8,
+     "mid": 59.1,
+     "up": 111.2,
+     "post": 785.6
+    },
+    "meas_total": 2103.0,
+    "sim_total": 2103.4,
+    "err_pct": 0.02,
+    "in_sample": true
+   },
+   "1 1": {
+    "base": "0 1",
+    "meas": {
+     "prep": 945.9,
+     "dn": 32.5,
+     "mid": 53.7,
+     "up": 128.9,
+     "post": 859.6
+    },
+    "sim": {
+     "prep": 1048.6,
+     "dn": 33.4,
+     "mid": 58.9,
+     "up": 120.1,
+     "post": 778.6
+    },
+    "meas_total": 2020.6,
+    "sim_total": 2039.6,
+    "err_pct": 0.94,
+    "in_sample": false
+   }
+  },
+  "npu_seq_check": {
+   "dn": {
+    "model": 355.5,
+    "meas": 396.4
+   },
+   "up": {
+    "model": 446.1,
+    "meas": 439.1
+   }
+  }
+ },
+ "schedules_ms_per_21k": {
+  "A chunks 0,1,2 split 0.3": 2113.5,
+  "A chunks 0,1,2 split 0.5": 2103.4,
+  "A chunks 0,1,2 split 0.7": 2186.4,
+  "B chunks 0,1,2": 2223.7,
+  "A chunks 2,0,1 (small first) split 0.3": 2154.7,
+  "A chunks 2,0,1 (small first) split 0.5": 2142.1,
+  "A chunks 2,0,1 (small first) split 0.7": 2185.6,
+  "B chunks 2,0,1 (small first)": 2159.5
+ },
+ "sequential_ms_per_21k": 2659.7
+}

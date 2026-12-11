@@ -10,7 +10,7 @@ This file prices every piece of the live prefill under one target design and spl
   T1 T0 + unavoidable     + the overheads below, priced with measured laws at T0 kernel speed
   T2 demonstrated         kernels at the best efficiency already measured on this silicon (V15 standalone kernels,
                           live V16 kernels, fitted MoE laws) + the same unavoidable overheads -> the realistic target
-  T3 measured             live V17 (ab2 window totals; per subsystem from the calibrated emulator)
+  T3 measured             live V18 (12-11 w4 window totals; per subsystem from the calibrated emulator)
 
 Target design ("all-NPU prefill"): the V15 standalone kernel set at live sizes (HC fused, conv1d, GDN WY, shared expert
 with the router fused, SwiGLU) + ragged MoE kernels (one launch covers many experts, rows padded to 32 per expert)
@@ -23,7 +23,7 @@ Unavoidable overheads (each from a measured law; "unavoidable" = no design of th
              + completion 80 us; matches the fitted MoE launch cost 0.576 / 0.548 ms within 10 us)
   U2 padding each expert's rows padded to the 32-row tile (2.3 % of the 169,264 pairs/layer with real routing)
   U3 gather  host routing + first gather chunk not hidden behind swiglu + shexp_dn (routing starts once the fused
-             router has written its logits); CPU+NPU share 108 GB/s while overlapped
+             router has written its logits); CPU+NPU share 109 GB/s while overlapped (measured)
   U4 combine routed DN outputs un-sorted on the host: read + weighted 8-way sum + write token order
   U3/U4 use the best schedule per layer: expert-chunked GU (design A) or token-chunked MoE as in the V15 two-half
              E2E run (design B); host rates are the best demonstrated ones (V15 E2E gather 105 GB/s, scatter-reduce
@@ -46,7 +46,8 @@ import qwen4_moe_live_model as mlm  # noqa: E402
 # ---------------------------------------------------------------------------------------------------------------
 PEAK_FLOPS = 32 * 1024 * 1.81e9                  # 59.3 TFLOPS bfp16/int8
 R_GBS, W_GBS, RW_GBS = 55.3, 46.0, 78.0          # LPDDR5X as seen by the NPU: read, write, read+write
-SHARED_GBS = 108.0                               # CPU + NPU traffic at the same time (V15 E2E, 3 overlapped stages)
+SHARED_GBS = 109.0                               # CPU + NPU traffic at the same time: fitted on the HC pipeline A/B
+                                                 # (12-11 windows w4 109 / w3 114 GB/s; was 108, a V15 E2E estimate)
 XRT_US, PDI_BASE_US, PDI_US_PER_KB, DONE_US = 55.0, 107.0, 1.68, 80.0
 BEST_MAC_EFF = 0.756   # best VMAC share of any live/V15 GEMM kernel (W8 dense); used where no kernel exists yet
 BEST_DDR_EFF = 0.95    # best share of the DDR roof (w8_hc_up 95.2 %, w8_hc_down 93.9 %)
@@ -72,6 +73,9 @@ V16_ELF = Path("/home/chihmin/.cache/qwen4-npu-prefill/qwen4_llama_prefill_v16_e
 
 # measured live V17 (ab2 window, plan 3, 3 passes after the first 21K pass)
 MEAS_V17 = dict(trunk_ms=(8921.3 + 9310.0 + 9381.7) / 3, prompt_ms=(9483.992 + 9886.474 + 9954.682) / 3)
+# measured live V18 = V17 + HC 3-chunk pipeline + BFP16 staged MoE rows (12-11 window w4, arm "1 1", 5 x 21K)
+MEAS_V18 = dict(trunk_ms=(8619 + 8736 + 8510 + 8655 + 8753) / 5, prompt_ms=(9186 + 9306 + 9080 + 9228 + 9319) / 5)
+MEAS_CUR = MEAS_V18
 # measured V16 P4D profile (host gathers before layer 0)
 EMB_GATHER_MS, PLE_GATHER_MS = 8.3, 20.9
 TAIL_MS = 2.0          # first-token sampling + final sync (estimate, below the noise of any measurement here)
@@ -372,13 +376,15 @@ def tiers(L: int = L_PROMPT) -> dict:
 
 
 def current_groups() -> dict:
-    """Live V17 per group: calibrated emulator buckets (V17 MoE trace model) + measured MTP/tail."""
+    """Live V18 per group: calibrated emulator buckets (V17 MoE trace model, HC pipeline, BFP16 staged rows)
+    + measured MTP/tail."""
     import qwen4_v16_llama_emulator as emu
-    _, s = emu.emulate_v16_live_21k(V16_ELF, emu.Qwen4HwSpecV16(), moe_trace=MOE_TRACE, moe_sched=1, moe_plan=3)
+    _, s = emu.emulate_v16_live_21k(V16_ELF, emu.Qwen4HwSpecV16(), moe_trace=MOE_TRACE, moe_sched=1, moe_plan=3,
+                                    hc_pipe=1, moe_flat_bfp=1)
     b, det = s["buckets"], s["detail"]
     L = L_TRUNK
     # the 8-slot routed combine runs inside hc_prep today; book it under MoE like the target design does
-    comb_in_hc = 39.0 * ((L * 8.0 * 2048.0 * 2.0 / 1e9) / (1.28 * 96.0)) * 1e3
+    comb_in_hc = 39.0 * (L * 8.0 * 2304.0 / (emu.COMB_GBS[2304.0] * 1e9)) * 1e3
     qsa_unp = det["qsa_fa_breakdown"]["unp"]
     cur = {
         "HC": b["hc"] - comb_in_hc,
@@ -389,7 +395,7 @@ def current_groups() -> dict:
         "Embedding + PLE": b["emb+ple"],
         "Head": b["comb+head"],
         "Per-layer host glue": b["qsa_unp+glue"] - qsa_unp,
-        "MTP drafter": MEAS_V17["prompt_ms"] - MEAS_V17["trunk_ms"],
+        "MTP drafter": MEAS_CUR["prompt_ms"] - MEAS_CUR["trunk_ms"],
     }
     trunk_sim = sum(b.values())
     return dict(groups=cur, trunk_sim_ms=trunk_sim, buckets=b, comb_in_hc_ms=comb_in_hc)
@@ -437,8 +443,8 @@ def build() -> dict:
         t1_ms=round(tot("t1_physics_plus_unavoidable"), 1),
         t2_ms=round(tot("t2_total"), 1),
         t3_model_ms=round(tot("t3_current"), 1),
-        t3_measured_prompt_ms=round(MEAS_V17["prompt_ms"], 1),
-        t3_measured_trunk_ms=round(MEAS_V17["trunk_ms"], 1),
+        t3_measured_prompt_ms=round(MEAS_CUR["prompt_ms"], 1),
+        t3_measured_trunk_ms=round(MEAS_CUR["trunk_ms"], 1),
         t3_sim_trunk_ms=round(cur["trunk_sim_ms"], 1),
         old_roofline_v15_scaled_ms=round(v15_scaled, 1),
     )
@@ -502,7 +508,7 @@ def sensitivity() -> list:
     global ROUTE_MS, TAIL_MS, SHARED_GBS, DONE_US
     base = build()["summary"]["t2_ms"]
     res = []
-    for name, attr, vals in (("ROUTE_MS", "ROUTE_MS", (0.5, 3.0)), ("SHARED_GBS", "SHARED_GBS", (95.0, 120.0)),
+    for name, attr, vals in (("ROUTE_MS", "ROUTE_MS", (0.5, 3.0)), ("SHARED_GBS", "SHARED_GBS", (104.0, 119.0)),
                              ("DONE_US", "DONE_US", (0.0, 160.0))):
         old = globals()[attr]
         for v in vals:
@@ -531,7 +537,7 @@ def main() -> dict:
     print(f"\nT0 physics floor        {s['t0_floor_ms']:8.1f} ms  {s['t0_floor_tps']:7.1f} tok/s")
     print(f"T1 + unavoidable        {s['t1_ms']:8.1f} ms  {s['t1_tps']:7.1f} tok/s")
     print(f"T2 demonstrated target  {s['t2_ms']:8.1f} ms  {s['t2_tps']:7.1f} tok/s")
-    print(f"T3 measured V17         {s['t3_measured_prompt_ms']:8.1f} ms  {s['t3_measured_prompt_tps']:7.1f} tok/s "
+    print(f"T3 measured V18         {s['t3_measured_prompt_ms']:8.1f} ms  {s['t3_measured_prompt_tps']:7.1f} tok/s "
           f"(trunk {s['t3_measured_trunk_ms']:.1f} ms; emulator trunk {s['t3_sim_trunk_ms']:.1f} ms)")
     print(f"old roofline (V15 standalone scaled to {s['tokens']:,} tok) {s['old_roofline_v15_scaled_ms']:.1f} ms "
           f"{s['old_roofline_v15_scaled_tps']:.1f} tok/s")

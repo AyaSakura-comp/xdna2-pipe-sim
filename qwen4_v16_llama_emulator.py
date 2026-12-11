@@ -339,6 +339,13 @@ def simulate_qsa_fa_v141(
 MOE_V16_TRACE = HERE / "results" / "v17_runs" / "moe_gap" / "real_ovl.trace.jsonl"
 
 
+# V17 per-step HC profile (ms over the 80 HC of one prefill), A/B window w4 on 12-11, sequential arm "0 0"
+HC_STEP_MEAS = {3818: dict(prep=190.0, mid=11.0, post=179.0), 21158: dict(prep=979.6, mid=59.1, post=785.6)}
+# MoE combine read in hc_prep (8 staged rows per token, FMA into FP32), comb_mb.cpp microbenchmark, 16 threads,
+# rows from DRAM: BF16 rows are DDR bound, BFP16 rows decode-limited
+COMB_GBS = {4096.0: 106.3, 2304.0: 88.3}
+
+
 def emulate_v16_live_21k(
     elf_dir: Path,
     hw: Qwen4HwSpecV16,
@@ -348,6 +355,8 @@ def emulate_v16_live_21k(
     moe_trace: Path | None = None,
     moe_sched: int = 0,
     moe_plan: int | None = None,
+    hc_pipe: int = 0,
+    moe_flat_bfp: int = 0,
 ) -> Tuple[Dict[str, dict], Dict[str, dict]]:
     """Run real-ELF emulation over all 30 active 21K kernels + full live-server host glue."""
     spec = calibrated_strix_halo_spec()
@@ -436,25 +445,44 @@ def emulate_v16_live_21k(
     ple_post_ms = (M_pad * 8192 * 2.0 * 12.2 / 1e9) / hw.cpu_wb_stream_gbs * 1e3
     sub_emb_ple = emb_ms + ple_gath_ms + ple_npu_ms + ple_post_ms
 
-    # B. Hyper-Connections (80x across 40 layers: 39x also include fused `defer_combine` of MoE BF16 + 40x `out2k`!)
-    #    - `hc_prep`: 80x read FP16 `res_hc` (346.6 MB) + 4-branch RMSNorm + BFP16EBS8 quant + split-NT/clflush (198.2 MB)
-    #      + 39x fused `COMB_MOE_FLAT` (read `moe_y_flat` 693 MB BF16 -> weighted sum into `res_hc`!)
-    #      + 40x fused `COMB_OUT2K` (read `out2k_y` 99.1 MB -> add into `res_hc`!)
-    hc_prep_base_80 = 80.0 * ((346.6e6 / hw.cpu_wb_stream_gbs + 198.2e6 / hw.cpu_bfp_quant_gbs) / 1e9) * 1e3
-    hc_prep_comb_39 = 39.0 * ((L * 8.0 * 2048.0 * 2.0 / 1e9) / (1.28 * hw.cpu_wb_stream_gbs)) * 1e3
-    hc_prep_out_40  = 40.0 * ((99.1e6 / 1e9) / (1.28 * hw.cpu_wb_stream_gbs)) * 1e3
-    hc_prep_ms = hc_prep_base_80 + hc_prep_comb_39 + hc_prep_out_40
-    #    - `hc_dn`: 80x `w8_hc_down_p84` (`4.28 ms` real ELF + `0.16 ms` inv + `1.55 ms` Zen-5 `clflushopt`
-    #      198.2 MB DRAM writeback-buffer drain / W->R turnaround from immediately preceding `hc_prep`!) -> 479.6 ms vs HW 484.7!
-    hc_dn_wr_turnaround_ms = (198.2e6 / 1e9) / 128.0 * 1e3
-    hc_dn_ms = 80.0 * (ops["w8_hc_down_p84"]["live_with_inv_ms"] + hc_dn_wr_turnaround_ms)
-    #    - `hc_mid`: 80x 27.9 MB BFP16 -> 12.4 MB BFP16 mixing matrix + clflushopt -> 47.8 ms vs HW 47.9!
-    hc_mid_ms = 80.0 * ((27.9e6 + 12.4e6) / 1e9) / (1.25 * hw.cpu_clflush_bo_gbs) * 1e3
-    #    - `hc_up`: 80x `w8_hc_up_p84` (`4.97 ms` NPU + clean 198.2 MB `invalidate` at ~320 GB/s -> `5.59 ms`) -> 447.0 ms vs HW 446.0!
+    # B. Hyper-Connections (80 per prefill: before attention and before the FFN of each layer).
+    #    Host steps (prep / mid / post): fixed + per-token law per step from the V17 per-step profile
+    #    (HC_STEP_MEAS: 12-11 window w4, quiet machine, 5 x 21,158 + 1 x 3,818 tokens). The MoE combine inside prep
+    #    (39 of the 80 HC) is split out with the microbenchmark law (COMB_GBS), so the BFP16-row variant changes
+    #    only that part. The V16 P4D traffic laws these replace put the res_hc read-modify-write in post (it is in
+    #    prep) and were 7 % low on the V17 HC total (2,478 vs 2,660 ms).
+    flat_row_b = 2304.0 if moe_flat_bfp else 4096.0
+    def comb_ms(n_tok: float, row_b: float) -> float:
+        return n_tok * 8.0 * row_b / (COMB_GBS[row_b] * 1e9) * 1e3
+    lin = {}
+    (m0, s0), (m1, s1) = sorted(HC_STEP_MEAS.items())
+    for k in ("prep", "mid", "post"):
+        y0, y1 = s0[k] / 80.0, s1[k] / 80.0
+        if k == "prep":   # per-HC prep without the MoE combine (BF16 rows in the measurement)
+            y0 -= 39.0 / 80.0 * comb_ms(m0, 4096.0)
+            y1 -= 39.0 / 80.0 * comb_ms(m1, 4096.0)
+        slope = (y1 - y0) / (m1 - m0)
+        lin[k] = (y0 - slope * m0, slope)
+    hc_prep_ms = 80.0 * (lin["prep"][0] + lin["prep"][1] * L) + 39.0 * comb_ms(L, flat_row_b)
+    hc_mid_ms  = 80.0 * (lin["mid"][0] + lin["mid"][1] * L)
+    hc_post_ms = 80.0 * (lin["post"][0] + lin["post"][1] * L)
+    #    NPU steps: w8_hc_down_p84 / w8_hc_up_p84 real-ELF time + invalidate of the output. The +1.55 ms W->R
+    #    turnaround of the V16 P4D profile (law #6) is not in the V17 no-stall runs (dn 344 ms vs 355 ms here);
+    #    about 1 in 5 runs shows a +125..145 ms stall instead (sequential: inside dn; pipeline: outside the steps).
+    hc_dn_ms = 80.0 * ops["w8_hc_down_p84"]["live_with_inv_ms"]
     hc_up_ms = 80.0 * (ops["w8_hc_up_p84"]["live_ms"] + (198.2e6 / 1e9) / 320.0 * 1e3)
-    #    - `hc_post`: 80x read 198.2 MB `hcu_y` + RMW 346.6 MB FP16 `res_hc` (pure CPU WB, zero clflushopt!) -> 584.9 ms vs HW 585.8!
-    hc_post_ms = 80.0 * ((198.2e6 + 2.0 * 346.6e6) / 1e9) / (1.27 * hw.cpu_wb_stream_gbs) * 1e3
     sub_hc = hc_prep_ms + hc_dn_ms + hc_mid_ms + hc_up_ms + hc_post_ms
+    hc_seq = dict(prep=hc_prep_ms, dn=hc_dn_ms, mid=hc_mid_ms, up=hc_up_ms, post=hc_post_ms)
+    if hc_pipe:
+        # hc_pipe = 1: 3 token chunks on the P = 32 kernels, CPU steps of one chunk overlap the NPU runs of another
+        # (qwen4_hc_pipeline_model.py, schedule A = the C++ executor run_hc_mix_pipe). The sequential CPU step times
+        # above are the input; the NPU runs come from the pipeline model's P = 32 kernel law.
+        import qwen4_hc_pipeline_model as hpm
+        cpu = {k: hc_seq[k] / 80.0 for k in ("prep", "mid", "post")}
+        t_, st_ = hpm.sched_a([0, 1, 2], cpu=cpu)
+        d_ = hpm.run_steps_detail(st_, t_)
+        hc_prep_ms, hc_dn_ms, hc_mid_ms, hc_up_ms, hc_post_ms = (80.0 * d_[k] for k in ("prep", "dn", "mid", "up", "post"))
+        sub_hc = hc_prep_ms + hc_dn_ms + hc_mid_ms + hc_up_ms + hc_post_ms
 
     # C. GDN Layers (30x layers):
     #    - `gdn_qkv`: 30x `w8_gdn_qkv_p84` (`24.64 ms`) + `invalidate(297.3 MB = 1.75 ms)` -> 791.7 ms vs HW 796.3 ms (-0.6%!)
@@ -546,13 +574,13 @@ def emulate_v16_live_21k(
         import qwen4_moe_live_model as mlm
         rows = mlm.trace_layers(moe_trace, sched=moe_sched if moe_plan is not None else None, plan=moe_plan)
         npass = max(1, len(rows) // 40)  # traces of several identical prompts: average per pass
-        g, d, p0 = mlm.simulate_layers(rows, sched=moe_sched, with_prep0=True)
+        g, d, p0 = mlm.simulate_layers(rows, sched=moe_sched, with_prep0=True, flat_row_b=2304.0 if moe_flat_bfp else 4096.0)
         moe_gu_ms, moe_dn_ms, p0 = g / npass, d / npass, p0 / npass
         p0_ref = mlm.simulate_layers(mlm.trace_layers(MOE_V16_TRACE), sched=0, with_prep0=True)[2]
         shexp_rtr_ms += p0 - p0_ref
 
     # `comb`: ONLY Layer 39 (`defer_combine=false`) runs `hc_combine_moe_flat` (1x 693 MB BF16 -> FP32 `ple_normed`)!
-    comb_l39_ms = ((L * 8.0 * 2048.0 * 2.0 + 346.6e6 + 173.3e6) / 1e9) / (0.43 * hw.cpu_wb_stream_gbs) * 1e3
+    comb_l39_ms = ((L * 8.0 * flat_row_b + 346.6e6 + 173.3e6) / 1e9) / (0.43 * hw.cpu_wb_stream_gbs) * 1e3
     # `head`: Final RMSNorm + lm_head logits + `h_nextn_dev` SDMA H2D copy for GPU MTP-3 decode
     sub_head = 25.4
     sub_comb_head = comb_l39_ms + sub_head

@@ -2,22 +2,22 @@
  "summary": {
   "tokens": 21162,
   "t0_floor_ms": 3849.2,
-  "t1_ms": 4490.0,
-  "t2_ms": 6026.2,
-  "t3_model_ms": 9717.0,
-  "t3_measured_prompt_ms": 9775.0,
-  "t3_measured_trunk_ms": 9204.3,
-  "t3_sim_trunk_ms": 9146.3,
+  "t1_ms": 4487.1,
+  "t2_ms": 6023.3,
+  "t3_model_ms": 9241.9,
+  "t3_measured_prompt_ms": 9223.8,
+  "t3_measured_trunk_ms": 8654.6,
+  "t3_sim_trunk_ms": 8672.7,
   "old_roofline_v15_scaled_ms": 5552.6,
   "t0_floor_tps": 5497.8,
-  "t1_tps": 4713.1,
-  "t2_tps": 3511.7,
-  "t3_measured_prompt_tps": 2164.9,
+  "t1_tps": 4716.2,
+  "t2_tps": 3513.4,
+  "t3_measured_prompt_tps": 2294.3,
   "old_roofline_v15_scaled_tps": 3811.2,
-  "unavoidable_t1_ms": 640.8,
-  "unavoidable_t2_ms": 581.0,
+  "unavoidable_t1_ms": 637.9,
+  "unavoidable_t2_ms": 578.0,
   "kernel_headroom_t2_minus_t1_ms": 1536.2,
-  "avoidable_t3_minus_t2_ms": 3748.8
+  "avoidable_t3_minus_t2_ms": 3200.5
  },
  "groups": [
   {
@@ -28,8 +28,8 @@
    "t2_demo_kernels": 917.0,
    "unavoidable_at_t2": 77.4,
    "t2_total": 994.4,
-   "t3_current": 2257.7,
-   "avoidable_gap": 1263.4,
+   "t3_current": 1857.0,
+   "avoidable_gap": 862.6,
    "unavoidable_split_t2": {
     "runs": 77.4,
     "padding": 0.0,
@@ -43,18 +43,18 @@
   {
    "group": "MoE",
    "t0_floor": 818.1,
-   "t1_physics_plus_unavoidable": 1163.2,
-   "unavoidable_at_t0": 345.2,
+   "t1_physics_plus_unavoidable": 1160.3,
+   "unavoidable_at_t0": 342.3,
    "t2_demo_kernels": 1249.7,
-   "unavoidable_at_t2": 286.9,
-   "t2_total": 1536.6,
-   "t3_current": 2325.7,
-   "avoidable_gap": 789.1,
+   "unavoidable_at_t2": 284.0,
+   "t2_total": 1533.7,
+   "t3_current": 2260.2,
+   "avoidable_gap": 726.5,
    "unavoidable_split_t2": {
     "runs": 45.0,
     "padding": 18.5,
     "gather": 0.0,
-    "combine": 123.1,
+    "combine": 120.2,
     "split": 100.4,
     "host": 0.0
    },
@@ -148,8 +148,8 @@
    "t2_demo_kernels": 10.3,
    "unavoidable_at_t2": 2.5,
    "t2_total": 12.8,
-   "t3_current": 54.8,
-   "avoidable_gap": 42.0,
+   "t3_current": 47.4,
+   "avoidable_gap": 34.6,
    "unavoidable_split_t2": {
     "runs": 0.5,
     "padding": 0.0,
@@ -184,17 +184,17 @@
    "group": "MTP drafter",
    "t0_floor": 156.7,
    "t1_physics_plus_unavoidable": 172.3,
-   "unavoidable_at_t0": 15.6,
+   "unavoidable_at_t0": 15.5,
    "t2_demo_kernels": 233.0,
-   "unavoidable_at_t2": 14.0,
+   "unavoidable_at_t2": 13.9,
    "t2_total": 246.9,
-   "t3_current": 570.7,
-   "avoidable_gap": 323.8,
+   "t3_current": 569.2,
+   "avoidable_gap": 322.3,
    "unavoidable_split_t2": {
     "runs": 8.2,
     "padding": 0.6,
     "gather": 0.9,
-    "combine": 0.2,
+    "combine": 0.1,
     "split": 4.0,
     "host": 0.0
    },
@@ -213,7 +213,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -229,7 +229,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -245,7 +245,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -261,7 +261,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -277,7 +277,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -293,7 +293,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -309,7 +309,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -325,7 +325,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -341,7 +341,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -357,7 +357,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -373,7 +373,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -389,7 +389,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -405,7 +405,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -421,7 +421,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -437,7 +437,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -453,7 +453,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -469,7 +469,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -485,7 +485,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -501,7 +501,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -517,7 +517,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -533,7 +533,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -549,7 +549,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -565,7 +565,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -581,7 +581,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -597,7 +597,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -613,7 +613,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -629,7 +629,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -645,7 +645,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -661,7 +661,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -677,7 +677,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -693,7 +693,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -709,7 +709,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -725,7 +725,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -741,7 +741,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -757,7 +757,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -773,7 +773,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -789,7 +789,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -805,7 +805,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -821,7 +821,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -837,7 +837,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.077,
+   "combine": 3.004,
    "split": 2.51,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -856,7 +856,7 @@
     0.5
    ],
    "gather": 0.934,
-   "combine": 0.187,
+   "combine": 0.133,
    "split": 4.034,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -874,7 +874,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -890,7 +890,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -906,7 +906,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -922,7 +922,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -938,7 +938,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -954,7 +954,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -970,7 +970,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -986,7 +986,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1002,7 +1002,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1018,7 +1018,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1034,7 +1034,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1050,7 +1050,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1066,7 +1066,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1082,7 +1082,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1098,7 +1098,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1114,7 +1114,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1130,7 +1130,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1146,7 +1146,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1162,7 +1162,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1178,7 +1178,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1194,7 +1194,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1210,7 +1210,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1226,7 +1226,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1242,7 +1242,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1258,7 +1258,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1274,7 +1274,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1290,7 +1290,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1306,7 +1306,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1322,7 +1322,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1338,7 +1338,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1354,7 +1354,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1370,7 +1370,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1386,7 +1386,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1402,7 +1402,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1418,7 +1418,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1434,7 +1434,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1450,7 +1450,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1466,7 +1466,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1482,7 +1482,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1498,7 +1498,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1514,7 +1514,7 @@
    "k_c": 3,
    "fracs": null,
    "gather": 0.0,
-   "combine": 3.958,
+   "combine": 3.886,
    "split": 3.086,
    "gather_cpu": 3.744,
    "combine_cpu": 8.155
@@ -1767,7 +1767,7 @@
  ],
  "current_buckets": {
   "emb+ple": 97.16,
-  "hc": 2477.77,
+  "hc": 2029.2,
   "gdn_qkv": 791.62,
   "gdn_prep": 243.71,
   "gdn_wy": 370.02,
@@ -1777,18 +1777,18 @@
   "qsa_out": 91.38,
   "shexp+rtr": 498.76,
   "moe_gu": 1196.99,
-  "moe_dn": 908.69,
+  "moe_dn": 890.98,
   "qsa_unp+glue": 162.44,
-  "comb+head": 54.79
+  "comb+head": 47.44
  },
- "comb_in_hc_ms": 220.0,
+ "comb_in_hc_ms": 172.2,
  "assumptions": {
   "ROUTE_MS": 1.5,
   "TAIL_MS": 2.0,
   "IDX_TOPK_MS": 1.5,
   "BEST_MAC_EFF": 0.756,
   "BEST_DDR_EFF": 0.95,
-  "SHARED_GBS": 108.0,
+  "SHARED_GBS": 109.0,
   "run_fixed": "55+107+1.68*pdi_kb+80 us"
  }
 }

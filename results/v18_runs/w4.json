@@ -1,0 +1,464 @@
+{
+ "label": "w4",
+ "runs": [
+  {
+   "ctl": "0 0",
+   "kind": "4k",
+   "prompt_n": 3822,
+   "prompt_ms": 10477.428,
+   "tps": 364.7841817667466,
+   "avail_gb": 8.8,
+   "t": "21:49:29",
+   "prod_idle_after": true,
+   "gate_s": 4.0,
+   "quiet": [
+    4.0,
+    0,
+    2.03
+   ],
+   "other_cores_during": 1.77,
+   "gpu_spi_max_during": 0,
+   "mce_new": 0
+  },
+  {
+   "ctl": "0 1",
+   "kind": "4k",
+   "prompt_n": 3822,
+   "prompt_ms": 2303.5,
+   "tps": 1659.2142392012156,
+   "avail_gb": 8.7,
+   "t": "21:49:38",
+   "prod_idle_after": true,
+   "gate_s": 4.0,
+   "quiet": [
+    4.0,
+    0,
+    2.0
+   ],
+   "other_cores_during": 2.05,
+   "gpu_spi_max_during": 0,
+   "mce_new": 0
+  },
+  {
+   "ctl": "1 1",
+   "kind": "4k",
+   "prompt_n": 3822,
+   "prompt_ms": 2296.573,
+   "tps": 1664.218816471325,
+   "avail_gb": 8.7,
+   "t": "21:49:46",
+   "prod_idle_after": true,
+   "gate_s": 4.0,
+   "quiet": [
+    4.0,
+    0,
+    1.89
+   ],
+   "other_cores_during": 1.79,
+   "gpu_spi_max_during": 0,
+   "mce_new": 0
+  },
+  {
+   "ctl": "0 0",
+   "kind": "21kw",
+   "prompt_n": 21162,
+   "prompt_ms": 10230.088,
+   "tps": 2068.6039064375595,
+   "avail_gb": 7.2,
+   "t": "21:50:02",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    2.04
+   ],
+   "other_cores_during": 2.15,
+   "gpu_spi_max_during": 0,
+   "mce_new": 0
+  },
+  {
+   "ctl": "0 0",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9959.204,
+   "tps": 2124.868613997665,
+   "avail_gb": 7.2,
+   "t": "21:50:17",
+   "prod_idle_after": true,
+   "gate_s": 4.0,
+   "quiet": [
+    4.0,
+    0,
+    1.45
+   ],
+   "other_cores_during": 2.05,
+   "gpu_spi_max_during": 28,
+   "mce_new": 0
+  },
+  {
+   "ctl": "0 1",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9732.267,
+   "tps": 2174.416299922721,
+   "avail_gb": 7.2,
+   "t": "21:50:33",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    0.56
+   ],
+   "other_cores_during": 1.23,
+   "gpu_spi_max_during": 0,
+   "mce_new": 0
+  },
+  {
+   "ctl": "1 0",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9270.996,
+   "tps": 2282.602645929305,
+   "avail_gb": 7.1,
+   "t": "21:50:48",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    0.5
+   ],
+   "other_cores_during": 1.37,
+   "gpu_spi_max_during": 0,
+   "mce_new": 0
+  },
+  {
+   "ctl": "1 1",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9186.411,
+   "tps": 2303.6199882630985,
+   "avail_gb": 7.1,
+   "t": "21:51:03",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    0.58
+   ],
+   "other_cores_during": 1.19,
+   "gpu_spi_max_during": 60,
+   "mce_new": 0
+  },
+  {
+   "ctl": "0 1",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9818.375,
+   "tps": 2155.346480451195,
+   "avail_gb": 7.1,
+   "t": "21:51:18",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    0.38
+   ],
+   "other_cores_during": 1.33,
+   "gpu_spi_max_during": 0,
+   "mce_new": 0
+  },
+  {
+   "ctl": "1 0",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9392.45,
+   "tps": 2253.086255449856,
+   "avail_gb": 7.2,
+   "t": "21:51:33",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    0.43
+   ],
+   "other_cores_during": 1.59,
+   "gpu_spi_max_during": 0,
+   "mce_new": 0
+  },
+  {
+   "ctl": "1 1",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9305.972,
+   "tps": 2274.023605486885,
+   "avail_gb": 7.1,
+   "t": "21:51:49",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    0.51
+   ],
+   "other_cores_during": 1.08,
+   "gpu_spi_max_during": 0,
+   "mce_new": 0
+  },
+  {
+   "ctl": "0 0",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9748.39,
+   "tps": 2170.820002072137,
+   "avail_gb": 7.1,
+   "t": "21:52:04",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    0.41
+   ],
+   "other_cores_during": 1.22,
+   "gpu_spi_max_during": 93,
+   "mce_new": 0
+  },
+  {
+   "ctl": "1 0",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9272.191,
+   "tps": 2282.3084640944085,
+   "avail_gb": 7.1,
+   "t": "21:52:19",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    0.34
+   ],
+   "other_cores_during": 1.07,
+   "gpu_spi_max_during": 0,
+   "mce_new": 0
+  },
+  {
+   "ctl": "1 1",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9080.03,
+   "tps": 2330.609039837974,
+   "avail_gb": 7.0,
+   "t": "21:52:34",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    0.48
+   ],
+   "other_cores_during": 0.96,
+   "gpu_spi_max_during": 0,
+   "mce_new": 0
+  },
+  {
+   "ctl": "0 0",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9850.015,
+   "tps": 2148.423124228745,
+   "avail_gb": 7.1,
+   "t": "21:52:50",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    1.41
+   ],
+   "other_cores_during": 1.19,
+   "gpu_spi_max_during": 94,
+   "mce_new": 0
+  },
+  {
+   "ctl": "0 1",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9657.248,
+   "tps": 2191.3075029242286,
+   "avail_gb": 7.0,
+   "t": "21:53:05",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    0.39
+   ],
+   "other_cores_during": 1.2,
+   "gpu_spi_max_during": 77,
+   "mce_new": 0
+  },
+  {
+   "ctl": "1 1",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9227.941,
+   "tps": 2293.2526334964646,
+   "avail_gb": 7.1,
+   "t": "21:53:20",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    0.43
+   ],
+   "other_cores_during": 1.21,
+   "gpu_spi_max_during": 90,
+   "mce_new": 0
+  },
+  {
+   "ctl": "0 0",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9913.757,
+   "tps": 2134.609512821426,
+   "avail_gb": 7.0,
+   "t": "21:53:36",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    0.47
+   ],
+   "other_cores_during": 1.19,
+   "gpu_spi_max_during": 0,
+   "mce_new": 0
+  },
+  {
+   "ctl": "0 1",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9635.908,
+   "tps": 2196.160444869337,
+   "avail_gb": 7.0,
+   "t": "21:53:51",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    0.59
+   ],
+   "other_cores_during": 1.07,
+   "gpu_spi_max_during": 0,
+   "mce_new": 0
+  },
+  {
+   "ctl": "1 0",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9225.242,
+   "tps": 2293.9235631975835,
+   "avail_gb": 7.1,
+   "t": "21:54:06",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.1,
+    0,
+    0.38
+   ],
+   "other_cores_during": 1.2,
+   "gpu_spi_max_during": 0,
+   "mce_new": 0
+  },
+  {
+   "ctl": "0 0",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9795.936,
+   "tps": 2160.2836114894994,
+   "avail_gb": 7.1,
+   "t": "21:54:22",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    0.43
+   ],
+   "other_cores_during": 1.29,
+   "gpu_spi_max_during": 92,
+   "mce_new": 0
+  },
+  {
+   "ctl": "0 1",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9658.883,
+   "tps": 2190.9365710300044,
+   "avail_gb": 7.0,
+   "t": "21:54:37",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    0.42
+   ],
+   "other_cores_during": 1.16,
+   "gpu_spi_max_during": 70,
+   "mce_new": 0
+  },
+  {
+   "ctl": "1 0",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9254.331,
+   "tps": 2286.71310762496,
+   "avail_gb": 7.1,
+   "t": "21:54:52",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    0.73
+   ],
+   "other_cores_during": 1.13,
+   "gpu_spi_max_during": 94,
+   "mce_new": 0
+  },
+  {
+   "ctl": "1 1",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9318.796,
+   "tps": 2270.894222815909,
+   "avail_gb": 7.1,
+   "t": "21:55:07",
+   "prod_idle_after": true,
+   "gate_s": 4.1,
+   "quiet": [
+    4.0,
+    0,
+    0.39
+   ],
+   "other_cores_during": 1.2,
+   "gpu_spi_max_during": 98,
+   "mce_new": 0
+  }
+ ],
+ "mce_start": 17,
+ "guard_kill": null,
+ "min_avail_gb": 6.79
+}
