@@ -166,6 +166,81 @@ brings MoE to `~1,840 ms`.
 
 ![Qwen4-35B-A3B V17 MoE gap decomposition & per-bucket model error](results/qwen4_v17_moe_gap.png)
 
+### 10. Live roofline with the overheads that cannot be avoided (`qwen4_live_roofline.py`)
+
+The old target (`3,811 tok/s`, V15 standalone) is not a ceiling for the live server. It used synthetic uniform routing
+and left out work that only the live server does: the MTP drafter layer, embedding + PLE, the head and the QSA indexer.
+`qwen4_live_roofline.py` prices the whole 21,162-token prefill under one target design (every op on the NPU, the drafter
+layer included) and splits it into tiers:
+
+| Tier | Assumes | 21K prefill | tok/s |
+|---|---|---:|---:|
+| T0 physics floor | every kernel at max(MAC peak, LPDDR5X roof) on its essential bytes | `3,849 ms` | `5,498` |
+| T1 + unavoidable | T0 + the overheads below, at T0 kernel speed | `4,490 ms` | `4,713` |
+| **T2 demonstrated** | kernels at the best speed measured on this silicon (V15 kernels, live kernels, fitted MoE law) + unavoidable | **`6,026 ms`** | **`3,512`** |
+| old roofline | V15 standalone E2E, scaled to 21,162 tokens | `5,553 ms` | `3,811` |
+| T3 measured | live V17, 3 passes | `9,775 ms` | `2,165` |
+
+Unavoidable means only the host can do it, or the array needs it:
+- **U1 runs** (`302 ms` at T2): one run per kernel per layer, `55 us` XRT + `107 us` + `1.68 us/KB` PDI + `80 us` completion.
+  This fits the measured MoE launch cost (`0.571` vs `0.576 ms` GU, `0.554` vs `0.548 ms` DN). The largest kernels each fill
+  the 16 KiB program memory, so every op switch reloads it.
+- **U2 padding** (`19 ms`): each expert's rows padded to the 32-row tile, 2.3% of the 169,264 routed rows per layer.
+- **U3 gather** (`1 ms`): routing (softmax, top-8, counting sort) and copying token rows into expert order. The shim DMA has
+  no index lists. Hidden behind `swiglu` + `shexp_dn` and the first GU run.
+- **U4 combine** (`123 ms` + `100 ms` of extra runs): DN rows back to token order with the 8-way weighted sum on the host,
+  `8.2 ms` of CPU per layer at the V15 rate. The best schedule (GU in 2 expert chunks, next HC in 3 token chunks) leaves
+  `3.1 ms` per layer exposed.
+- **U5 host** (`31 ms`): embedding + PLE token lookups (`29 ms` measured) and the first-token tail (`2 ms`, estimate).
+
+The total is `581 ms` at T2 and `641 ms` at T1, because faster kernels hide less host work. For each layer, the MoE boundary
+model picks the better of expert-chunked GU (A) and token-chunked MoE (B, the V15 two-half schedule). While they overlap,
+CPU and NPU share `108 GB/s`. With V15's own schedule and uniform routing, the model gives `140 ms` against `158.6 ms`
+measured in the V15 E2E run (`-11.8%`).
+
+Kernel headroom (T2 - T1 = `1,536 ms`), avoidable with better kernels:
+- QSA FA `588 ms` (`57.6%` VMAC);
+- MoE `373 ms`;
+- GDN `359 ms` (`gdn_wy` reads bf16 plus one extra input, about twice the essential bytes);
+- HC `106 ms`.
+
+Integration gap (T3 - T2 = `3,749 ms`), avoidable with today's kernels:
+
+| Subsystem | Gap | What is causing it |
+|---|---:|---|
+| HC | `1,263 ms` | host RMSNorm/mix/residual, and two NPU passes with 198 MB intermediates instead of the fused kernel |
+| MoE | `789 ms` | bucket-ladder launches, padding, CPU weight copies, repack, BF16 staging |
+| GDN | `455 ms` | conv1d and gated norm on the CPU; `gdn_wy` at 10.7 vs 8.0 ms |
+| QSA | `394 ms` | indexer, top-k, pack and unpack on the CPU |
+| MTP drafter | `324 ms` | runs on the GPU today |
+| Shared expert + router | `276 ms` | router GEMM, top-8 and SwiGLU on the CPU |
+| Per-layer glue | `110 ms` | |
+| Head | `42 ms` | |
+| Embedding + PLE | `37 ms` | |
+
+T2 is `474 ms` slower than the old roofline, all from work the live server must do:
+- drafter `+247 ms`;
+- MoE with real routing `+189 ms`;
+- embedding + PLE `+60 ms`;
+- QSA indexer and real masks `+48 ms`;
+- head `+13 ms`.
+
+Estimated inputs and how much they move T2:
+- routing per layer: `1.5 ms`; at 0.5 ms → `-1 ms`, at 3.0 ms → `+55 ms`;
+- shared DDR bandwidth: `108 GB/s`; at 95 → `+47 ms`, at 120 → `-10 ms`;
+- completion cost per run: `80 us`; at 0 → `-49 ms`, at 160 → `+49 ms`;
+- NPU indexer + top-k: `1.5 ms` per layer; there is no kernel yet.
+
+Checks:
+- T2 <= measured in all 9 subsystems;
+- the U1 law matches the MoE fit;
+- U3 + U4 at V15's schedule is within 12% of V15.
+
+The MTP drafter catch-up (blk.40 over the whole prompt, `common/speculative.cpp`) runs on the GPU today, about `0.55 s`
+of the 21K prompt time. "0% GPU" holds for the 40-layer trunk only.
+
+![Qwen4-35B-A3B live 21K roofline tiers and per-subsystem split](results/qwen4_live_roofline_21k.png)
+
 ---
 
 ## Calibrated Strix Halo XDNA2 (`AIE2P`) Physical Spec (`spec_db.py`, `qwen4_real_emulator.py`)
@@ -207,6 +282,8 @@ xdna2-pipe-sim/
 ├── plot_qwen4_v16_report.py        # V16 Live `llama-server` Pass 2->4D progression, waterfall & Real-ELF parity plotter
 ├── qwen4_moe_live_model.py         # V17 per-bucket live MoE model (NPU launch + host steps + overlap), mirrors the C++ planner
 ├── plot_qwen4_v17_moe_gap.py       # V17 MoE gap decomposition + per-pass model error chart
+├── qwen4_live_roofline.py          # Live 21K roofline tiers: physics floor, + unavoidable overheads, demonstrated kernels, measured
+├── plot_qwen4_live_roofline.py     # Roofline tier ladder + per-subsystem split chart
 ├── qwen4_hw_trace.py               # Real production Qwen4 kernel EventTime + EventPC silicon tracer
 ├── bench_qwen4_isolated.py         # Isolated per-op Full-ELF vs xclbin PDI-tax benchmark harness
 ├── plot_codesign_summary.py        # Co-design trajectory plotter
