@@ -1,0 +1,17 @@
+{
+ "label": "uni_ovl",
+ "extra": {
+  "LLAMA_XDNA_MOE_TRACE": "1",
+  "LLAMA_XDNA_MOE_ROUTE": "uniform"
+ },
+ "pp4k_n": 3822,
+ "pp4k_ms": 10328.889,
+ "pp21k_n": 21162,
+ "pp21k_ms": 10205.196,
+ "pp21k_tps": 2073.6495408809396,
+ "guard_kill": null,
+ "min_avail_gb": 8.1,
+ "profiles": [
+  "[XDNA-FULL-PREFILL PROFILE] calls=2 tokens=24976 total=11732.3 ms (2128.8 tok/s) | w_load=7609.2 ms\n  emb+ple=175.4 (emb=9.5 gath=30.2 npu=28.2 post=52.3) | hc=3209.3 (prep=1141.8 dn=584.5 mid=58.6 up=554.5 post=869.7)\n  gdn(qkv=967.7 prep=332.0 wy=453.0 out=590.5)\n  qsa(kvi+q+idx=451.4 [unp=91.9 kvp=27.5 idx=241.9 top=48.3] fa=1510.1 [pack=189.8 npu=1320.3 unp=62.1] out=115.3)\n  qsa_masks(flg0=137829 flg1=31678 flg2=1351553 | p1=198479 p2=279305 p3=873769)\n  ffn(shexp+rtr=603.0 moe_gu=1749.3 [wait=1014.4] moe_dn=1293.5 [wait=264.1] comb=39.5) | head=32.6\n  moe_buckets(b8p8=0 b16p6=0 b16p4=0 b32p3=320 b64p2=0 b32p2=0 b64p1=0 b64rp4=160 b16rp4=0 b64rp2=0)"
+ ]
+}

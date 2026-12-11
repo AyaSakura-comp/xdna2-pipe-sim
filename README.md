@@ -129,6 +129,43 @@ Bringing the full V15 pure-NPU kernel stack directly into live `llama.cpp` (`lla
 ![Qwen4-35B-A3B V16 Live llama-server Progression & Waterfall](results/qwen4_v16_llama_progression_waterfall.png)
 ![Qwen4-35B-A3B V16 Live llama-server X-Ray Breakdown & Real-ELF Parity](results/qwen4_v16_llama_breakdown_and_sim_parity.png)
 
+### 9. V17: why live MoE was ~1 s slower than the standalone kernels (host-only fix, `+3.1%` live 21K)
+
+Live MoE took `2,346 ms` per 21K prefill vs `1,301 ms` for the V15 standalone MoE. Per-bucket traces from the live server
+(`LLAMA_XDNA_MOE_TRACE=1`, every launch and host step of 40 layers) show that routing skew is **not** the cause: forcing
+perfectly balanced routing in the same server was slower (`2,406 ms`). The standalone number assumes exactly 320
+tokens per expert per half, so it runs 160 full launches with no padding. Live routing gives 416 launches per prefill,
+each paying a fixed `~1.1 ms` (GU + DN), 22% padded token slots, output invalidates, and host steps that Phase B cannot hide.
+
+Fix without new kernels (`llama.cpp-xdna-npu`, defaults `LLAMA_XDNA_MOE_SCHED=1`, `LLAMA_XDNA_MOE_PLAN=3`):
+- `sched 1`: the GU->DN repack runs in Phase A, where the CPU has slack behind the MAC-bound GU launches.
+- `plan 3`: experts are split into full X-token chunks (X in 640/960/1920/2560), a DP picks tiers among the 10 existing
+  MoE kernels with the fitted NPU cost, and the launch order starts with the cheapest bucket so its prep hides behind `w8_shexp_dn`.
+
+Same server, same window, 3 passes per config in a Latin square, 21,162 tokens. The sampled hash of `moe_y_flat`
+(32 of 2,048 values of every (token, expert) row, all 40 layers) is identical in every pass:
+
+| Config | Live HTTP 21K | Trunk | MoE phases | Launches | MoE model |
+|---|---:|---:|---:|---:|---:|
+| V16 | `10,078 ms` (`2,100 tok/s`) | `9,509 ms` | `2,346 ms` | 416 | `2,327 ms` |
+| V17 plan 2 | `9,890 ms` (`2,140 tok/s`) | `9,327 ms` | `2,083 ms` | 293 | `2,077 ms` |
+| **V17 plan 3 (default)** | **`9,775 ms` (`2,166 tok/s`)** | **`9,204 ms`** | **`2,098 ms`** | 293 | `2,106 ms` |
+
+`qwen4_moe_live_model.py` is the per-bucket model behind these numbers. An NPU launch costs
+`fixed + NC x max(cap x t_tok + t_exp, t_w + a x cap x t_tok)`, with fixed GU 0.576 / DN 0.548 ms. The host steps are linear in
+slots, tokens and experts, overlap contention is measured (CPU x1.04, DN x1.03, GU x1.00), and the first bucket's prep is hidden behind
+`w8_shexp_dn` (1.675 ms). It was fitted on V16 overlapped and serialized traces. Its MoE error is `0.90%` MAPE over 18 live passes (worst `-4.0%`),
+and `-1.0..-3.9%` on the V15 NC=256 kernels it was not fitted on. `qwen4_v16_llama_emulator.py` uses it when given a trace and
+predicts the V17 trunk change as `-222 ms` against `-305 ms` measured. The emulator matches the MoE part (`-222 / -248 ms`); the rest
+of the measured change is pass-to-pass noise in other phases (HTTP SD `110-250 ms` per config).
+
+What is left between live V17 MoE (`2,098 ms`) and the standalone `1,301 ms`: launch fixed cost `452 ms` (vs `167`),
+padding `221 ms`, invalidates `138 ms` and exposed host steps `151 ms`. These model estimates need new kernels and were
+not measured: kernels that skip padded rows save `~110 ms`; adding NC 128/256 tiers and one fused GU+DN launch per bucket
+brings MoE to `~1,840 ms`.
+
+![Qwen4-35B-A3B V17 MoE gap decomposition & per-bucket model error](results/qwen4_v17_moe_gap.png)
+
 ---
 
 ## Calibrated Strix Halo XDNA2 (`AIE2P`) Physical Spec (`spec_db.py`, `qwen4_real_emulator.py`)
@@ -168,6 +205,8 @@ xdna2-pipe-sim/
 ├── plot_qwen4_v15_report.py        # V9->V15 3,927/3,811 tok/s trajectory, waterfall & parity chart plotter
 ├── qwen4_v16_llama_emulator.py     # Calibrated V16 60-kernel Live `llama-server` 21K emulator (-0.17% err, 0.95% MAPE, 2,108 tok/s E2E)
 ├── plot_qwen4_v16_report.py        # V16 Live `llama-server` Pass 2->4D progression, waterfall & Real-ELF parity plotter
+├── qwen4_moe_live_model.py         # V17 per-bucket live MoE model (NPU launch + host steps + overlap), mirrors the C++ planner
+├── plot_qwen4_v17_moe_gap.py       # V17 MoE gap decomposition + per-pass model error chart
 ├── qwen4_hw_trace.py               # Real production Qwen4 kernel EventTime + EventPC silicon tracer
 ├── bench_qwen4_isolated.py         # Isolated per-op Full-ELF vs xclbin PDI-tax benchmark harness
 ├── plot_codesign_summary.py        # Co-design trajectory plotter

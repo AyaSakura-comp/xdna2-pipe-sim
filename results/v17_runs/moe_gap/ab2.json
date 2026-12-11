@@ -1,0 +1,129 @@
+{
+ "label": "ab2",
+ "runs": [
+  {
+   "ctl": "1 3",
+   "kind": "4k",
+   "prompt_n": 3822,
+   "prompt_ms": 11373.151,
+   "tps": 336.0546254947288,
+   "avail_gb": 9.5,
+   "t": "19:41:33",
+   "prod_idle_after": true,
+   "gate_s": 0.0
+  },
+  {
+   "ctl": "1 3",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9884.569,
+   "tps": 2140.912770197669,
+   "avail_gb": 8.3,
+   "t": "19:41:43",
+   "prod_idle_after": true,
+   "gate_s": 0.0
+  },
+  {
+   "ctl": "0 0",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9846.921,
+   "tps": 2149.0981800300824,
+   "avail_gb": 8.2,
+   "t": "19:41:53",
+   "prod_idle_after": true,
+   "gate_s": 0.0
+  },
+  {
+   "ctl": "1 2",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9766.242,
+   "tps": 2166.8518965636936,
+   "avail_gb": 8.2,
+   "t": "19:42:02",
+   "prod_idle_after": true,
+   "gate_s": 0.0
+  },
+  {
+   "ctl": "1 3",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9483.992,
+   "tps": 2231.3388708046145,
+   "avail_gb": 8.2,
+   "t": "19:42:12",
+   "prod_idle_after": true,
+   "gate_s": 0.0
+  },
+  {
+   "ctl": "1 2",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9978.226,
+   "tps": 2120.8178688275852,
+   "avail_gb": 8.2,
+   "t": "19:42:22",
+   "prod_idle_after": true,
+   "gate_s": 0.0
+  },
+  {
+   "ctl": "1 3",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9886.474,
+   "tps": 2140.5002430593554,
+   "avail_gb": 8.2,
+   "t": "19:42:32",
+   "prod_idle_after": true,
+   "gate_s": 0.0
+  },
+  {
+   "ctl": "0 0",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 10148.701,
+   "tps": 2085.1929719872523,
+   "avail_gb": 8.2,
+   "t": "19:42:42",
+   "prod_idle_after": true,
+   "gate_s": 0.0
+  },
+  {
+   "ctl": "1 3",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9954.682,
+   "tps": 2125.833853858918,
+   "avail_gb": 8.2,
+   "t": "19:42:52",
+   "prod_idle_after": true,
+   "gate_s": 0.0
+  },
+  {
+   "ctl": "0 0",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 10238.659,
+   "tps": 2066.8722339517312,
+   "avail_gb": 8.2,
+   "t": "19:43:02",
+   "prod_idle_after": true,
+   "gate_s": 0.0
+  },
+  {
+   "ctl": "1 2",
+   "kind": "21k",
+   "prompt_n": 21162,
+   "prompt_ms": 9925.138,
+   "tps": 2132.1617895892227,
+   "avail_gb": 8.2,
+   "t": "19:43:12",
+   "prod_idle_after": true,
+   "gate_s": 0.0
+  }
+ ],
+ "gate_wait_s": 0.0,
+ "guard_kill": null,
+ "min_avail_gb": 7.95
+}

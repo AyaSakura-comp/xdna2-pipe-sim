@@ -1,0 +1,171 @@
+{
+ "date": "2026-12-11",
+ "tokens": 21162,
+ "validation": {
+  "real_ser": {
+   "hw_gu": 1833.823,
+   "sim_gu": 1794.6991009135995,
+   "hw_dn": 1634.655,
+   "sim_dn": 1654.5424781004
+  },
+  "uni_ser": {
+   "hw_gu": 1857.36,
+   "sim_gu": 1818.0297280000011,
+   "hw_dn": 1663.1390000000001,
+   "sim_dn": 1685.378994559999
+  },
+  "real_ovl": {
+   "hw_gu": 1332.575,
+   "sim_gu": 1311.0053605376004,
+   "hw_dn": 1013.772,
+   "sim_dn": 1016.154909642832
+  },
+  "uni_ovl": {
+   "hw_gu": 1379.326,
+   "sim_gu": 1357.6023551999997,
+   "hw_dn": 1026.256,
+   "sim_dn": 1010.0766838272008
+  },
+  "phase_mape_pct": 1.4762531726941388
+ },
+ "ab1": {
+  "note": "single test server, MoE schedule/planner switched at runtime; trace mode on",
+  "runs": [
+   {
+    "sched": 0,
+    "plan": 0,
+    "http_prompt_ms": 10482.3,
+    "http_tps": 2018.8,
+    "moe_hw_ms": 2369.2,
+    "moe_sim_ms": 2327.2,
+    "err_pct": -1.78,
+    "launches": 416,
+    "hash_equal_to_baseline": true
+   },
+   {
+    "sched": 1,
+    "plan": 0,
+    "http_prompt_ms": 10070.8,
+    "http_tps": 2101.3,
+    "moe_hw_ms": 2277.2,
+    "moe_sim_ms": 2220.1,
+    "err_pct": -2.51,
+    "launches": 416,
+    "hash_equal_to_baseline": true
+   },
+   {
+    "sched": 0,
+    "plan": 2,
+    "http_prompt_ms": 10153.7,
+    "http_tps": 2084.2,
+    "moe_hw_ms": 2199.9,
+    "moe_sim_ms": 2193.8,
+    "err_pct": -0.28,
+    "launches": 293,
+    "hash_equal_to_baseline": true
+   },
+   {
+    "sched": 1,
+    "plan": 2,
+    "http_prompt_ms": 9955.7,
+    "http_tps": 2125.6,
+    "moe_hw_ms": 2108.9,
+    "moe_sim_ms": 2077.1,
+    "err_pct": -1.51,
+    "launches": 293,
+    "hash_equal_to_baseline": true
+   },
+   {
+    "sched": 0,
+    "plan": 0,
+    "http_prompt_ms": 10340.3,
+    "http_tps": 2046.5,
+    "moe_hw_ms": 2424.2,
+    "moe_sim_ms": 2327.2,
+    "err_pct": -4.0,
+    "launches": 416,
+    "hash_equal_to_baseline": true
+   },
+   {
+    "sched": 1,
+    "plan": 2,
+    "http_prompt_ms": 9931.7,
+    "http_tps": 2130.8,
+    "moe_hw_ms": 2076.3,
+    "moe_sim_ms": 2077.1,
+    "err_pct": 0.04,
+    "launches": 293,
+    "hash_equal_to_baseline": true
+   }
+  ],
+  "mape_pct": 1.69
+ },
+ "ab2": {
+  "note": "3 configs x 3 passes, Latin square, one server, every request gated on :8011 idle; first 21K pass (BO allocation) excluded",
+  "summary": {
+   "V16": {
+    "http_ms": 10078.1,
+    "tps": 2100.4,
+    "trunk": 9509.1,
+    "moe": 2345.6,
+    "shexp": 470.3,
+    "prep0": 55.0,
+    "sim_moe": 2327.2,
+    "sim_p0": 7.1,
+    "n": 3,
+    "http_sd": 205.2
+   },
+   "V17 plan2": {
+    "http_ms": 9889.9,
+    "tps": 2139.9,
+    "trunk": 9326.9,
+    "moe": 2083.4,
+    "shexp": 489.9,
+    "prep0": 121.0,
+    "sim_moe": 2077.1,
+    "sim_p0": 85.6,
+    "n": 3,
+    "http_sd": 110.3
+   },
+   "V17 plan3": {
+    "http_ms": 9775.0,
+    "tps": 2165.9,
+    "trunk": 9204.3,
+    "moe": 2097.8,
+    "shexp": 470.4,
+    "prep0": 35.3,
+    "sim_moe": 2105.7,
+    "sim_p0": 1.5,
+    "n": 3,
+    "http_sd": 254.4
+   }
+  },
+  "min_avail_gb": 7.95,
+  "guard_kill": null,
+  "hash_same_as_v16_all_passes": true,
+  "emulator_delta_check": {
+   "V17 plan2": {
+    "sim_d_trunk": -191.5,
+    "hw_d_trunk": -182.2,
+    "hw_d_http": -188.2,
+    "sim_d_moe": -250.0,
+    "hw_d_moe": -262.2,
+    "sim_d_shexp": 58.6,
+    "hw_d_shexp": 19.6
+   },
+   "V17 plan3": {
+    "sim_d_trunk": -221.5,
+    "hw_d_trunk": -304.8,
+    "hw_d_http": -303.1,
+    "sim_d_moe": -221.5,
+    "hw_d_moe": -247.8,
+    "sim_d_shexp": 0.0,
+    "hw_d_shexp": 0.1
+   }
+  }
+ },
+ "defaults_after": {
+  "LLAMA_XDNA_MOE_SCHED": 1,
+  "LLAMA_XDNA_MOE_PLAN": 3
+ }
+}

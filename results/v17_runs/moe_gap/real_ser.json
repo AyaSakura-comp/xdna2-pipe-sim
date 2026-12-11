@@ -1,0 +1,16 @@
+{
+ "label": "real_ser",
+ "extra": {
+  "LLAMA_XDNA_MOE_TRACE": "2"
+ },
+ "pp4k_n": 3822,
+ "pp4k_ms": 11232.566,
+ "pp21k_n": 21162,
+ "pp21k_ms": 11079.404,
+ "pp21k_tps": 1910.030539548878,
+ "guard_kill": null,
+ "min_avail_gb": 7.91,
+ "profiles": [
+  "[XDNA-FULL-PREFILL PROFILE] calls=2 tokens=24976 total=13254.4 ms (1884.4 tok/s) | w_load=7907.2 ms\n  emb+ple=171.5 (emb=11.3 gath=29.5 npu=31.0 post=66.7) | hc=3101.8 (prep=1110.5 dn=596.3 mid=55.6 up=563.8 post=775.5)\n  gdn(qkv=969.9 prep=325.3 wy=455.5 out=573.1)\n  qsa(kvi+q+idx=442.7 [unp=89.4 kvp=27.7 idx=236.5 top=44.7] fa=1483.0 [pack=188.3 npu=1294.7 unp=61.5] out=117.2)\n  qsa_masks(flg0=285400 flg1=36229 flg2=1199431 | p1=223468 p2=236789 p3=739174)\n  ffn(shexp+rtr=613.1 moe_gu=2538.1 [wait=0.0] moe_dn=2156.7 [wait=0.0] comb=34.6) | head=31.8\n  moe_buckets(b8p8=152 b16p6=60 b16p4=59 b32p3=41 b64p2=4 b32p2=64 b64p1=80 b64rp4=37 b16rp4=26 b64rp2=80)"
+ ]
+}

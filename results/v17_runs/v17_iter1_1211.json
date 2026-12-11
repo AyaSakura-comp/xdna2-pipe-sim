@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-11",
+  "gdn_wy_c1344_merged_elf_ab_ms_per_layer": {"v16": [11.104, 10.930], "v17": [10.736, 10.705],
+    "delta_30L_ms": [-11.0, -6.8], "accuracy": {"O_cos_min": 0.999593, "S_cos_min": 0.999815},
+    "decision": "not deployed: ~0.1% of 21K E2E, below live run-to-run noise"},
+  "agy_v17_hc_chain_p84_ms_per_op": {"o2k": 2.727, "comb_down": 32.583, "mid": 1.531, "up_post": 17.061, "total": 53.901,
+    "v16_live_per_op": 30.75,
+    "root_cause_up_post": "W_up GEMM on 2 of 8 columns (cascade), per-64 elementwise epilogue with FP16->BF16 convert, exp2 sigmoid and BF16 L1 accumulator RMW per stream",
+    "decision": "not deployed (1.75x slower than V16 CPU+NPU HC)"}
+}

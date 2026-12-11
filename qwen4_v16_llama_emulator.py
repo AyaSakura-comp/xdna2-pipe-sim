@@ -336,12 +336,18 @@ def simulate_qsa_fa_v141(
 # ---------------------------------------------------------------------------
 # 4. Full V16 60-Kernel Suite + Live `llama-server` 21K Subsystem Assembler
 # ---------------------------------------------------------------------------
+MOE_V16_TRACE = HERE / "results" / "v17_runs" / "moe_gap" / "real_ovl.trace.jsonl"
+
+
 def emulate_v16_live_21k(
     elf_dir: Path,
     hw: Qwen4HwSpecV16,
     L: int = 21154,
     mask_stats_10l: dict | None = None,
     moe_bucket_counts: dict | None = None,
+    moe_trace: Path | None = None,
+    moe_sched: int = 0,
+    moe_plan: int | None = None,
 ) -> Tuple[Dict[str, dict], Dict[str, dict]]:
     """Run real-ELF emulation over all 30 active 21K kernels + full live-server host glue."""
     spec = calibrated_strix_halo_spec()
@@ -532,6 +538,19 @@ def emulate_v16_live_21k(
     # `prep_dn(0)` already ran behind `moe_gu(n_b-1)`, so `moe_dn` executes `(n_b_avg - 1)` overlapped steps + final unpack!
     moe_dn_ms = 40.0 * ((n_b_avg - 1.0) * max(t_dn_npu_b, t_dn_cpu_b) * cont_dn + max(t_dn_npu_b, t_dn_cpu_b))
 
+    # Per-bucket pipeline model (qwen4_moe_live_model.py) fed by the live bucket trace replaces the aggregate
+    # bandwidth-ratio model above when a trace is given (fitted on overlapped + serialized silicon runs).
+    # prep_gu(0) of the first bucket runs in the shexp phase; the lumped shexp constant above was fitted with the V16
+    # first bucket (b8p8), so only the difference to the V16 reference trace is added there.
+    if moe_trace is not None:
+        import qwen4_moe_live_model as mlm
+        rows = mlm.trace_layers(moe_trace, sched=moe_sched if moe_plan is not None else None, plan=moe_plan)
+        npass = max(1, len(rows) // 40)  # traces of several identical prompts: average per pass
+        g, d, p0 = mlm.simulate_layers(rows, sched=moe_sched, with_prep0=True)
+        moe_gu_ms, moe_dn_ms, p0 = g / npass, d / npass, p0 / npass
+        p0_ref = mlm.simulate_layers(mlm.trace_layers(MOE_V16_TRACE), sched=0, with_prep0=True)[2]
+        shexp_rtr_ms += p0 - p0_ref
+
     # `comb`: ONLY Layer 39 (`defer_combine=false`) runs `hc_combine_moe_flat` (1x 693 MB BF16 -> FP32 `ple_normed`)!
     comb_l39_ms = ((L * 8.0 * 2048.0 * 2.0 + 346.6e6 + 173.3e6) / 1e9) / (0.43 * hw.cpu_wb_stream_gbs) * 1e3
     # `head`: Final RMSNorm + lm_head logits + `h_nextn_dev` SDMA H2D copy for GPU MTP-3 decode
@@ -594,7 +613,7 @@ def main():
     t0 = time.perf_counter()
     elf16 = Path("/home/chihmin/.cache/qwen4-npu-prefill/qwen4_llama_prefill_v16_elf")
     hw = Qwen4HwSpecV16()
-    ops, sim = emulate_v16_live_21k(elf16, hw)
+    ops, sim = emulate_v16_live_21k(elf16, hw, moe_trace=HERE / "results" / "v17_runs" / "moe_gap" / "real_ovl.trace.jsonl")
     dt = (time.perf_counter() - t0) * 1e3
 
     print(f"=== Calibrated Qwen4-35B-A3B V16 Live `llama-server` Real-ELF Emulation ({dt:.0f} ms, 30 active ELFs / 60 merged) ===")
@@ -652,5 +671,31 @@ def main():
     print(f"\nSaved {out_p}")
 
 
+def validate_v17_ab() -> dict:
+    """V17 MoE host schedule + planner, A/B against V16 in one server window (ab2: 3 passes each, Latin square).
+    The trunk differs between windows by a few %, so the check is predicted vs measured CHANGE, not absolute ms."""
+    elf16 = Path("/home/chihmin/.cache/qwen4-npu-prefill/qwen4_llama_prefill_v16_elf")
+    hw = Qwen4HwSpecV16()
+    d = HERE / "results" / "v17_runs" / "moe_gap"
+    meas = json.load((d / "ab2.summary.json").open())["summary"]
+    _, s16 = emulate_v16_live_21k(elf16, hw, moe_trace=MOE_V16_TRACE)
+    out = {}
+    print("\n--- V17 MoE A/B vs V16 (same window, 21,162 tokens): predicted vs measured change ---")
+    print(f"{'config':10s} | {'sim dTrunk':>10s} | {'HW dTrunk':>9s} | {'HW dHTTP':>8s} | {'sim dMoE':>8s} | {'HW dMoE':>7s} | {'sim dShexp':>10s} | {'HW dShexp':>9s}")
+    for name, sched, plan in (("V17 plan2", 1, 2), ("V17 plan3", 1, 3)):
+        _, s17 = emulate_v16_live_21k(elf16, hw, moe_trace=d / "ab2.trace.jsonl", moe_sched=sched, moe_plan=plan)
+        b16, b17 = s16["buckets"], s17["buckets"]
+        st = sum(b17.values()) - sum(b16.values())
+        sm = (b17["moe_gu"] + b17["moe_dn"]) - (b16["moe_gu"] + b16["moe_dn"])
+        ss = b17["shexp+rtr"] - b16["shexp+rtr"]
+        m0, m1 = meas["V16"], meas[name]
+        ht, hh, hm, hs = m1["trunk"] - m0["trunk"], m1["http_ms"] - m0["http_ms"], m1["moe"] - m0["moe"], m1["shexp"] - m0["shexp"]
+        out[name] = dict(sim_d_trunk=round(st, 1), hw_d_trunk=round(ht, 1), hw_d_http=round(hh, 1),
+                         sim_d_moe=round(sm, 1), hw_d_moe=round(hm, 1), sim_d_shexp=round(ss, 1), hw_d_shexp=round(hs, 1))
+        print(f"{name:10s} | {st:+10.1f} | {ht:+9.1f} | {hh:+8.1f} | {sm:+8.1f} | {hm:+7.1f} | {ss:+10.1f} | {hs:+9.1f}")
+    return out
+
+
 if __name__ == "__main__":
     main()
+    validate_v17_ab()
