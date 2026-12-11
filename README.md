@@ -285,6 +285,50 @@ Calibration (`qwen4_hc_pipeline_model.py`, `qwen4_v16_llama_emulator.py`, `qwen4
 
 ![HC steps per arm, measured vs simulated](results/qwen4_hc_pipe_ab.png)
 
+### 12. HC post on the NPU: `hc_upgm` (V18 ELF, modes 2 / 3; live 21K `-616 ms`, not default: sigmoid accuracy)
+
+`post` is the last HC step: `mixed = 0.25 * sum_s xn_s * sigmoid(gate_s)` over the 4 streams, written as the next op's
+BFP16 dense A plus a BF16 copy (router / GDN) and a token-major copy (MoE gather). V16 ran it on the CPU (`~960 ms` per
+21K prefill) because `w8_hc_up` was the generic 3-buffer W8 GEMM, and the gated mean needs a 4th input (`xn`, the
+BFP16 `hcd_a`) plus an element-wise epilogue. New kernels (qwen4-npu-prefill):
+
+- `hc_upgm` (`hc_upgm_design.py`, `hc_upgm_core.cc`): per row and pair, the GEMM core runs `w8_mac_h` (K = 256) and
+  sends fp32 gates over the cascade to a post core that computes the gated mean and writes BFP16 `cur_a`. `W_up` rows are
+  permuted so the 4 streams of the same 32 dims arrive back to back.
+- `w8_hc_down2` (`hc_down2_design.py`): `hcd_a` moves to a pass-major layout `[c 8][P][rcore 4][rp 4][s 4][4608 B]`.
+  The old `[s][c][P]` order needs a `49.5 MB` stream stride, above the shim BD limit of `2^20` words. Bit-exact with
+  `w8_hc_down`.
+- llama.cpp: mode 2 = sequential at P = 84; mode 3 = 3 chunks x 28 passes, event-driven (`LLAMA_XDNA_HC_PIPE=2/3`,
+  only when the ELF has the kernels; default stays mode 1 with the V16 ELF).
+
+Live A/B (lean test server: 32K ctx, no mmproj, no decode shadow; interleaved, 4 x 21K per arm, 12-12, window w2):
+
+| Arm | HTTP prefill | trunk | HC | prep | dn | mid | up | post |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| mode 1 (V18, post on CPU) | `9,428 ms` (`2,245 tok/s`) | `8,827` | `2,165` | `987` | `27` | `58` | `115` | `963` |
+| mode 2 (post on NPU, sequential) | `9,178` | `8,617` | `2,017` | `943` | `380` | `58` | `458` | `179` |
+| **mode 3 (post on NPU, 3 chunks)** | **`8,812 ms` (`2,402 tok/s`)** | **`8,246`** | **`1,640`** | `1,103` | `74` | `54` | `188` | `194` |
+
+Mode 2 and mode 3 give the same trunk output hash in every run (bit-exact). Mode 1 differs because its sigmoid is
+the CPU one. Mode 3 vs mode 1: HTTP `-616 ms` mean (`-539` median), trunk `-581`, HC `-525`. `prep` grows `+117 ms`
+in mode 3: the CPU RMSNorm now runs next to NPU traffic (shared DDR), as the model predicted.
+
+**Why it is not the default**: the AIE2P native `tanh` is piecewise linear (`tanh(x) = x` up to `|x| = 0.5`, `+8%` at
+`0.5`; silicon probe `probe_nonlinear.py`, all bf16 inputs). The sigmoid bias reaches `+9e-3` and WikiText2 PPL at
+12K goes `6.3771 -> 6.3976` (`+0.32%`). The native `exp2` is piecewise linear too: `2^n (1 + f)` (one's complement
+`f` and truncation for negative inputs, exact on integers), up to `6.15%` high. An accurate variant
+(`hc_upgm_core_acc.cc`: native exp2 + mantissa correction `t = P2 w(z)`, degree-4 `1/(1+t)`, `q = p * (g < 0 ? t : 1)`)
+cuts the bias 13-25x in bf16 emulation, but Peano does not software-pipeline it (~100 cycles per 64 values vs a budget
+of ~50), so it needs hand-scheduled ASM first. Other kernels that use the native `exp2` (MoE SwiGLU, GDN, QSA
+softmax) carry the same error; their share of the NPU-prefill PPL gap is not measured yet.
+
+Model (`qwen4_hc_upgm_model.py`): event-driven CPU/NPU executor with the shared-DDR law. Before the run it predicted
+mode 2 `1,946 ms` / mode 3 `1,649 ms`. Calibrated on mode 2 (CPU step times of the window, derive `105.7 GB/s`, live
+NPU extra `+0.15 / +0.33 ms` per 84 passes over the standalone array law, scaled with passes), mode 3 out of sample:
+`1,665` vs `1,640 ms` (`+1.5%`; per step prep `+2%`, dn `-1%`, mid `+31%` (17 ms), up `-3%`, post `+11%`).
+
+![HC with post on the NPU, measured vs simulated](results/qwen4_hc_upgm_ab.png)
+
 ---
 
 ## Calibrated Strix Halo XDNA2 (`AIE2P`) Physical Spec (`spec_db.py`, `qwen4_real_emulator.py`)
