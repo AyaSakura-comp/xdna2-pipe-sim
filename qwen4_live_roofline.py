@@ -85,7 +85,15 @@ MEAS_W14 = dict(trunk_ms=8778.0, prompt_ms=8922.3, emb_meas_ms=717.5, server_oth
                 groups={"HC": 1558.2, "MoE": 2274.2, "QSA attention": 1797.7, "GDN": 1967.4,
                         "Shared expert + router": 344.6, "Embedding + PLE": 97.2, "Head": 48.7,
                         "Per-layer host glue": 69.7, "MTP drafter": 64.7})
-MEAS_CUR = MEAS_W14
+# measured live 12-12 window w22a, arm "3 1 1 1 1 3 1" (V22 ELF: GDN gated RMSNorm on the NPU (gdn_onorml) and the
+# HC post kernel with its sigmoid tables sent by DMA (hc_upgml)), 5 x 21K interleaved with the V20-default arm and the
+# onorml-only arm. Same booking as w14 (routed combine 172.2 ms under MoE, layer-39 combine 21.7 ms under Head). The
+# PLE table stayed in the page cache in this window (emb+ple 70.6 ms measured).
+MEAS_W22 = dict(trunk_ms=7898.5, prompt_ms=8032.3, emb_meas_ms=70.6, server_other_ms=71.3,
+                groups={"HC": 1641.4 - 172.2, "MoE": 2073.5 + 172.2, "QSA attention": 1807.5, "GDN": 1857.7,
+                        "Shared expert + router": 334.7, "Embedding + PLE": 70.6, "Head": 27.0 + 21.7,
+                        "Per-layer host glue": 86.1 - 21.7, "MTP drafter": 62.5})
+MEAS_CUR = MEAS_W22
 # measured V16 P4D profile (host gathers before layer 0)
 EMB_GATHER_MS, PLE_GATHER_MS = 8.3, 20.9
 TAIL_MS = 2.0          # first-token sampling + final sync (estimate, below the noise of any measurement here)
@@ -387,7 +395,7 @@ def tiers(L: int = L_PROMPT) -> dict:
 
 
 def current_groups() -> dict:
-    """Live per group: the measured w14 groups (MEAS_W14); the calibrated emulator buckets of the V18 config are kept
+    """Live per group: the measured groups of the newest window (MEAS_CUR); the calibrated emulator buckets of the V18 config are kept
     for reference (qwen4_live_w14_calib.py adds the per-feature models and checks them against w14)."""
     import qwen4_v16_llama_emulator as emu
     _, s = emu.emulate_v16_live_21k(V16_ELF, emu.Qwen4HwSpecV16(), moe_trace=MOE_TRACE, moe_sched=1, moe_plan=3,
@@ -421,7 +429,8 @@ WHY = {  # what the measured-vs-T2 gap is made of (from the calibrated emulator 
            "invalidates of padded slots",
     "QSA attention": "indexer GEMM + top-512 on the CPU (mostly hidden behind w8_qsa_q), kvi unpack + KV pack, "
                      "Q prep fused into the FA pack, FA output unpack on the CPU",
-    "GDN": "conv1d+SiLU+L2norm and gated RMSNorm on the CPU; stateful gdn_wy_c1344 (11.9 ms) vs V15 gdn_wy (8.0 ms)",
+    "GDN": "conv1d+SiLU+L2norm on the CPU (gated RMSNorm on the NPU since V21: gdn_onorml, -94 ms); stateful "
+           "gdn_wy_c1344 (11.9 ms) vs V15 gdn_wy (8.0 ms)",
     "Shared expert + router": "softmax/top-8, routing plan and SwiGLU on the CPU (router GEMM on the NPU)",
     "Embedding + PLE": "PLE post (gating, norms, conv1d over 8,192 channels) on the CPU",
     "Head": "h_nextn copy to the GPU for the drafter + layer-39 combine on the CPU",

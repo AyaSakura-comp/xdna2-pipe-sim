@@ -58,7 +58,10 @@ EXTRA_MODE = "per_pass"   # live extra over the standalone law: "per_pass" (scal
 
 def npu_ms(kind: str, passes: int) -> float:
     ex = FIXED_LIVE[kind] * (passes / P_FULL if EXTRA_MODE == "per_pass" else 1.0)
-    return FIXED_MS + ex + NPU[kind]["pp"] * passes
+    return FIXED_MS + FIXED_ADJ[kind] + ex + NPU[kind]["pp"] * passes
+
+
+FIXED_ADJ = dict(dn=0.0, up=0.0)   # per-run launch cost change vs the calibrated kernels (e.g. a smaller PDI)
 
 
 def npu_mb(kind: str, passes: int) -> float:
@@ -243,6 +246,30 @@ def check_v18a() -> dict:
                 err_w3=p3["total"] / MEAS_W3_MODE3_TOTAL - 1)
 
 
+# ---- V22 (12-12 window w22a): hc_upgml = hc_upgm with the sigmoid tables sent by DMA, not .data in the PDI ----
+# Each launch rewrites the PDI: .data goes at 1.14 us/KB (probe_pdi_data.py, two kernel pairs). The 16 post cores
+# carried 387 KB of .data (two 8 KiB tables + alignment padding each); hc_upgml keeps 3 KB. Prediction: the V18a
+# calibrated mode-3 model with the up launch cost lowered by that difference.
+PDI_DATA_US_PER_KB = 1.14
+UPGM_DATA_KB = dict(pdi=387.0, ls=3.0)
+
+
+def check_v22_ls() -> dict:
+    global FIXED_LIVE
+    NPU["up"]["pp"] = slope(UPGM_ACC_PTS)
+    FIXED_LIVE = dict(dn=0.0, up=0.0)
+    cal = calibrate(MEAS_W4["2 1"])
+    FIXED_LIVE = cal["extra"]
+    base = per_prefill(hc_mode3, cpu=cal["cpu"], derive_gbs=cal["derive_gbs"])
+    FIXED_ADJ["up"] = -(UPGM_DATA_KB["pdi"] - UPGM_DATA_KB["ls"]) * PDI_DATA_US_PER_KB / 1e3
+    ls = per_prefill(hc_mode3, cpu=cal["cpu"], derive_gbs=cal["derive_gbs"])
+    FIXED_ADJ["up"] = 0.0
+    NPU["up"]["pp"] = slope(UPGM_PTS)
+    FIXED_LIVE = dict(dn=0.0, up=0.0)
+    return dict(base=base, ls=ls, d_total=round(ls["total"] - base["total"], 1), d_up=round(ls["up"] - base["up"], 1),
+                npu_ms_saved=round(240 * (UPGM_DATA_KB["pdi"] - UPGM_DATA_KB["ls"]) * PDI_DATA_US_PER_KB / 1e3, 1))
+
+
 def main():
     global FIXED_LIVE
     print("NPU laws:", {k: dict(pp=round(v["pp"], 4), fixed=FIXED_MS, mb_pp=round(v["mb_pp"], 2)) for k, v in NPU.items()})
@@ -283,6 +310,9 @@ def main():
     print(f"V18a (LUT sigmoid): live extra per P = 84 run dn {v['extra']['dn']:.3f} up {v['extra']['up']:.3f} ms; mode 3 "
           f"{v['mode3']['total']:.0f} ms vs w4 {MEAS_W4['3 1']['total']:.0f} ({100 * v['err_w4']:+.1f}%), "
           f"w3 {MEAS_W3_MODE3_TOTAL:.0f} ({100 * v['err_w3']:+.1f}%)")
+    w = check_v22_ls()
+    print(f"V22 hc_upgml (tables by DMA): NPU time -{w['npu_ms_saved']:.0f} ms per prefill; mode-3 HC predicted "
+          f"{w['d_total']:+.1f} ms (up bucket {w['d_up']:+.1f})")
 
 
 if __name__ == "__main__":

@@ -438,6 +438,42 @@ page-cached value and reports the excess (`620 ms` in w14) separately; it is a m
 Forward plan from w14 (`8,922 ms` measured, `8,302 ms` without the page faults): C2 `-122`, F2 `-28`, E `-270`,
 D `-542`, B `-564`, G `-740`, H `-143` -> `5,893 ms` (`3,591 tok/s`); T2 = `5,814 ms` (`3,640 tok/s`).
 
+### 16. V20-V22: GDN gated RMSNorm on the NPU; initialized core data is PDI (`qwen4_pdi_tax.py`)
+
+**D2, GDN output gate on the NPU.** `w8_gdn_qkvz` drains Z in the layout `gdn_onorm` reads; `gdn_onorm` computes
+`rmsnorm(O) * w * sigmoid(Z)` and writes the `w8_out2k` A. One bf16 rounding per step gave `rel_rms 0.794 %` (BFP16
+floor `0.711 %`) and 8192x2 PPL `+0.58 %`; products as (hi, lo) bf16 pairs bring it to `0.707 %` and PPL
+`5.4536 -> 5.4476`, 512x32 `6.4152 -> 6.4055`.
+
+**PDI .data law.** Every merged-ELF launch rewrites the kernel's PDI, and the PDI carries each core's initialized
+`.data`. The LUT sigmoid kernels kept two 8 KiB tables per core, the second aligned to 16 KiB so the pair sits in
+different quarters: `24 KB` per core with padding. Kernel pairs that differ only in that data (`probe_pdi_data.py`):
+
+| Pair | PDI KB | .data KB | Launch difference | Slope |
+|---|---:|---:|---:|---:|
+| `gdn_onorm_p2` vs `gdn_onorml_p2` | `1037 / 281` | `756` | `0.85-0.87 ms` | `1.12-1.15 us/KB` |
+| `hc_upgm_p28_o0` vs `hc_upgml_p28_o0` | `596 / 221` | `375` | `0.42-0.44 ms` | `1.12-1.18 us/KB` |
+
+So the launch law is now `85.3 + 107.0 + 1.680 x (PDI_KB - DATA_KB) + 1.14 x DATA_KB` us
+(`Qwen4HwSpec.elf_launch_us(pdi_kb, data_kb)`). The `l` kernels get the tables by DMA (a 16 KiB BO, copied into
+`mem_bank`-pinned IRON Buffers at launch start) and are bit-identical to the PDI-table kernels. PDI reload per 21K
+prefill: `580 ms` (V20 default) -> `452 ms` (V22), of which `.data` `133 -> 2 ms`.
+
+Live, 21K, interleaved, lean test server (window w21a: 4-5 runs per arm; w22a: 4-5 runs per arm):
+
+| Change | Before | After | Model | Check |
+|---|---:|---:|---:|---|
+| D2 gated RMSNorm on the NPU (`gdn_onorml`) | GDN `1,948` | `1,849 / 1,860` | glue model `-80` | PPL above |
+| `gdn_onorm` -> `gdn_onorml` (tables by DMA) | gout `460` | `436` | `-26` (.data law) | merged == standalone, bit-exact |
+| `hc_upgm` -> `hc_upgml` (tables by DMA) | HC `1,709` | `1,641` | `-75` (HC pipe model + .data law) | trunk output hash identical |
+
+The HC prediction was made before the run (V18a-calibrated mode-3 model with the up launch lowered by
+`384 KB x 1.14 us/KB`): HC `1,642` predicted vs `1,641 ms` measured. Live HTTP 21K: `8,172 -> 8,023 ms`
+(`2,638 tok/s`) for the two changes together.
+
+Forward plan from w22a (`8,032 ms`, page cache warm): C2 `-112`, F2 `-25`, E `-280`, D `-432`, B `-475`, G `-712`,
+H `-111` -> `5,885 ms` (`3,596 tok/s`); T2 = `5,814 ms` (`3,640 tok/s`).
+
 ---
 
 ## Calibrated Strix Halo XDNA2 (`AIE2P`) Physical Spec (`spec_db.py`, `qwen4_real_emulator.py`)

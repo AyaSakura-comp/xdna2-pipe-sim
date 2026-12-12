@@ -28,6 +28,10 @@ MEASURED = dict(
     C=dict(saving_ms=(475.1 + 453.3) / 2 - (342.7 + 336.4) / 2, note="shx 464 -> 340 ms (windows w6-w8); PPL 512x32 6.4152 -> 6.4119"),
     F=dict(saving_ms=600.0 - 64.7, note="MTP catch-up GPU ~600 ms -> NPU 64.7 ms (w12-w14; includes the kpool mask fix)"),
     E1h=dict(saving_ms=104.5, note="Q prep fused into the FA pack on the CPU (w14, bit-exact); NPU kernels of E still to do"),
+    D2=dict(saving_ms=(99.6 + 87.3) / 2, note="GDN gated RMSNorm on the NPU (w8_gdn_qkvz + gdn_onorml, hi/lo bf16 products): "
+            "GDN stage -99.6 (w21a) / -87.3 ms (w22a); 8192x2 PPL 5.4536 -> 5.4476. Part of D"),
+    B0=dict(saving_ms=1708.8 - 1641.4, note="HC post kernel with its sigmoid tables sent by DMA instead of .data in the "
+            "PDI (hc_upgml, bit-identical): HC -67.4 ms (w22a; model -74.6). Part of B"),
 )
 
 # Glue placement physics: a standalone NPU glue kernel moves the same bytes at the NPU DDR roof (55.3 R / 46 W /
@@ -36,7 +40,7 @@ MEASURED = dict(
 GLUE = {
     "HC prep (residual + norm + quant)": (1102.9, 49.2, 43.3, 80, None),
     "GDN prep (conv1d + SiLU + L2 -> BF16)": (313.9, 5.85, 10.4, 30, (5.85, 5.85)),
-    "GDN out gated RMSNorm (CPU part)": (241.0, 10.4, 2.9, 30, (8.1, 2.9)),
+    "GDN out gated RMSNorm (CPU part)": (241.0, 10.4, 2.9, 30, (8.1, 2.9)),   # done: gdn_onorml (D2, measured)
     "Shared expert SwiGLU": (49.8, 0.96, 0.48, 40, (0.0, 0.0)),
 }
 
@@ -100,7 +104,7 @@ def main():
                          ms=round(t, 1), tps=round(TOKENS / t * 1e3, 1)))
     for k, v in MEASURED.items():
         for r in rows:
-            if r["step"] == k[0] and k != "E1h":
+            if r["step"] == k:          # partial steps (E1h, D2, B0) keep their plan row
                 r.update(status="measured", saving_ms=round(v["saving_ms"], 1), note=v["note"])
     now = roof["summary"]["t3_measured_prompt_ms"]
     fwd = []
@@ -114,8 +118,8 @@ def main():
                         tps=round(TOKENS / t * 1e3, 1)))
     glue = glue_table()
     out = dict(tokens=TOKENS, t2_ms=t2, t2_tps=round(TOKENS / t2 * 1e3, 1), live_now_ms=cur, steps=rows,
-               measured_after_a=MEASURED, now_w14_ms=now, now_w14_ex_page_faults_ms=round(now - roof["summary"]["t3_page_fault_excess_ms"], 1),
-               forward_from_w14=fwd, glue_physics=glue,
+               measured_after_a=MEASURED, now_ms=now, now_ex_page_faults_ms=round(now - roof["summary"]["t3_page_fault_excess_ms"], 1),
+               forward_from_now=fwd, glue_physics=glue,
                note="steps after A move a group from its live time to its T2 time (qwen4_live_roofline.py); the end "
                     "point differs from T2 by the other groups' model-vs-live residual")
     OUT.write_text(json.dumps(out, indent=1, ensure_ascii=False))
@@ -123,7 +127,8 @@ def main():
     for r in rows:
         print(f"{r['step']:5s} {r.get('saving_ms', 0):8.0f} {r['ms']:8.0f} {r['tps']:7.0f}  {r.get('what', r.get('note'))}")
     print(f"T2 (roofline, all on the NPU): {t2:.0f} ms = {TOKENS / t2 * 1e3:.0f} tok/s")
-    print(f"now (w14): {now:.0f} ms; without the PLE page faults {out['now_w14_ex_page_faults_ms']:.0f} ms. Forward steps:")
+    print(f"now (newest live window): {now:.0f} ms; without the PLE page faults {out['now_ex_page_faults_ms']:.0f} ms. "
+          "Forward steps:")
     for r in fwd:
         print(f"  {r['step']:3s} {r['saving_ms']:7.0f} -> {r['ms']:7.0f} ms {r['tps']:6.0f} tok/s  {r['group']}")
     print("glue placement (CPU now vs NPU standalone vs NPU fused), ms per 21K:")

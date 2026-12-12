@@ -62,7 +62,8 @@ tiers = [("T0 物理下限", segs(t0, t0, t0, t0), "模型"),
          ("T1 ＋ 避不開的 overhead", segs(t0, t1, t1, t1), "模型"),
          ("舊 roofline（V15 單機基準）", None, "合成的均勻路由，沒算 live 才有的工作"),
          ("T2 已驗證的 kernel 速度\n＋ 避不開的 overhead", segs(t0, t1, t2, t2), "模型 · 實際可達目標"),
-         ("T3 現在（12-12 live）", segs(t0, t1, t2, t3), f"實測 3 次平均；PLE page fault 另計 +{pf:,.0f} ms")]
+         ("T3 現在（12-12 live）", segs(t0, t1, t2, t3),
+          "實測 5 次平均（V22 ELF）" + (f"；PLE page fault 另計 +{pf:,.0f} ms" if pf > 0.5 else ""))]
 ys = list(range(len(tiers)))[::-1]
 for (name, parts, note), y in zip(tiers, ys):
     if parts is None:

@@ -4,23 +4,23 @@
   "t0_floor_ms": 3719.3,
   "t1_ms": 4343.5,
   "t2_ms": 5813.5,
-  "t3_model_ms": 8222.4,
-  "t3_measured_prompt_ms": 8922.3,
-  "t3_measured_trunk_ms": 8778.0,
-  "t3_page_fault_excess_ms": 620.3,
-  "t3_server_other_ms": 79.6,
+  "t3_model_ms": 7961.0,
+  "t3_measured_prompt_ms": 8032.3,
+  "t3_measured_trunk_ms": 7898.5,
+  "t3_page_fault_excess_ms": 0.0,
+  "t3_server_other_ms": 71.3,
   "t3_sim_trunk_ms": 8672.7,
   "old_roofline_v15_scaled_ms": 5552.6,
   "t0_floor_tps": 5689.8,
   "t1_tps": 4872.1,
   "t2_tps": 3640.1,
-  "t3_measured_prompt_tps": 2371.8,
+  "t3_measured_prompt_tps": 2634.6,
   "old_roofline_v15_scaled_tps": 3811.2,
   "unavoidable_t1_ms": 624.2,
   "unavoidable_t2_ms": 566.0,
   "kernel_headroom_t2_minus_t1_ms": 1470.0,
-  "avoidable_t3_minus_t2_ms": 3108.8,
-  "avoidable_ex_env_ms": 2408.9
+  "avoidable_t3_minus_t2_ms": 2218.8,
+  "avoidable_ex_env_ms": 2147.5
  },
  "groups": [
   {
@@ -31,8 +31,8 @@
    "t2_demo_kernels": 917.0,
    "unavoidable_at_t2": 77.4,
    "t2_total": 994.4,
-   "t3_current": 1558.2,
-   "avoidable_gap": 563.8,
+   "t3_current": 1469.2,
+   "avoidable_gap": 474.8,
    "unavoidable_split_t2": {
     "runs": 77.4,
     "padding": 0.0,
@@ -51,8 +51,8 @@
    "t2_demo_kernels": 1249.7,
    "unavoidable_at_t2": 284.0,
    "t2_total": 1533.7,
-   "t3_current": 2274.2,
-   "avoidable_gap": 740.5,
+   "t3_current": 2245.7,
+   "avoidable_gap": 712.0,
    "unavoidable_split_t2": {
     "runs": 45.0,
     "padding": 18.5,
@@ -71,8 +71,8 @@
    "t2_demo_kernels": 1499.4,
    "unavoidable_at_t2": 28.0,
    "t2_total": 1527.4,
-   "t3_current": 1797.7,
-   "avoidable_gap": 270.3,
+   "t3_current": 1807.5,
+   "avoidable_gap": 280.1,
    "unavoidable_split_t2": {
     "runs": 28.0,
     "padding": 0.0,
@@ -91,8 +91,8 @@
    "t2_demo_kernels": 1341.0,
    "unavoidable_at_t2": 84.5,
    "t2_total": 1425.5,
-   "t3_current": 1967.4,
-   "avoidable_gap": 541.9,
+   "t3_current": 1857.7,
+   "avoidable_gap": 432.2,
    "unavoidable_split_t2": {
     "runs": 84.5,
     "padding": 0.0,
@@ -101,7 +101,7 @@
     "split": 0.0,
     "host": 0.0
    },
-   "why_gap": "conv1d+SiLU+L2norm and gated RMSNorm on the CPU; stateful gdn_wy_c1344 (11.9 ms) vs V15 gdn_wy (8.0 ms)"
+   "why_gap": "conv1d+SiLU+L2norm on the CPU (gated RMSNorm on the NPU since V21: gdn_onorml, -94 ms); stateful gdn_wy_c1344 (11.9 ms) vs V15 gdn_wy (8.0 ms)"
   },
   {
    "group": "Shared expert + router",
@@ -111,8 +111,8 @@
    "t2_demo_kernels": 165.5,
    "unavoidable_at_t2": 57.4,
    "t2_total": 222.8,
-   "t3_current": 344.6,
-   "avoidable_gap": 121.8,
+   "t3_current": 334.7,
+   "avoidable_gap": 111.9,
    "unavoidable_split_t2": {
     "runs": 57.4,
     "padding": 0.0,
@@ -131,8 +131,8 @@
    "t2_demo_kernels": 29.5,
    "unavoidable_at_t2": 30.3,
    "t2_total": 59.8,
-   "t3_current": 97.2,
-   "avoidable_gap": 37.4,
+   "t3_current": 70.6,
+   "avoidable_gap": 10.8,
    "unavoidable_split_t2": {
     "runs": 1.1,
     "padding": 0.0,
@@ -171,8 +171,8 @@
    "t2_demo_kernels": 0.0,
    "unavoidable_at_t2": 0.0,
    "t2_total": 0.0,
-   "t3_current": 69.7,
-   "avoidable_gap": 69.7,
+   "t3_current": 64.4,
+   "avoidable_gap": 64.4,
    "unavoidable_split_t2": {
     "runs": 0.0,
     "padding": 0.0,
@@ -191,8 +191,8 @@
    "t2_demo_kernels": 35.3,
    "unavoidable_at_t2": 1.9,
    "t2_total": 37.1,
-   "t3_current": 64.7,
-   "avoidable_gap": 27.6,
+   "t3_current": 62.5,
+   "avoidable_gap": 25.4,
    "unavoidable_split_t2": {
     "runs": 1.9,
     "padding": 0.0,

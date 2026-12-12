@@ -76,7 +76,11 @@ class Qwen4HwSpec:
     # Host XRT & Full-ELF PDI configuration controller DMA law (directly measured across 4 PDIs, R^2=0.9998):
     xrt_launch_us: float = 85.3           # Persistent xclbin launch overhead
     pdi_ctrl_base_us: float = 107.0       # XDNA2 FW PDI reconfigure handshake
-    pdi_ctrl_us_per_kb: float = 1.680     # 595 MB/s PDI configuration DMA speed
+    pdi_ctrl_us_per_kb: float = 1.680     # 595 MB/s PDI configuration DMA speed (program memory, DMA/switch config)
+    # Initialized core data (.data, e.g. LUT tables + alignment padding) in the PDI is written faster:
+    # measured 2026-12-12 as the launch-time difference of kernel pairs that differ only in .data
+    # (gdn_onorm vs gdn_onorml 756 KB: 1.12-1.15 us/KB; hc_upgm vs hc_upgml 375 KB: 1.12-1.18 us/KB).
+    pdi_data_us_per_kb: float = 1.14      # ~880 MB/s
 
     def ddr_r_bpc(self) -> float:
         return self.ddr_read_gbs / self.f_core_ghz
@@ -87,8 +91,11 @@ class Qwen4HwSpec:
     def ddr_rw_sum_bpc(self) -> float:
         return self.ddr_rw_sum_gbs / self.f_core_ghz
 
-    def elf_launch_us(self, pdi_kb: float) -> float:
-        return self.xrt_launch_us + self.pdi_ctrl_base_us + self.pdi_ctrl_us_per_kb * pdi_kb
+    def elf_launch_us(self, pdi_kb: float, data_kb: float = 0.0) -> float:
+        """Launch cost of one merged-ELF run: every launch rewrites the kernel's whole PDI (--expand-load-pdis).
+        `data_kb` = the part of `pdi_kb` that is initialized core data (.data)."""
+        return (self.xrt_launch_us + self.pdi_ctrl_base_us + self.pdi_ctrl_us_per_kb * (pdi_kb - data_kb)
+                + self.pdi_data_us_per_kb * data_kb)
 
 
 # ---------------------------------------------------------------------------
